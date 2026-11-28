@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ล้างแคชแล้ว</string>
     <string name="settings_cache_failed">ไม่สามารถล้างแคชได้</string>
     <string name="settings_data_storage">ข้อมูลและพื้นที่จัดเก็บ</string>
+    <string name="settings_auto_cache_cleanup">ล้างข้อมูลเว็บไซต์ที่ไม่ได้ใช้งานอัตโนมัติ (30+ วัน)</string>
+    <string name="settings_auto_cache_cleanup_summary">ล้างพื้นที่เก็บข้อมูลเบราว์เซอร์และแคช WebView ในพื้นหลังโดยอัตโนมัติสำหรับเว็บไซต์ที่ไม่ได้เข้าชมเกิน 30 วัน</string>
+    <string name="settings_auto_cache_enabled">เปิดใช้งานการล้างแคชอัตโนมัติ 30 วันแล้ว</string>
+    <string name="settings_auto_cache_disabled">ปิดใช้งานการล้างแคชอัตโนมัติ 30 วันแล้ว</string>
+    <string name="settings_cache_status_idle">ขนาดแคช: %1$s · ตรวจสอบในพื้นหลังทุกวัน</string>
+    <string name="settings_cache_status_last_run">ขนาดแคช: %1$s · การล้างล่าสุดลบเว็บไซต์ที่ไม่ได้ใช้งาน %2$d เว็บ (เพิ่มพื้นที่ %3$s)</string>
     <string name="settings_force_dark_mode">บังคับโหมดมืด</string>
     <string name="settings_force_dark_mode_summary">ใช้ธีมมืดกับทุกเว็บไซต์โดยอัตโนมัติ (เหมาะสำหรับการใช้งานบนทีวี)</string>
     <string name="settings_dark_mode_enabled">บังคับโหมดมืด: เปิดใช้งาน</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">ใช้งานโหมด D-Pad</string>
     <string name="error_webview_missing">ไม่พบ System WebView หรือถูกปิดใช้งาน</string>
     <string name="error_generic_app">เกิดข้อผิดพลาด: %1$s</string>
+    <string name="error_unknown">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
+    <string name="error_download_failed">การดาวน์โหลดล้มเหลว</string>
+    <string name="error_update_open_failed">ไม่สามารถเปิดหน้าร้านค้าได้</string>
     <string name="error_voice_search_unsupported">ไม่รองรับการค้นหาด้วยเสียงบนอุปกรณ์นี้</string>
     <string name="nav_summarize">สรุปหน้าเว็บ</string>
     <string name="ai_summarizing">AI กำลังสรุปหน้าเว็บ...</string>

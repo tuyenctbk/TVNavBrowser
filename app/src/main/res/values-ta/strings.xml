@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">கேச் அழிக்கப்பட்டது</string>
     <string name="settings_cache_failed">கேச்-ஐ அழிக்க முடியவில்லை</string>
     <string name="settings_data_storage">தரவு மற்றும் சேமிப்பகம்</string>
+    <string name="settings_auto_cache_cleanup">செயலற்ற தளங்களைத் தானாக சுத்தம் செய் (30+ நாட்கள்)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 நாட்களுக்கு மேல் பார்வையிடாத இணையதளங்களின் உலாவி சேமிப்பகம் மற்றும் WebView தற்காலிக சேமிப்பை பின்னணியில் தானாகவே அழிக்கும்.</string>
+    <string name="settings_auto_cache_enabled">தானியங்கி 30-நாள் தற்காலிக சேமிப்பு சுத்தம் இயக்கப்பட்டது</string>
+    <string name="settings_auto_cache_disabled">தானியங்கி 30-நாள் தற்காலிக சேமிப்பு சுத்தம் முடக்கப்பட்டது</string>
+    <string name="settings_cache_status_idle">தற்காலிக சேமிப்பு அளவு: %1$s · பின்னணி சரிபார்ப்பு தினமும் இயங்கும்</string>
+    <string name="settings_cache_status_last_run">தற்காலிக சேமிப்பு அளவு: %1$s · கடைசி சுத்திகரிப்பில் %2$d செயலற்ற தளங்கள் அழிக்கப்பட்டன (%3$s விடுவிக்கப்பட்டது)</string>
     <string name="settings_force_dark_mode">டார்க் மோடை கட்டாயப்படுத்து</string>
     <string name="settings_force_dark_mode_summary">அனைத்து இணையதளங்களுக்கும் தானாகவே டார்க் தீமைப் பயன்படுத்துங்கள் (டிவி உலாவலுக்கு சிறந்தது).</string>
     <string name="settings_dark_mode_enabled">கட்டாய டார்க் மோட்: இயக்கப்பட்டது</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad பயன்முறை செயலில் உள்ளது</string>
     <string name="error_webview_missing">சிஸ்டம் WebView இல்லை அல்லது முடக்கப்பட்டுள்ளது.</string>
     <string name="error_generic_app">ஆப் பிழை ஏற்பட்டது: %1$s</string>
+    <string name="error_unknown">அறியப்படாத பிழை</string>
+    <string name="error_download_failed">பதிவிறக்கம் தோல்வியடைந்தது</string>
+    <string name="error_update_open_failed">ஸ்டோர் பக்கத்தைத் திறக்க முடியவில்லை</string>
     <string name="error_voice_search_unsupported">இந்தச் சாதனத்தில் குரல் தேடல் ஆதரிக்கப்படவில்லை</string>
     <string name="nav_summarize">பக்கத்தைச் சுருக்குக</string>
     <string name="ai_summarizing">AI பக்கத்தைச் சுருக்கி வழங்குகிறது...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Önbellek temizlendi</string>
     <string name="settings_cache_failed">Önbellek temizlenemedi</string>
     <string name="settings_data_storage">Veriler ve depolama alanı</string>
+    <string name="settings_auto_cache_cleanup">Etkin olmayan siteleri otomatik temizle (30+ gün)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 günden uzun süredir ziyaret edilmeyen web siteleri için tarayıcı depolama alanını ve WebView önbelleğini arka planda otomatik olarak temizler.</string>
+    <string name="settings_auto_cache_enabled">Otomatik 30 günlük önbellek temizliği etkinleştirildi</string>
+    <string name="settings_auto_cache_disabled">Otomatik 30 günlük önbellek temizliği devre dışı bırakıldı</string>
+    <string name="settings_cache_status_idle">Önbellek boyutu: %1$s · Arka plan kontrolü günlük çalışır</string>
+    <string name="settings_cache_status_last_run">Önbellek boyutu: %1$s · Son temizlik %2$d etkin olmayan siteyi temizledi (%3$s boşaltıldı)</string>
     <string name="settings_force_dark_mode">Karanlık Moda Zorla</string>
     <string name="settings_force_dark_mode_summary">Tüm web sitelerine otomatik olarak karanlık tema uygulayın (TV\'de tarama için idealdir).</string>
     <string name="settings_dark_mode_enabled">Zorunlu Karanlık Mod: Etkin</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad Modu Aktif</string>
     <string name="error_webview_missing">Sistem WebView eksik veya devre dışı.</string>
     <string name="error_generic_app">Uygulama hatası oluştu: %1$s</string>
+    <string name="error_unknown">Bilinmeyen hata</string>
+    <string name="error_download_failed">İndirme başarısız oldu</string>
+    <string name="error_update_open_failed">Mağaza sayfası açılamadı</string>
     <string name="error_voice_search_unsupported">Sesli arama bu cihazda desteklenmiyor</string>
     <string name="nav_summarize">Sayfayı Özetle</string>
     <string name="ai_summarizing">Yapay zeka sayfayı özetliyor...</string>
@@ -77,7 +86,7 @@
     <string name="ai_error_key_missing">AI özellikleri şu anda kullanılamıyor (Anahtar eksik).</string>
     <string name="ai_error_empty">Bu sayfada özetlenecek metin bulunamadı.</string>
     <string name="ai_error_generic">AI özetleme başarısız oldu. Lütfen daha sonra tekrar deneyin.</string>
-    <string name="ai_status_retrying">Servis meşgul,%sdeneniyor...</string>
+    <string name="ai_status_retrying">Servis meşgul, %s deneniyor...</string>
     <string name="ai_local_summary_note">Not: AI sağlayıcılarına ulaşılamadığı için çevrimdışı çıkarma gösteriliyor.</string>
     <string name="share_title">NaviTV Tarayıcıyı Paylaş</string>
     <string name="share_message">Başkalarının Android TV\'deki en iyi tarama deneyimini keşfetmesine yardımcı olun!</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Caché borrada</string>
     <string name="settings_cache_failed">No se pudo borrar la caché</string>
     <string name="settings_data_storage">Datos y almacenamiento</string>
+    <string name="settings_auto_cache_cleanup">Limpiar automáticamente sitios inactivos (30+ días)</string>
+    <string name="settings_auto_cache_cleanup_summary">Borra automáticamente el almacenamiento del navegador y la caché de WebView en segundo plano de los sitios web no visitados durante más de 30 días.</string>
+    <string name="settings_auto_cache_enabled">Limpieza automática de caché de 30 días activada</string>
+    <string name="settings_auto_cache_disabled">Limpieza automática de caché de 30 días desactivada</string>
+    <string name="settings_cache_status_idle">Tamaño de caché: %1$s · La comprobación en segundo plano se ejecuta diariamente</string>
+    <string name="settings_cache_status_last_run">Tamaño de caché: %1$s · La última limpieza borró %2$d sitio(s) inactivo(s) (%3$s liberados)</string>
     <string name="settings_force_dark_mode">Forzar páginas web oscuras</string>
     <string name="settings_force_dark_mode_summary">Aplica automáticamente estilos oscuros a todos los sitios web visitados.</string>
     <string name="settings_dark_mode_enabled">Páginas oscuras: Activado</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Modo D-Pad activo</string>
     <string name="error_webview_missing">El componente System WebView falta o está deshabilitado. Esta aplicación lo necesita para funcionar. Verifique los ajustes de su dispositivo.</string>
     <string name="error_generic_app">Se produjo un error en la aplicación: %1$s</string>
+    <string name="error_unknown">Error desconocido</string>
+    <string name="error_download_failed">Error de descarga</string>
+    <string name="error_update_open_failed">No se pudo abrir la página de la tienda</string>
     <string name="error_voice_search_unsupported">La búsqueda por voz no es compatible con este dispositivo</string>
     <string name="nav_summarize">Resumir página</string>
     <string name="ai_summarizing">La IA está resumiendo la página...</string>

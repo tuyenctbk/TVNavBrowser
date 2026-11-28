@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.TextView
 import com.tdpham.navitvbrowser.R
 import com.tdpham.navitvbrowser.util.RatingHelper
 import com.tdpham.navitvbrowser.util.ShareHelper
@@ -34,6 +35,9 @@ object DonationDialogHelper {
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        view.findViewById<TextView>(R.id.tvDonationTitle)
+            ?.setTextColor(ThemeHelper.getAccentColor(activity))
 
         val btnClose = view.findViewById<ImageButton>(R.id.btnCloseDonation)
         val btnRate = view.findViewById<Button>(R.id.btnSupportRate)

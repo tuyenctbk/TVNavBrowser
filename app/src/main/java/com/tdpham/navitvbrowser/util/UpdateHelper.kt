@@ -52,7 +52,11 @@ object UpdateHelper {
                     } catch (e: Exception) {
                         Toast.makeText(
                             activity,
-                            activity.getString(R.string.error_generic_app, e.message ?: "Play Store"),
+                            activity.getString(
+                                R.string.error_generic_app,
+                                e.message?.takeIf { it.isNotBlank() }
+                                    ?: activity.getString(R.string.error_update_open_failed)
+                            ),
                             Toast.LENGTH_SHORT
                         ).show()
                     }

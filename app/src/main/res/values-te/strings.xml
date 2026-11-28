@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">కాష్ క్లియర్ చేయబడింది</string>
     <string name="settings_cache_failed">కాష్‌ను క్లియర్ చేయడం సాధ్యపడలేదు</string>
     <string name="settings_data_storage">డేటా మరియు నిల్వ</string>
+    <string name="settings_auto_cache_cleanup">నిష్క్రియ సైట్‌లను ఆటోమేటిక్‌గా శుభ్రం చేయండి (30+ రోజులు)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 రోజులకు పైగా సందర్శించని వెబ్‌సైట్‌ల బ్రౌజర్ స్టోరేజ్ మరియు WebView క్యాష్‌ను బ్యాక్‌గ్రౌండ్‌లో ఆటోమేటిక్‌గా తొలగిస్తుంది.</string>
+    <string name="settings_auto_cache_enabled">ఆటోమేటిక్ 30-రోజుల క్యాష్ క్లీనప్ ప్రారంభించబడింది</string>
+    <string name="settings_auto_cache_disabled">ఆటోమేటిక్ 30-రోజుల క్యాష్ క్లీనప్ నిలిపివేయబడింది</string>
+    <string name="settings_cache_status_idle">క్యాష్ పరిమాణం: %1$s · బ్యాక్‌గ్రౌండ్ తనిఖీ ప్రతిరోజూ నడుస్తుంది</string>
+    <string name="settings_cache_status_last_run">క్యాష్ పరిమాణం: %1$s · చివరి క్లీనప్ %2$d నిష్క్రియ సైట్‌లను తొలగించింది (%3$s ఖాళీ అయింది)</string>
     <string name="settings_force_dark_mode">డార్క్ మోడ్‌ను బలవంతం చేయి</string>
     <string name="settings_force_dark_mode_summary">అన్ని వెబ్‌సైట్‌లకు స్వయంచాలకంగా డార్క్ థీమ్‌ను వర్తింపజేయండి (TV బ్రౌజింగ్‌కు అనువైనది).</string>
     <string name="settings_dark_mode_enabled">బలవంతపు డార్క్ మోడ్: ప్రారంభించబడింది</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad మోడ్ సక్రియంగా ఉంది</string>
     <string name="error_webview_missing">సిస్టమ్ WebView లేదు లేదా నిలిపివేయబడింది.</string>
     <string name="error_generic_app">అప్లికేషన్ లోపం సంభవించింది: %1$s</string>
+    <string name="error_unknown">తెలియని లోపం</string>
+    <string name="error_download_failed">డౌన్‌లోడ్ విఫలమైంది</string>
+    <string name="error_update_open_failed">స్టోర్ పేజీని తెరవడం సాధ్యం కాలేదు</string>
     <string name="error_voice_search_unsupported">ఈ పరికరంలో వాయిస్ సెర్చ్ మద్దతు లేదు</string>
     <string name="nav_summarize">పేజీని సారాంశం చేయి</string>
     <string name="ai_summarizing">AI పేజీని సారాంశం చేస్తోంది...</string>

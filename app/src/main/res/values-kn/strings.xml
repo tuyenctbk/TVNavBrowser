@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ಕ್ಯಾಶ್ ಅಳಿಸಲಾಗಿದೆ</string>
     <string name="settings_cache_failed">ಕ್ಯಾಶ್ ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="settings_data_storage">ಡೇಟಾ ಮತ್ತು ಸಂಗ್ರಹಣೆ</string>
+    <string name="settings_auto_cache_cleanup">ನಿಷ್ಕ್ರಿಯ ಸೈಟ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ (30+ ದಿನಗಳು)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 ದಿನಗಳಿಗಿಂತ ಹೆಚ್ಚು ಕಾಲ ಭೇಟಿ ನೀಡದ ವೆಬ್‌ಸೈಟ್‌ಗಳ ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣೆ ಮತ್ತು WebView ಕ್ಯಾಶ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆರವುಗೊಳಿಸುತ್ತದೆ.</string>
+    <string name="settings_auto_cache_enabled">ಸ್ವಯಂಚಾಲಿತ 30-ದಿನಗಳ ಕ್ಯಾಶ್ ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆ ಸಕ್ರಿಯವಾಗಿದೆ</string>
+    <string name="settings_auto_cache_disabled">ಸ್ವಯಂಚಾಲಿತ 30-ದಿನಗಳ ಕ್ಯಾಶ್ ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ</string>
+    <string name="settings_cache_status_idle">ಕ್ಯಾಶ್ ಗಾತ್ರ: %1$s · ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ ಪ್ರತಿದಿನ ನಡೆಯುತ್ತದೆ</string>
+    <string name="settings_cache_status_last_run">ಕ್ಯಾಶ್ ಗಾತ್ರ: %1$s · ಕೊನೆಯ ಸ್ವಚ್ಛತೆಯಲ್ಲಿ %2$d ನಿಷ್ಕ್ರಿಯ ಸೈಟ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ (%3$s ಮುಕ್ತವಾಗಿದೆ)</string>
     <string name="settings_force_dark_mode">ಡಾರ್ಕ್ ಮೋಡ್ ಕಡ್ಡಾಯಗೊಳಿಸಿ</string>
     <string name="settings_force_dark_mode_summary">ಎಲ್ಲಾ ವೆಬ್‌ಸೈಟ್‌ಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡಾರ್ಕ್ ಥೀಮ್ ಅನ್ವಯಿಸಿ (TV ಬ್ರೌಸಿಂಗ್‌ಗೆ ಸೂಕ್ತವಾಗಿದೆ).</string>
     <string name="settings_dark_mode_enabled">ಕಡ್ಡಾಯ ಡಾರ್ಕ್ ಮೋಡ್: ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ</string>
     <string name="error_webview_missing">ಸಿಸ್ಟಮ್ WebView ಕಂಡುಬಂದಿಲ್ಲ ಅಥವಾ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.</string>
     <string name="error_generic_app">ಅಪ್ಲಿಕೇಶನ್ ದೋಷ ಸಂಭವಿಸಿದೆ: %1$s</string>
+    <string name="error_unknown">ಅಜ್ಞಾತ ದೋಷ</string>
+    <string name="error_download_failed">ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ</string>
+    <string name="error_update_open_failed">ಸ್ಟೋರ್ ಪುಟವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="error_voice_search_unsupported">ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಹುಡುಕಾಟ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ</string>
     <string name="nav_summarize">ಪುಟದ ಸಾರಾಂಶ</string>
     <string name="ai_summarizing">AI ಪುಟವನ್ನು ಸಾರಾಂಶ ಮಾಡುತ್ತಿದೆ...</string>

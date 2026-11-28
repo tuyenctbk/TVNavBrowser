@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache dipadamkan</string>
     <string name="settings_cache_failed">Gagal memadam cache</string>
     <string name="settings_data_storage">Data &amp; storan</string>
+    <string name="settings_auto_cache_cleanup">Bersihkan laman tidak aktif secara automatik (30+ hari)</string>
+    <string name="settings_auto_cache_cleanup_summary">Mengosongkan storan pelayar dan cache WebView secara automatik di latar belakang untuk laman web yang tidak dilawati lebih daripada 30 hari.</string>
+    <string name="settings_auto_cache_enabled">Pembersihan cache automatik 30 hari diaktifkan</string>
+    <string name="settings_auto_cache_disabled">Pembersihan cache automatik 30 hari dinyahaktifkan</string>
+    <string name="settings_cache_status_idle">Saiz cache: %1$s · Semakan latar belakang dijalankan setiap hari</string>
+    <string name="settings_cache_status_last_run">Saiz cache: %1$s · Pembersihan terakhir mengosongkan %2$d laman tidak aktif (%3$s dibebaskan)</string>
     <string name="settings_force_dark_mode">Paksa Mod Gelap</string>
     <string name="settings_force_dark_mode_summary">Gunakan tema gelap secara automatik pada semua laman web (Ideal untuk penyemakan TV).</string>
     <string name="settings_dark_mode_enabled">Mod Gelap Paksa: Diaktifkan</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Mod D-Pad Aktif</string>
     <string name="error_webview_missing">System WebView hilang atau dinyahaktifkan.</string>
     <string name="error_generic_app">Ralat aplikasi berlaku: %1$s</string>
+    <string name="error_unknown">Ralat tidak diketahui</string>
+    <string name="error_download_failed">Muat turun gagal</string>
+    <string name="error_update_open_failed">Tidak dapat membuka halaman kedai</string>
     <string name="error_voice_search_unsupported">Carian suara tidak disokong pada peranti ini</string>
     <string name="nav_summarize">Ringkaskan Halaman</string>
     <string name="ai_summarizing">AI sedang meringkaskan halaman...</string>

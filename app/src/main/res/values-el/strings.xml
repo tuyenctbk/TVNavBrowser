@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Η προσωρινή μνήμη διαγράφηκε</string>
     <string name="settings_cache_failed">Αποτυχία διαγραφής προσωρινής μνήμης</string>
     <string name="settings_data_storage">Δεδομένα και αποθηκευτικός χώρος</string>
+    <string name="settings_auto_cache_cleanup">Αυτόματος καθαρισμός ανενεργών ιστότοπων (30+ ημέρες)</string>
+    <string name="settings_auto_cache_cleanup_summary">Καθαρίζει αυτόματα τον χώρο αποθήκευσης του προγράμματος περιήγησης και την προσωρινή μνήμη WebView στο παρασκήνιο για ιστότοπους που δεν έχουν επισκεφθεί για πάνω από 30 ημέρες.</string>
+    <string name="settings_auto_cache_enabled">Ο αυτόματος καθαρισμός προσωρινής μνήμης 30 ημερών ενεργοποιήθηκε</string>
+    <string name="settings_auto_cache_disabled">Ο αυτόματος καθαρισμός προσωρινής μνήμης 30 ημερών απενεργοποιήθηκε</string>
+    <string name="settings_cache_status_idle">Μέγεθος προσωρινής μνήμης: %1$s · Ο έλεγχος στο παρασκήνιο εκτελείται καθημερινά</string>
+    <string name="settings_cache_status_last_run">Μέγεθος προσωρινής μνήμης: %1$s · Ο τελευταίος καθαρισμός αφαίρεσε %2$d ανενεργούς ιστότοπους (ελευθερώθηκαν %3$s)</string>
     <string name="settings_force_dark_mode">Επιβολή σκούρας λειτουργίας</string>
     <string name="settings_force_dark_mode_summary">Αυτόματη εφαρμογή σκούρου θέματος σε όλους τους ιστότοπους (ιδανικό για προβολή στην τηλεόραση).</string>
     <string name="settings_dark_mode_enabled">Επιβεβλημένη σκούρα λειτουργία: Ενεργή</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Η λειτουργία D-Pad είναι ενεργή</string>
     <string name="error_webview_missing">Το System WebView λείπει ή είναι απενεργοποιημένο.</string>
     <string name="error_generic_app">Παρουσιάστηκε σφάλμα εφαρμογής: %1$s</string>
+    <string name="error_unknown">Άγνωστο σφάλμα</string>
+    <string name="error_download_failed">Η λήψη απέτυχε</string>
+    <string name="error_update_open_failed">Δεν ήταν δυνατό το άνοιγμα της σελίδας καταστήματος</string>
     <string name="error_voice_search_unsupported">Η φωνητική αναζήτηση δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
     <string name="nav_summarize">Σύνοψη σελίδας</string>
     <string name="ai_summarizing">Το AI συνοψίζει τη σελίδα...</string>

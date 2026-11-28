@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache effacé</string>
     <string name="settings_cache_failed">Impossible d\'effacer le cache</string>
     <string name="settings_data_storage">Données et stockage</string>
+    <string name="settings_auto_cache_cleanup">Nettoyer automatiquement les sites inactifs (30+ jours)</string>
+    <string name="settings_auto_cache_cleanup_summary">Efface automatiquement le stockage du navigateur et le cache WebView en arrière-plan pour les sites non visités depuis plus de 30 jours.</string>
+    <string name="settings_auto_cache_enabled">Nettoyage automatique du cache (30 jours) activé</string>
+    <string name="settings_auto_cache_disabled">Nettoyage automatique du cache (30 jours) désactivé</string>
+    <string name="settings_cache_status_idle">Taille du cache : %1$s · Vérification quotidienne en arrière-plan</string>
+    <string name="settings_cache_status_last_run">Taille du cache : %1$s · Dernier nettoyage : %2$d site(s) inactif(s) effacé(s) (%3$s libérés)</string>
     <string name="settings_force_dark_mode">Forcer les pages web sombres</string>
     <string name="settings_force_dark_mode_summary">Applique automatiquement un style sombre à tous les sites visités.</string>
     <string name="settings_dark_mode_enabled">Pages sombres : Activé</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Mode Pavé directionnel actif</string>
     <string name="error_webview_missing">Le composant Système WebView est manquant ou désactivé. Cette application en a besoin pour fonctionner. Veuillez vérifier vos paramètres.</string>
     <string name="error_generic_app">Une erreur d\'application est survenue : %1$s</string>
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="error_download_failed">Échec du téléchargement</string>
+    <string name="error_update_open_failed">Impossible d\'ouvrir la page de la boutique</string>
     <string name="error_voice_search_unsupported">La recherche vocale n\'est pas prise en charge sur cet appareil</string>
     <string name="nav_summarize">Résumer la page</string>
     <string name="ai_summarizing">L\'IA résume la page en cours...</string>

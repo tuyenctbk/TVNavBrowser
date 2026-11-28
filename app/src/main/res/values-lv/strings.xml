@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Kešatmiņa notīrīta</string>
     <string name="settings_cache_failed">Neizdevās notīrīt kešatmiņu</string>
     <string name="settings_data_storage">Dati un krātuve</string>
+    <string name="settings_auto_cache_cleanup">Automātiski tīrīt neaktīvās vietnes (30+ dienas)</string>
+    <string name="settings_auto_cache_cleanup_summary">Fonā automātiski notīra pārlūka krātuvi un WebView kešatmiņu vietnēm, kas nav apmeklētas ilgāk par 30 dienām.</string>
+    <string name="settings_auto_cache_enabled">Automātiskā 30 dienu kešatmiņas tīrīšana iespējota</string>
+    <string name="settings_auto_cache_disabled">Automātiskā 30 dienu kešatmiņas tīrīšana atspējota</string>
+    <string name="settings_cache_status_idle">Kešatmiņas lielums: %1$s · Fona pārbaude notiek katru dienu</string>
+    <string name="settings_cache_status_last_run">Kešatmiņas lielums: %1$s · Pēdējā tīrīšana notīrīja %2$d neaktīvas vietnes (atbrīvots %3$s)</string>
     <string name="settings_force_dark_mode">Piespiedu tumšais režīms</string>
     <string name="settings_force_dark_mode_summary">Automātiski lietot tumšo motīvu visām vietnēm (ideāli TV pārlūkošanai).</string>
     <string name="settings_dark_mode_enabled">Piespiedu tumšais režīms: Ieslēgts</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad režīms aktīvs</string>
     <string name="error_webview_missing">Sistēmas WebView trūkst vai ir atspējots.</string>
     <string name="error_generic_app">Radās lietojumprogrammas kļūda: %1$s</string>
+    <string name="error_unknown">Nezināma kļūda</string>
+    <string name="error_download_failed">Lejupielāde neizdevās</string>
+    <string name="error_update_open_failed">Nevarēja atvērt veikala lapu</string>
     <string name="error_voice_search_unsupported">Balss meklēšana šajā ierīcē netiek atbalstīta</string>
     <string name="nav_summarize">Apkopot lapu</string>
     <string name="ai_summarizing">Mākslīgais intelekts apkopo lapu...</string>

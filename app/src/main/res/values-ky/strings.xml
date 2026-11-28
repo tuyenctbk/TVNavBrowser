@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кэш тазаланды</string>
     <string name="settings_cache_failed">Кэшти тазалоо мүмкүн болгон жок</string>
     <string name="settings_data_storage">Дайындар жана сактагыч</string>
+    <string name="settings_auto_cache_cleanup">Активдүү эмес сайттарды автоматтык тазалоо (30+ күн)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 күндөн ашык кирбеген веб-сайттар үчүн браузер сактагычын жана WebView кэшин фондо автоматтык түрдө тазалайт.</string>
+    <string name="settings_auto_cache_enabled">30 күндүк автоматтык кэш тазалоо иштетилди</string>
+    <string name="settings_auto_cache_disabled">30 күндүк автоматтык кэш тазалоо өчүрүлдү</string>
+    <string name="settings_cache_status_idle">Кэш өлчөмү: %1$s · Фондук текшерүү күн сайын иштейт</string>
+    <string name="settings_cache_status_last_run">Кэш өлчөмү: %1$s · Акыркы тазалоо %2$d активдүү эмес сайтты өчүрдү (%3$s бошотулду)</string>
     <string name="settings_force_dark_mode">Түнкү режимге мажбурлоо</string>
     <string name="settings_force_dark_mode_summary">Бардык сайттарга түнкү теманы автоматтык түрдө колдонуу (ТВ үшін ыңгайлуу).</string>
     <string name="settings_dark_mode_enabled">Түнкү режим: Күйгүзүлдү</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad режими активдүү</string>
     <string name="error_webview_missing">Системалык WebView жок же өчүрүлгөн.</string>
     <string name="error_generic_app">Колдонмо катасы кетти: %1$s</string>
+    <string name="error_unknown">Белгисиз ката</string>
+    <string name="error_download_failed">Жүктөп алуу ишке ашкан жок</string>
+    <string name="error_update_open_failed">Дүкөн барагын ачуу мүмкүн болгон жок</string>
     <string name="error_voice_search_unsupported">Үн менен издөө бул түзмөктө колдоого алынбайт</string>
     <string name="nav_summarize">Баракты кыскача баяндоо</string>
     <string name="ai_summarizing">ЖИ баракты кыскача баяндоодо...</string>

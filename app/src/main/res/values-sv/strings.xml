@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache rensad</string>
     <string name="settings_cache_failed">Kunde inte rensa cache</string>
     <string name="settings_data_storage">Data och lagring</string>
+    <string name="settings_auto_cache_cleanup">Rensa inaktiva webbplatser automatiskt (30+ dagar)</string>
+    <string name="settings_auto_cache_cleanup_summary">Rensar automatiskt webbläsarlagring och WebView-cache i bakgrunden för webbplatser som inte har besökts på över 30 dagar.</string>
+    <string name="settings_auto_cache_enabled">Automatisk 30-dagars cacherensning aktiverad</string>
+    <string name="settings_auto_cache_disabled">Automatisk 30-dagars cacherensning inaktiverad</string>
+    <string name="settings_cache_status_idle">Cachestorlek: %1$s · Bakgrundskontroll körs dagligen</string>
+    <string name="settings_cache_status_last_run">Cachestorlek: %1$s · Senaste rensningen tog bort %2$d inaktiva webbplatser (%3$s frigjort)</string>
     <string name="settings_force_dark_mode">Tvinga mörkt läge</string>
     <string name="settings_force_dark_mode_summary">Använd mörkt tema automatiskt på alla webbplatser (idealiskt för TV-surfning).</string>
     <string name="settings_dark_mode_enabled">Tvingat mörkt läge: Aktiverat</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Styrkorsläge aktivt</string>
     <string name="error_webview_missing">System WebView saknas eller är inaktiverad.</string>
     <string name="error_generic_app">App-fel inträffade: %1$s</string>
+    <string name="error_unknown">Okänt fel</string>
+    <string name="error_download_failed">Nedladdningen misslyckades</string>
+    <string name="error_update_open_failed">Det gick inte att öppna butikssidan</string>
     <string name="error_voice_search_unsupported">Röstsökning stöds inte på denna enhet</string>
     <string name="nav_summarize">Sammanfatta sida</string>
     <string name="ai_summarizing">AI sammanfattar sidan...</string>

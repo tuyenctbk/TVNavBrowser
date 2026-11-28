@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Talpykla išvalyta</string>
     <string name="settings_cache_failed">Nepavyko išvalyti talpyklos</string>
     <string name="settings_data_storage">Duomenys ir saugykla</string>
+    <string name="settings_auto_cache_cleanup">Automatiškai valyti neaktyvias svetaines (30+ d.)</string>
+    <string name="settings_auto_cache_cleanup_summary">Fone automatiškai išvalo naršyklės saugyklą ir „WebView“ talpyklą svetainėms, kuriose nesilankyta ilgiau nei 30 dienų.</string>
+    <string name="settings_auto_cache_enabled">Automatinis 30 dienų talpyklos valymas įjungtas</string>
+    <string name="settings_auto_cache_disabled">Automatinis 30 dienų talpyklos valymas išjungtas</string>
+    <string name="settings_cache_status_idle">Talpyklos dydis: %1$s · Fono patikra vykdoma kasdien</string>
+    <string name="settings_cache_status_last_run">Talpyklos dydis: %1$s · Paskutinis valymas išvalė %2$d neaktyvias svetaines (atlaisvinta %3$s)</string>
     <string name="settings_force_dark_mode">Priverstinis tamsus režimas</string>
     <string name="settings_force_dark_mode_summary">Automatiškai taikyti tamsią temą visoms svetainėms (idealu naršant per TV).</string>
     <string name="settings_dark_mode_enabled">Priverstinis tamsus režimas: Įjungtas</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad režimas aktyvus</string>
     <string name="error_webview_missing">Trūksta sistemos WebView arba jis išjungtas.</string>
     <string name="error_generic_app">Įvyko programos klaida: %1$s</string>
+    <string name="error_unknown">Nežinoma klaida</string>
+    <string name="error_download_failed">Atsisiuntimas nepavyko</string>
+    <string name="error_update_open_failed">Nepavyko atidaryti parduotuvės puslapio</string>
     <string name="error_voice_search_unsupported">Balso paieška šiame įrenginyje nepalaikoma</string>
     <string name="nav_summarize">Apibendrinti puslapį</string>
     <string name="ai_summarizing">DI apibendrina puslapį...</string>

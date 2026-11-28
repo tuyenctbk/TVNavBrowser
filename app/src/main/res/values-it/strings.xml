@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache cancellata</string>
     <string name="settings_cache_failed">Impossibile cancellare la cache</string>
     <string name="settings_data_storage">Dati e archiviazione</string>
+    <string name="settings_auto_cache_cleanup">Pulizia automatica siti inattivi (30+ giorni)</string>
+    <string name="settings_auto_cache_cleanup_summary">Cancella automaticamente in background lo spazio di archiviazione del browser e la cache WebView per i siti web non visitati da oltre 30 giorni.</string>
+    <string name="settings_auto_cache_enabled">Pulizia automatica della cache a 30 giorni attivata</string>
+    <string name="settings_auto_cache_disabled">Pulizia automatica della cache a 30 giorni disattivata</string>
+    <string name="settings_cache_status_idle">Dimensione cache: %1$s · Controllo in background giornaliero</string>
+    <string name="settings_cache_status_last_run">Dimensione cache: %1$s · Ultima pulizia: %2$d siti inattivi rimossi (%3$s liberati)</string>
     <string name="settings_force_dark_mode">Forza Modalità Scura</string>
     <string name="settings_force_dark_mode_summary">Applica automaticamente il tema scuro a tutti i siti (ideale per la TV).</string>
     <string name="settings_dark_mode_enabled">Modalità Scura forzata: Attivata</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Modalità D-Pad attiva</string>
     <string name="error_webview_missing">System WebView mancante o disattivato.</string>
     <string name="error_generic_app">Errore applicazione: %1$s</string>
+    <string name="error_unknown">Errore sconosciuto</string>
+    <string name="error_download_failed">Download non riuscito</string>
+    <string name="error_update_open_failed">Impossibile aprire la pagina dello store</string>
     <string name="error_voice_search_unsupported">La ricerca vocale non è supportata su questo dispositivo</string>
     <string name="nav_summarize">Riassumi pagina</string>
     <string name="ai_summarizing">L\'IA sta riassumendo la pagina...</string>

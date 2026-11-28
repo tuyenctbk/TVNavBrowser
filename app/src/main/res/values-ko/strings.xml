@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">캐시 지워짐</string>
     <string name="settings_cache_failed">캐시를 지울 수 없습니다</string>
     <string name="settings_data_storage">데이터 및 저장용량</string>
+    <string name="settings_auto_cache_cleanup">비활성 사이트 자동 정리 (30일 이상)</string>
+    <string name="settings_auto_cache_cleanup_summary">30일 이상 방문하지 않은 웹사이트의 브라우저 저장소와 WebView 캐시를 백그라운드에서 자동으로 삭제합니다.</string>
+    <string name="settings_auto_cache_enabled">30일 자동 캐시 정리가 활성화되었습니다</string>
+    <string name="settings_auto_cache_disabled">30일 자동 캐시 정리가 비활성화되었습니다</string>
+    <string name="settings_cache_status_idle">캐시 크기: %1$s · 백그라운드 점검이 매일 실행됩니다</string>
+    <string name="settings_cache_status_last_run">캐시 크기: %1$s · 마지막 정리에서 비활성 사이트 %2$d개 삭제됨 (%3$s 확보)</string>
     <string name="settings_force_dark_mode">강제 다크 모드</string>
     <string name="settings_force_dark_mode_summary">모든 웹사이트에 다크 테마를 자동으로 적용합니다(TV 브라우징에 이상적).</string>
     <string name="settings_dark_mode_enabled">강제 다크 모드: 활성화됨</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-패드 모드 활성</string>
     <string name="error_webview_missing">시스템 WebView가 없거나 비활성화되어 있습니다. 이 앱은 WebView가 있어야 작동합니다.</string>
     <string name="error_generic_app">애플리케이션 오류 발생: %1$s</string>
+    <string name="error_unknown">알 수 없는 오류</string>
+    <string name="error_download_failed">다운로드 실패</string>
+    <string name="error_update_open_failed">스토어 페이지를 열 수 없습니다</string>
     <string name="error_voice_search_unsupported">이 기기에서는 음성 검색이 지원되지 않습니다</string>
     <string name="nav_summarize">페이지 요약</string>
     <string name="ai_summarizing">AI가 페이지를 요약하는 중...</string>

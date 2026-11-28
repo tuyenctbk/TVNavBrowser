@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ਕੈਸ਼ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</string>
     <string name="settings_cache_failed">ਕੈਸ਼ ਸਾਫ਼ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</string>
     <string name="settings_data_storage">ਡਾਟਾ ਅਤੇ ਸਟੋਰੇਜ</string>
+    <string name="settings_auto_cache_cleanup">ਗੈਰ-ਸਰਗਰਮ ਸਾਈਟਾਂ ਆਪਣੇ ਆਪ ਸਾਫ਼ ਕਰੋ (30+ ਦਿਨ)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਸਮੇਂ ਤੋਂ ਨਾ ਵੇਖੀਆਂ ਗਈਆਂ ਵੈੱਬਸਾਈਟਾਂ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਸਟੋਰੇਜ ਅਤੇ WebView ਕੈਸ਼ ਨੂੰ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਆਪਣੇ ਆਪ ਸਾਫ਼ ਕਰਦਾ ਹੈ।</string>
+    <string name="settings_auto_cache_enabled">ਆਟੋਮੈਟਿਕ 30-ਦਿਨਾਂ ਦੀ ਕੈਸ਼ ਸਫਾਈ ਚਾਲੂ ਕੀਤੀ ਗਈ</string>
+    <string name="settings_auto_cache_disabled">ਆਟੋਮੈਟਿਕ 30-ਦਿਨਾਂ ਦੀ ਕੈਸ਼ ਸਫਾਈ ਬੰਦ ਕੀਤੀ ਗਈ</string>
+    <string name="settings_cache_status_idle">ਕੈਸ਼ ਆਕਾਰ: %1$s · ਬੈਕਗ੍ਰਾਊਂਡ ਜਾਂਚ ਰੋਜ਼ਾਨਾ ਚੱਲਦੀ ਹੈ</string>
+    <string name="settings_cache_status_last_run">ਕੈਸ਼ ਆਕਾਰ: %1$s · ਪਿਛਲੀ ਸਫਾਈ ਵਿੱਚ %2$d ਗੈਰ-ਸਰਗਰਮ ਸਾਈਟਾਂ ਸਾਫ਼ ਕੀਤੀਆਂ ਗਈਆਂ (%3$s ਖਾਲੀ ਹੋਇਆ)</string>
     <string name="settings_force_dark_mode">ਡਾਰਕ ਮੋਡ ਲਾਗੂ ਕਰੋ</string>
     <string name="settings_force_dark_mode_summary">ਸਾਰੀਆਂ ਵੈੱਬਸਾਈਟਾਂ \'ਤੇ ਸਵੈਚਲਿਤ ਤੌਰ \'ਤੇ ਡਾਰਕ ਥੀਮ ਲਾਗੂ ਕਰੋ (TV ਬ੍ਰਾਊਜ਼ਿੰਗ ਲਈ ਵਧੀਆ)।</string>
     <string name="settings_dark_mode_enabled">ਜ਼ਬਰਦਸਤੀ ਡਾਰਕ ਮੋਡ: ਸਮਰੱਥ</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad ਮੋਡ ਕਿਰਿਆਸ਼ੀਲ ਹੈ</string>
     <string name="error_webview_missing">ਸਿਸਟਮ WebView ਗੁੰਮ ਹੈ ਜਾਂ ਅਸਮਰੱਥ ਹੈ।</string>
     <string name="error_generic_app">ਐਪਲੀਕੇਸ਼ਨ ਗਲਤੀ ਹੋਈ: %1$s</string>
+    <string name="error_unknown">ਅਣਜਾਣ ਗਲਤੀ</string>
+    <string name="error_download_failed">ਡਾਊਨਲੋਡ ਅਸਫਲ ਰਿਹਾ</string>
+    <string name="error_update_open_failed">ਸਟੋਰ ਪੰਨਾ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
     <string name="error_voice_search_unsupported">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਵੌਇਸ ਖੋਜ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
     <string name="nav_summarize">ਪੰਨੇ ਦਾ ਸਾਰ ਲਓ</string>
     <string name="ai_summarizing">AI ਪੰਨੇ ਦਾ ਸਾਰ ਤਿਆਰ ਕਰ ਰਿਹਾ ਹੈ...</string>

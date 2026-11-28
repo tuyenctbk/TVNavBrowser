@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ক্যাশে মোছা হয়েছে</string>
     <string name="settings_cache_failed">ক্যাশে মোছা যায়নি</string>
     <string name="settings_data_storage">ডেটা এবং সঞ্চয়স্থান</string>
+    <string name="settings_auto_cache_cleanup">নিষ্ক্রিয় সাইট স্বয়ংক্রিয়ভাবে পরিষ্কার করুন (৩০+ দিন)</string>
+    <string name="settings_auto_cache_cleanup_summary">৩০ দিনের বেশি সময় ধরে ভিজিট না করা ওয়েবসাইটগুলোর ব্রাউজার স্টোরেজ ও WebView ক্যাশে ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে পরিষ্কার করে।</string>
+    <string name="settings_auto_cache_enabled">স্বয়ংক্রিয় ৩০-দিনের ক্যাশে পরিষ্কার চালু করা হয়েছে</string>
+    <string name="settings_auto_cache_disabled">স্বয়ংক্রিয় ৩০-দিনের ক্যাশে পরিষ্কার বন্ধ করা হয়েছে</string>
+    <string name="settings_cache_status_idle">ক্যাশে আকার: %1$s · ব্যাকগ্রাউন্ড পরীক্ষা প্রতিদিন চলে</string>
+    <string name="settings_cache_status_last_run">ক্যাশে আকার: %1$s · সর্বশেষ পরিষ্কারে %2$dটি নিষ্ক্রিয় সাইট মুছে ফেলা হয়েছে (%3$s খালি হয়েছে)</string>
     <string name="settings_force_dark_mode">ডার্ক মোড বাধ্যতামূলক করুন</string>
     <string name="settings_force_dark_mode_summary">স্বয়ংক্রিয়ভাবে সমস্ত ওয়েবসাইটে ডার্ক থিম প্রয়োগ করুন (টিভি ব্রাউজিংয়ের জন্য উপযুক্ত)।</string>
     <string name="settings_dark_mode_enabled">ডার্ক মোড: সক্ষম</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">ডি-প্যাড মোড সক্রিয়</string>
     <string name="error_webview_missing">সিস্টেম WebView নেই বা অক্ষম করা আছে।</string>
     <string name="error_generic_app">অ্যাপ্লিকেশন ত্রুটি ঘটেছে: %1$s</string>
+    <string name="error_unknown">অজানা ত্রুটি</string>
+    <string name="error_download_failed">ডাউনলোড ব্যর্থ হয়েছে</string>
+    <string name="error_update_open_failed">স্টোর পৃষ্ঠা খোলা যায়নি</string>
     <string name="error_voice_search_unsupported">এই ডিভাইসে ভয়েস অনুসন্ধান সমর্থিত নয়</string>
     <string name="nav_summarize">পৃষ্ঠা সারাংশ করুন</string>
     <string name="ai_summarizing">এআই পৃষ্ঠার সারাংশ করছে...</string>

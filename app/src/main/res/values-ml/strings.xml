@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">കാഷെ മായ്ച്ചു</string>
     <string name="settings_cache_failed">കാഷെ മായ്ക്കാൻ കഴിഞ്ഞില്ല</string>
     <string name="settings_data_storage">ഡാറ്റയും സംഭരണവും</string>
+    <string name="settings_auto_cache_cleanup">നിഷ്‌ക്രിയ സൈറ്റുകൾ സ്വയം വൃത്തിയാക്കുക (30+ ദിവസം)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 ദിവസത്തിലധികമായി സന്ദർശിക്കാത്ത വെബ്‌സൈറ്റുകളുടെ ബ്രൗസർ സ്റ്റോറേജും WebView കാഷെയും പശ്ചാത്തലത്തിൽ സ്വയം മായ്ക്കുന്നു.</string>
+    <string name="settings_auto_cache_enabled">സ്വയമേവയുള്ള 30-ദിവസ കാഷെ വൃത്തിയാക്കൽ പ്രവർത്തനക്ഷമമാക്കി</string>
+    <string name="settings_auto_cache_disabled">സ്വയമേവയുള്ള 30-ദിവസ കാഷെ വൃത്തിയാക്കൽ പ്രവർത്തനരഹിതമാക്കി</string>
+    <string name="settings_cache_status_idle">കാഷെ വലുപ്പം: %1$s · പശ്ചാത്തല പരിശോധന ദിവസവും നടക്കുന്നു</string>
+    <string name="settings_cache_status_last_run">കാഷെ വലുപ്പം: %1$s · അവസാന വൃത്തിയാക്കലിൽ %2$d നിഷ്‌ക്രിയ സൈറ്റുകൾ മായ്ച്ചു (%3$s ഒഴിവായി)</string>
     <string name="settings_force_dark_mode">ഡാർക്ക് മോഡ് നിർബന്ധമാക്കുക</string>
     <string name="settings_force_dark_mode_summary">എല്ലാ വെബ്സൈറ്റുകളിലും സ്വയമേവ ഡാർക്ക് തീം പ്രയോഗിക്കുക (ടിവി ബ്രൗസിംഗിന് അനുയോജ്യം).</string>
     <string name="settings_dark_mode_enabled">നിർബന്ധിത ഡാർക്ക് മോഡ്: പ്രവർത്തനക്ഷമമാക്കി</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad മോഡ് സജീവമാണ്</string>
     <string name="error_webview_missing">System WebView ലഭ്യമല്ല അല്ലെങ്കിൽ പ്രവർത്തനരഹിതമാണ്.</string>
     <string name="error_generic_app">ആപ്ലിക്കേഷൻ പിശക് സംഭവിച്ചു: %1$s</string>
+    <string name="error_unknown">അജ്ഞാത പിശക്</string>
+    <string name="error_download_failed">ഡൗൺലോഡ് പരാജയപ്പെട്ടു</string>
+    <string name="error_update_open_failed">സ്റ്റോർ പേജ് തുറക്കാൻ കഴിഞ്ഞില്ല</string>
     <string name="error_voice_search_unsupported">ഈ ഉപകരണത്തിൽ വോയ്‌സ് സെർച്ച് പിന്തുണയ്ക്കുന്നില്ല</string>
     <string name="nav_summarize">പേജ് സംഗ്രഹിക്കുക</string>
     <string name="ai_summarizing">AI പേജ് സംഗ്രഹിക്കുന്നു...</string>

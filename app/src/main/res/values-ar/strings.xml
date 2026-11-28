@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">تم مسح ذاكرة التخزين المؤقت</string>
     <string name="settings_cache_failed">تعذر مسح ذاكرة التخزين المؤقت</string>
     <string name="settings_data_storage">البيانات وسعة التخزين</string>
+    <string name="settings_auto_cache_cleanup">تنظيف المواقع غير النشطة تلقائياً (أكثر من 30 يوماً)</string>
+    <string name="settings_auto_cache_cleanup_summary">يمسح مساحة تخزين المتصفح وذاكرة التخزين المؤقت لـ WebView تلقائياً في الخلفية للمواقع التي لم تتم زيارتها منذ أكثر من 30 يوماً.</string>
+    <string name="settings_auto_cache_enabled">تم تفعيل التنظيف التلقائي لذاكرة التخزين المؤقت كل 30 يوماً</string>
+    <string name="settings_auto_cache_disabled">تم إيقاف التنظيف التلقائي لذاكرة التخزين المؤقت كل 30 يوماً</string>
+    <string name="settings_cache_status_idle">حجم ذاكرة التخزين المؤقت: %1$s · يعمل الفحص في الخلفية يومياً</string>
+    <string name="settings_cache_status_last_run">حجم ذاكرة التخزين المؤقت: %1$s · مسح آخر تنظيف %2$d موقعاً غير نشط (تم تحرير %3$s)</string>
     <string name="settings_force_dark_mode">فرض الوضع الداكن</string>
     <string name="settings_force_dark_mode_summary">تطبيق المظهر الداكن تلقائياً على جميع المواقع (مثالي للتصفح على التلفزيون).</string>
     <string name="settings_dark_mode_enabled">فرض الوضع الداكن: مفعل</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">وضع لوحة الاتجاهات نشط</string>
     <string name="error_webview_missing">نظام WebView مفقود أو معطل. يتطلب هذا التطبيق WebView ليعمل.</string>
     <string name="error_generic_app">حدث خطأ في التطبيق: %1$s</string>
+    <string name="error_unknown">خطأ غير معروف</string>
+    <string name="error_download_failed">فشل التنزيل</string>
+    <string name="error_update_open_failed">تعذر فتح صفحة المتجر</string>
     <string name="error_voice_search_unsupported">البحث الصوتي غير مدعوم على هذا الجهاز</string>
     <string name="nav_summarize">تلخيص الصفحة</string>
     <string name="ai_summarizing">الذكاء الاصطناعي يقوم بتلخيص الصفحة...</string>

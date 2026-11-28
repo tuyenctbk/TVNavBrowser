@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">કેશ સાફ કરી</string>
     <string name="settings_cache_failed">કેશ સાફ કરી શકાયું નથી</string>
     <string name="settings_data_storage">ડેટા અને સ્ટોરેજ</string>
+    <string name="settings_auto_cache_cleanup">નિષ્ક્રિય સાઇટ્સ આપમેળે સાફ કરો (30+ દિવસ)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 દિવસથી વધુ સમયથી મુલાકાત ન લીધેલી વેબસાઇટ્સ માટે બેકગ્રાઉન્ડમાં બ્રાઉઝર સ્ટોરેજ અને WebView કેશ આપમેળે સાફ કરે છે.</string>
+    <string name="settings_auto_cache_enabled">આપમેળે 30-દિવસ કેશ સફાઈ સક્ષમ થઈ</string>
+    <string name="settings_auto_cache_disabled">આપમેળે 30-દિવસ કેશ સફાઈ અક્ષમ થઈ</string>
+    <string name="settings_cache_status_idle">કેશનું કદ: %1$s · બેકગ્રાઉન્ડ તપાસ દરરોજ ચાલે છે</string>
+    <string name="settings_cache_status_last_run">કેશનું કદ: %1$s · છેલ્લી સફાઈમાં %2$d નિષ્ક્રિય સાઇટ(ઓ) સાફ થઈ (%3$s ખાલી થયા)</string>
     <string name="settings_force_dark_mode">ડાર્ક મોડ ફરજિયાત કરો</string>
     <string name="settings_force_dark_mode_summary">બધી વેબસાઇટ્સ પર આપમેળે ડાર્ક થીમ લાગુ કરો (TV બ્રાઉઝિંગ માટે આદર્શ).</string>
     <string name="settings_dark_mode_enabled">ફરજિયાત ડાર્ક મોડ: સક્ષમ</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad મોડ સક્રિય છે</string>
     <string name="error_webview_missing">સિસ્ટમ WebView ખૂટે છે અથવા અક્ષમ છે.</string>
     <string name="error_generic_app">એપ્લિકેશન ભૂલ આવી: %1$s</string>
+    <string name="error_unknown">અજ્ઞાત ભૂલ</string>
+    <string name="error_download_failed">ડાઉનલોડ નિષ્ફળ થયું</string>
+    <string name="error_update_open_failed">સ્ટોર પેજ ખોલી શકાયું નહીં</string>
     <string name="error_voice_search_unsupported">આ ઉપકરણ પર વૉઇસ શોધ સપોર્ટેડ નથી</string>
     <string name="nav_summarize">પેજ સારાંશ આપો</string>
     <string name="ai_summarizing">AI પેજનો સારાંશ આપી રહ્યું છે...</string>

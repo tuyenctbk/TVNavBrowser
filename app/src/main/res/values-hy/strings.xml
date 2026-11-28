@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Քեշը մաքրված է</string>
     <string name="settings_cache_failed">Հնարավոր չեղավ մաքրել քեշը</string>
     <string name="settings_data_storage">Տվյալներ և պահեստ</string>
+    <string name="settings_auto_cache_cleanup">Ինքնաբերաբար մաքրել ոչ ակտիվ կայքերը (30+ օր)</string>
+    <string name="settings_auto_cache_cleanup_summary">Ֆոնային ռեժիմում ինքնաբերաբար մաքրում է դիտարկիչի պահոցը և WebView քեշը այն կայքերի համար, որոնք չեն այցելվել ավելի քան 30 օր։</string>
+    <string name="settings_auto_cache_enabled">30-օրյա քեշի ավտոմատ մաքրումը միացված է</string>
+    <string name="settings_auto_cache_disabled">30-օրյա քեշի ավտոմատ մաքրումը անջատված է</string>
+    <string name="settings_cache_status_idle">Քեշի չափը՝ %1$s · Ֆոնային ստուգումը կատարվում է ամեն օր</string>
+    <string name="settings_cache_status_last_run">Քեշի չափը՝ %1$s · Վերջին մաքրումը հեռացրեց %2$d ոչ ակտիվ կայք (%3$s ազատվեց)</string>
     <string name="settings_force_dark_mode">Պարտադիր մութ ռեժիմ</string>
     <string name="settings_force_dark_mode_summary">Ինքնաբերաբար կիրառել մութ թեմա բոլոր կայքերի համար (իդեալական է TV դիտման համար):</string>
     <string name="settings_dark_mode_enabled">Պարտադիր մութ ռեժիմ. Միացված է</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad ռեժիմն ակտիվ է</string>
     <string name="error_webview_missing">Համակարգային WebView-ն բացակայում է կամ անջատված է:</string>
     <string name="error_generic_app">Հավելվածի սխալ. %1$s</string>
+    <string name="error_unknown">Անհայտ սխալ</string>
+    <string name="error_download_failed">Ներբեռնումը ձախողվեց</string>
+    <string name="error_update_open_failed">Հնարավոր չեղավ բացել խանութի էջը</string>
     <string name="error_voice_search_unsupported">Ձայնային որոնումը չի աջակցվում այս սարքում</string>
     <string name="nav_summarize">Ամփոփել էջը</string>
     <string name="ai_summarizing">AI-ն ամփոփում է էջը...</string>

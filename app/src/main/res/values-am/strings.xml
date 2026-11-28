@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">መሸጎጫ ተጠርጓል</string>
     <string name="settings_cache_failed">መሸጎጫውን ማጽዳት አልተቻለም</string>
     <string name="settings_data_storage">ዳታ እና ማከማቻ</string>
+    <string name="settings_auto_cache_cleanup">ንቁ ያልሆኑ ጣቢያዎችን በራስ-ሰር አጽዳ (30+ ቀናት)</string>
+    <string name="settings_auto_cache_cleanup_summary">ከ30 ቀናት በላይ ላልተጎበኙ ድረ-ገጾች የአሳሽ ማከማቻ እና የWebView መሸጎጫን በጀርባ ውስጥ በራስ-ሰር ያጸዳል።</string>
+    <string name="settings_auto_cache_enabled">ራስ-ሰር የ30-ቀን መሸጎጫ ማጽዳት ነቅቷል</string>
+    <string name="settings_auto_cache_disabled">ራስ-ሰር የ30-ቀን መሸጎጫ ማጽዳት ተሰናክሏል</string>
+    <string name="settings_cache_status_idle">የመሸጎጫ መጠን: %1$s · የጀርባ ፍተሻ በየቀኑ ይሰራል</string>
+    <string name="settings_cache_status_last_run">የመሸጎጫ መጠን: %1$s · የመጨረሻው ጽዳት %2$d ንቁ ያልሆነ ጣቢያ(ዎች) አጽድቷል (%3$s ነጻ ሆኗል)</string>
     <string name="settings_force_dark_mode">ጨለማ ሁነታን አስገድድ</string>
     <string name="settings_force_dark_mode_summary">ለሁሉም ድር ጣቢያዎች የጨለማ ገጽታን በራስ-ሰር ይተግብሩ (ለቲቪ አሰሳ ተስማሚ)።</string>
     <string name="settings_dark_mode_enabled">ጨለማ ሁነታን አስገድድ፡ ተችሏል</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">የዲ-ፓድ ሁነታ ገባሪ ነው</string>
     <string name="error_webview_missing">የስርዓት WebView ጠፍቷል ወይም ተሰናክሏል።</string>
     <string name="error_generic_app">የመተግበሪያ ስህተት ተከስቷል፡ %1$s</string>
+    <string name="error_unknown">ያልታወቀ ስህተት</string>
+    <string name="error_download_failed">ማውረድ አልተሳካም</string>
+    <string name="error_update_open_failed">የመደብር ገጽ መክፈት አልተቻለም</string>
     <string name="error_voice_search_unsupported">የድምጽ ፍለጋ በዚህ መሣሪያ ላይ አይደገፍም</string>
     <string name="nav_summarize">ገጹን ማጠቃለያ</string>
     <string name="ai_summarizing">AI ገጽን በማጠቃለል ላይ ነው...</string>

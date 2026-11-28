@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Buffer tømt</string>
     <string name="settings_cache_failed">Kunne ikke tømme buffer</string>
     <string name="settings_data_storage">Data og lagring</string>
+    <string name="settings_auto_cache_cleanup">Rydd inaktive nettsteder automatisk (30+ dager)</string>
+    <string name="settings_auto_cache_cleanup_summary">Tømmer automatisk nettleserlagring og WebView-hurtigbuffer i bakgrunnen for nettsteder som ikke er besøkt på over 30 dager.</string>
+    <string name="settings_auto_cache_enabled">Automatisk 30-dagers hurtigbufferrydding aktivert</string>
+    <string name="settings_auto_cache_disabled">Automatisk 30-dagers hurtigbufferrydding deaktivert</string>
+    <string name="settings_cache_status_idle">Hurtigbufferstørrelse: %1$s · Bakgrunnssjekk kjører daglig</string>
+    <string name="settings_cache_status_last_run">Hurtigbufferstørrelse: %1$s · Siste rydding tømte %2$d inaktive nettsteder (%3$s frigjort)</string>
     <string name="settings_force_dark_mode">Tving mørk modus</string>
     <string name="settings_force_dark_mode_summary">Bruk mørkt tema automatisk på alle nettsteder (ideelt for TV-surfing).</string>
     <string name="settings_dark_mode_enabled">Tvungen mørk modus: Aktivert</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad-modus aktiv</string>
     <string name="error_webview_missing">System WebView mangler eller er deaktivert.</string>
     <string name="error_generic_app">App-feil oppsto: %1$s</string>
+    <string name="error_unknown">Ukjent feil</string>
+    <string name="error_download_failed">Nedlasting mislyktes</string>
+    <string name="error_update_open_failed">Kan ikke åpne butikksiden</string>
     <string name="error_voice_search_unsupported">Talesøk støttes ikke på denne enheten</string>
     <string name="nav_summarize">Oppsummer side</string>
     <string name="ai_summarizing">KI oppsummerer siden...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">کیشے صاف کر دیا گیا</string>
     <string name="settings_cache_failed">کیشے صاف نہیں کیا جا سکا</string>
     <string name="settings_data_storage">ڈیٹا اور اسٹوریج</string>
+    <string name="settings_auto_cache_cleanup">غیر فعال سائٹس کو خودکار طور پر صاف کریں (30+ دن)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 دن سے زیادہ عرصے تک نہ دیکھی گئی ویب سائٹس کے لیے براؤزر اسٹوریج اور WebView کیشے کو پس منظر میں خودکار طور پر صاف کرتا ہے۔</string>
+    <string name="settings_auto_cache_enabled">خودکار 30 روزہ کیشے صفائی فعال ہو گئی</string>
+    <string name="settings_auto_cache_disabled">خودکار 30 روزہ کیشے صفائی غیر فعال ہو گئی</string>
+    <string name="settings_cache_status_idle">کیشے کا سائز: %1$s · پس منظر کی جانچ روزانہ چلتی ہے</string>
+    <string name="settings_cache_status_last_run">کیشے کا سائز: %1$s · آخری صفائی نے %2$d غیر فعال سائٹس صاف کیں (%3$s خالی ہوا)</string>
     <string name="settings_force_dark_mode">ڈارک موڈ لازمی کریں</string>
     <string name="settings_force_dark_mode_summary">تمام ویب سائٹس پر خود بخود ڈارک تھیم لاگو کریں (ٹی وی براؤزنگ کے لیے بہترین)۔</string>
     <string name="settings_dark_mode_enabled">لازمی ڈارک موڈ: فعال</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad موڈ فعال ہے</string>
     <string name="error_webview_missing">سسٹم WebView غائب ہے یا غیر فعال ہے۔</string>
     <string name="error_generic_app">ایپلی کیشن کی خرابی ہوئی: %1$s</string>
+    <string name="error_unknown">نامعلوم خرابی</string>
+    <string name="error_download_failed">ڈاؤن لوڈ ناکام ہو گیا</string>
+    <string name="error_update_open_failed">اسٹور صفحہ کھولنے سے قاصر</string>
     <string name="error_voice_search_unsupported">اس ڈیوائس پر وائس سرچ کی سہولت موجود نہیں ہے</string>
     <string name="nav_summarize">صفحہ کا خلاصہ کریں</string>
     <string name="ai_summarizing">AI صفحہ کا خلاصہ کر رہا ہے...</string>

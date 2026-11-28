@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">המטמון נוקה</string>
     <string name="settings_cache_failed">לא ניתן היה לנקות את המטמון</string>
     <string name="settings_data_storage">נתונים ואחסון</string>
+    <string name="settings_auto_cache_cleanup">ניקוי אוטומטי של אתרים לא פעילים (30+ ימים)</string>
+    <string name="settings_auto_cache_cleanup_summary">מנקה אוטומטית ברקע את אחסון הדפדפן ומטמון WebView עבור אתרים שלא ביקרת בהם מעל 30 ימים.</string>
+    <string name="settings_auto_cache_enabled">ניקוי מטמון אוטומטי ל-30 ימים הופעל</string>
+    <string name="settings_auto_cache_disabled">ניקוי מטמון אוטומטי ל-30 ימים הושבת</string>
+    <string name="settings_cache_status_idle">גודל מטמון: %1$s · בדיקת הרקע פועלת מדי יום</string>
+    <string name="settings_cache_status_last_run">גודל מטמון: %1$s · הניקוי האחרון מחק %2$d אתרים לא פעילים (פונו %3$s)</string>
     <string name="settings_force_dark_mode">כפה מצב כהה</string>
     <string name="settings_force_dark_mode_summary">החל אוטומטית עיצוב כהה על כל האתרים (אידיאלי לצפייה בטלוויזיה).</string>
     <string name="settings_dark_mode_enabled">כפיית מצב כהה: מופעל</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">מצב D-Pad פעיל</string>
     <string name="error_webview_missing">WebView המערכת חסר או מושבת.</string>
     <string name="error_generic_app">אירעה שגיאת אפליקציה: %1$s</string>
+    <string name="error_unknown">שגיאה לא ידועה</string>
+    <string name="error_download_failed">ההורדה נכשלה</string>
+    <string name="error_update_open_failed">לא ניתן לפתוח את דף החנות</string>
     <string name="error_voice_search_unsupported">חיפוש קולי אינו נתמך במכשיר זה</string>
     <string name="nav_summarize">סכם דף</string>
     <string name="ai_summarizing">ה-AI מסכם את הדף...</string>

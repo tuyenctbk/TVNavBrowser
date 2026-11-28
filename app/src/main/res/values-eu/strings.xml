@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cachea garbituta</string>
     <string name="settings_cache_failed">Ezin izan da cachea garbitu</string>
     <string name="settings_data_storage">Datuak eta biltegiratzea</string>
+    <string name="settings_auto_cache_cleanup">Garbitu automatikoki gune inaktiboak (30+ egun)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automatikoki garbitzen ditu arakatzailearen biltegiratzea eta WebView cachea atzeko planoan 30 egun baino gehiago bisitatu gabeko webguneetarako.</string>
+    <string name="settings_auto_cache_enabled">30 eguneko cachearen garbiketa automatikoa gaituta</string>
+    <string name="settings_auto_cache_disabled">30 eguneko cachearen garbiketa automatikoa desgaituta</string>
+    <string name="settings_cache_status_idle">Cachearen tamaina: %1$s · Atzeko planoko egiaztapena egunero egiten da</string>
+    <string name="settings_cache_status_last_run">Cachearen tamaina: %1$s · Azken garbiketaren bidez %2$d gune inaktibo garbitu dira (%3$s askatuta)</string>
     <string name="settings_force_dark_mode">Behartu modu iluna</string>
     <string name="settings_force_dark_mode_summary">Aplikatu automatikoki gai iluna webgune guztiei (egokia TV bidez nabigatzeko).</string>
     <string name="settings_dark_mode_enabled">Behartu modu iluna: Aktibatuta</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad modua aktibo dago</string>
     <string name="error_webview_missing">Sistemako WebView falta da edo desgaituta dago.</string>
     <string name="error_generic_app">Aplikazioaren errorea: %1$s</string>
+    <string name="error_unknown">Errore ezezaguna</string>
+    <string name="error_download_failed">Deskargak huts egin du</string>
+    <string name="error_update_open_failed">Ezin izan da dendako orria ireki</string>
     <string name="error_voice_search_unsupported">Ahots-bilaketa ez da onartzen gailu honetan</string>
     <string name="nav_summarize">Laburtu orria</string>
     <string name="ai_summarizing">Adimen artifiziala orria laburtzen ari da...</string>
@@ -77,7 +86,7 @@
     <string name="ai_error_key_missing">AI eginbideak ez daude eskuragarri une honetan (Gakoa falta da).</string>
     <string name="ai_error_empty">Ez da testurik aurkitu orri honetan laburtzeko.</string>
     <string name="ai_error_generic">AI laburpenak huts egin du. Saiatu berriro geroago.</string>
-    <string name="ai_status_retrying">Zerbitzua lanpetuta,%sprobatzen...</string>
+    <string name="ai_status_retrying">Zerbitzua lanpetuta dago, %s probatzen...</string>
     <string name="ai_local_summary_note">Oharra: Lineaz kanpoko erauzketa erakusten, AI hornitzaileak ezin direlako atzitu.</string>
     <string name="share_title">Partekatu NaviTV Browser</string>
     <string name="share_message">Lagundu besteei Android TV-n nabigazio-esperientzia onena aurkitzen!</string>

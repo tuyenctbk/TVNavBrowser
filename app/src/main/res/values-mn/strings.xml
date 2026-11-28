@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кэш устгагдлаа</string>
     <string name="settings_cache_failed">Кэшийг устгаж чадсангүй</string>
     <string name="settings_data_storage">Өгөгдөл ба санах ой</string>
+    <string name="settings_auto_cache_cleanup">Идэвхгүй сайтуудыг автоматаар цэвэрлэх (30+ хоног)</string>
+    <string name="settings_auto_cache_cleanup_summary">30-аас дээш хоног зочлоогүй вэбсайтуудын хөтчийн санах ой болон WebView кэшийг ард автоматаар цэвэрлэнэ.</string>
+    <string name="settings_auto_cache_enabled">30 хоногийн автомат кэш цэвэрлэлт идэвхжлээ</string>
+    <string name="settings_auto_cache_disabled">30 хоногийн автомат кэш цэвэрлэлт идэвхгүй боллоо</string>
+    <string name="settings_cache_status_idle">Кэшийн хэмжээ: %1$s · Ар талын шалгалт өдөр бүр ажиллана</string>
+    <string name="settings_cache_status_last_run">Кэшийн хэмжээ: %1$s · Сүүлийн цэвэрлэлтээр %2$d идэвхгүй сайт цэвэрлэгдлээ (%3$s чөлөөлөгдсөн)</string>
     <string name="settings_force_dark_mode">Харанхуй горимыг шахах</string>
     <string name="settings_force_dark_mode_summary">Бүх вэб сайтуудад автоматаар харанхуй загвар хэрэвлэх (TV-д тохиромжтой).</string>
     <string name="settings_dark_mode_enabled">Харанхуй горим: Идэвхжүүлсэн</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad горим идэвхтэй байна</string>
     <string name="error_webview_missing">Системийн WebView байхгүй эсвэл идэвхгүй болсон байна.</string>
     <string name="error_generic_app">Програмын алдаа гарлаа: %1$s</string>
+    <string name="error_unknown">Тодорхойгүй алдаа</string>
+    <string name="error_download_failed">Татаж чадсангүй</string>
+    <string name="error_update_open_failed">Дэлгүүрийн хуудсыг нээх боломжгүй</string>
     <string name="error_voice_search_unsupported">Энэ төхөөрөмж дээр дуут хайлтыг дэмжихгүй байна</string>
     <string name="nav_summarize">Хуудсыг дүгнэх</string>
     <string name="ai_summarizing">AI хуудсыг дүгнэж байна...</string>

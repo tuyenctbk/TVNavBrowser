@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кэш ачышчаны</string>
     <string name="settings_cache_failed">Не ўдалося ачысціць кэш</string>
     <string name="settings_data_storage">Даныя і сховішча</string>
+    <string name="settings_auto_cache_cleanup">Аўтаачыстка неактыўных сайтаў (30+ дзён)</string>
+    <string name="settings_auto_cache_cleanup_summary">Аўтаматычна ачышчае сховішча браўзера і кэш WebView у фонавым рэжыме для сайтаў, якія не наведваліся больш за 30 дзён.</string>
+    <string name="settings_auto_cache_enabled">Аўтаматычная 30-дзённая ачыстка кэша ўключана</string>
+    <string name="settings_auto_cache_disabled">Аўтаматычная 30-дзённая ачыстка кэша адключана</string>
+    <string name="settings_cache_status_idle">Памер кэша: %1$s · Фонавая праверка выконваецца штодня</string>
+    <string name="settings_cache_status_last_run">Памер кэша: %1$s · Апошняя ачыстка выдаліла %2$d неактыўных сайтаў (вызвалена %3$s)</string>
     <string name="settings_force_dark_mode">Прымусовы цёмны рэжым</string>
     <string name="settings_force_dark_mode_summary">Аўтаматычна прымяняць цёмную тэму да ўсіх сайтаў (ідэальна для ТБ).</string>
     <string name="settings_dark_mode_enabled">Цёмны рэжым: Уключана</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Рэжым D-Pad актыўны</string>
     <string name="error_webview_missing">Сістэмны WebView адсутнічае або адключаны.</string>
     <string name="error_generic_app">Памылка праграмы: %1$s</string>
+    <string name="error_unknown">Невядомая памылка</string>
+    <string name="error_download_failed">Памылка спампоўкі</string>
+    <string name="error_update_open_failed">Не ўдалося адкрыць старонку крамы</string>
     <string name="error_voice_search_unsupported">Галасавы пошук не падтрымліваецца на гэтай прыладзе</string>
     <string name="nav_summarize">Абагульніць старонку</string>
     <string name="ai_summarizing">Штучны інтэлект абагульняе старонку...</string>

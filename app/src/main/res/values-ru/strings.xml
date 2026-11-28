@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кэш очищен</string>
     <string name="settings_cache_failed">Не удалось очистить кэш</string>
     <string name="settings_data_storage">Данные и хранилище</string>
+    <string name="settings_auto_cache_cleanup">Автоочистка неактивных сайтов (30+ дней)</string>
+    <string name="settings_auto_cache_cleanup_summary">Автоматически очищает хранилище браузера и кэш WebView в фоновом режиме для сайтов, которые не посещались более 30 дней.</string>
+    <string name="settings_auto_cache_enabled">Автоматическая 30-дневная очистка кэша включена</string>
+    <string name="settings_auto_cache_disabled">Автоматическая 30-дневная очистка кэша отключена</string>
+    <string name="settings_cache_status_idle">Размер кэша: %1$s · Фоновая проверка выполняется ежедневно</string>
+    <string name="settings_cache_status_last_run">Размер кэша: %1$s · Последняя очистка удалила %2$d неактивных сайтов (освобождено %3$s)</string>
     <string name="settings_force_dark_mode">Принудительный темный режим</string>
     <string name="settings_force_dark_mode_summary">Автоматически применять темную тему ко всем сайтам (идеально для ТВ).</string>
     <string name="settings_dark_mode_enabled">Темный режим: Включен</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Режим D-Pad активен</string>
     <string name="error_webview_missing">Системный WebView отсутствует или отключен.</string>
     <string name="error_generic_app">Ошибка приложения: %1$s</string>
+    <string name="error_unknown">Неизвестная ошибка</string>
+    <string name="error_download_failed">Ошибка загрузки</string>
+    <string name="error_update_open_failed">Не удалось открыть страницу магазина</string>
     <string name="error_voice_search_unsupported">Голосовой поиск не поддерживается на этом устройстве</string>
     <string name="nav_summarize">Сводка страницы</string>
     <string name="ai_summarizing">ИИ составляет сводку страницы...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ລຶບ Cache ແລ້ວ</string>
     <string name="settings_cache_failed">ບໍ່ສາມາດລຶບ Cache ໄດ້</string>
     <string name="settings_data_storage">ຂໍ້ມູນ ແລະ ບ່ອນຈັດເກັບ</string>
+    <string name="settings_auto_cache_cleanup">ລຶບລ້າງເວັບໄຊທີ່ບໍ່ໄດ້ໃຊ້ງານອັດຕະໂນມັດ (30+ ມື້)</string>
+    <string name="settings_auto_cache_cleanup_summary">ລຶບລ້າງພື້ນທີ່ເກັບຂໍ້ມູນຂອງບຣາວເຊີ ແລະ ແຄສ WebView ໃນພື້ນຫຼັງໂດຍອັດຕະໂນມັດສຳລັບເວັບໄຊທີ່ບໍ່ໄດ້ເຂົ້າຊົມເກີນ 30 ມື້.</string>
+    <string name="settings_auto_cache_enabled">ເປີດໃຊ້ການລຶບລ້າງແຄສອັດຕະໂນມັດ 30 ມື້ແລ້ວ</string>
+    <string name="settings_auto_cache_disabled">ປິດໃຊ້ການລຶບລ້າງແຄສອັດຕະໂນມັດ 30 ມື້ແລ້ວ</string>
+    <string name="settings_cache_status_idle">ຂະໜາດແຄສ: %1$s · ການກວດສອບພື້ນຫຼັງເຮັດວຽກທຸກມື້</string>
+    <string name="settings_cache_status_last_run">ຂະໜາດແຄສ: %1$s · ການລຶບລ້າງຄັ້ງຫຼ້າສຸດລຶບ %2$d ເວັບໄຊທີ່ບໍ່ໄດ້ໃຊ້ງານ (ວ່າງຂຶ້ນ %3$s)</string>
     <string name="settings_force_dark_mode">ບັງຄັບໂໝດມືດ</string>
     <string name="settings_force_dark_mode_summary">ໃຊ້ທີມມືດກັບທຸກເວັບໄຊໂດຍອັດຕະໂນມັດ (ເໝາະສຳລັບການທ່ອງເວັບໃນ TV).</string>
     <string name="settings_dark_mode_enabled">ບັງຄັບໂໝດມືດ: ເປີດໃຊ້ແລ້ວ</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">ໂໝດ D-Pad ເຮັດວຽກຢູ່</string>
     <string name="error_webview_missing">System WebView ຫາຍໄປ ຫຼື ຖືກປິດໃຊ້ງານ.</string>
     <string name="error_generic_app">ເກີດຂໍ້ຜິດພາດຂອງແອັບພລິເຄຊັນ: %1$s</string>
+    <string name="error_unknown">ຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກ</string>
+    <string name="error_download_failed">ດາວໂຫຼດບໍ່ສຳເລັດ</string>
+    <string name="error_update_open_failed">ບໍ່ສາມາດເປີດໜ້າຮ້ານຄ້າໄດ້</string>
     <string name="error_voice_search_unsupported">ບໍ່ຮອງຮັບການຄົ້ນຫາດ້ວຍສຽງໃນອຸປະກອນນີ້</string>
     <string name="nav_summarize">ສະຫຼຸບໜ້າເວັບ</string>
     <string name="ai_summarizing">AI ກຳລັງສະຫຼຸບໜ້າເວັບ...</string>

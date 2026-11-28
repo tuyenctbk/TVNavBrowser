@@ -88,6 +88,9 @@
     <string name="mode_dpad">D-Pad Mode Active</string>
     <string name="error_webview_missing">System WebView is missing or disabled. This app requires WebView to function. Please check your device settings.</string>
     <string name="error_generic_app">Application error occurred: %1$s</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_download_failed">Download failed</string>
+    <string name="error_update_open_failed">Unable to open store page</string>
     <string name="error_voice_search_unsupported">Voice search is not supported on this device</string>
 
     <string name="nav_summarize">Summarize Page</string>

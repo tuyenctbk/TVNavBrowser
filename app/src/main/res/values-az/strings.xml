@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Keş təmizləndi</string>
     <string name="settings_cache_failed">Keşi təmizləmək mümkün olmadı</string>
     <string name="settings_data_storage">Data və yaddaş</string>
+    <string name="settings_auto_cache_cleanup">Qeyri-aktiv saytları avtomatik təmizlə (30+ gün)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 gündən çox ziyarət edilməyən veb-saytlar üçün brauzer yaddaşını və WebView keşini arxa planda avtomatik təmizləyir.</string>
+    <string name="settings_auto_cache_enabled">Avtomatik 30 günlük keş təmizləmə aktiv edildi</string>
+    <string name="settings_auto_cache_disabled">Avtomatik 30 günlük keş təmizləmə söndürüldü</string>
+    <string name="settings_cache_status_idle">Keş ölçüsü: %1$s · Arxa plan yoxlaması gündəlik işləyir</string>
+    <string name="settings_cache_status_last_run">Keş ölçüsü: %1$s · Son təmizləmə %2$d qeyri-aktiv saytı təmizlədi (%3$s boşaldıldı)</string>
     <string name="settings_force_dark_mode">Məcburi qaranlıq rejim</string>
     <string name="settings_force_dark_mode_summary">Bütün veb saytlara avtomatik olaraq qaranlıq mövzu tətbiq edin (TV baxışı üçün idealdır).</string>
     <string name="settings_dark_mode_enabled">Məcburi qaranlıq rejim: Aktivdir</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad rejimi aktivdir</string>
     <string name="error_webview_missing">Sistem WebView-i yoxdur və ya söndürülüb.</string>
     <string name="error_generic_app">Tətbiq xətası baş verdi: %1$s</string>
+    <string name="error_unknown">Naməlum xəta</string>
+    <string name="error_download_failed">Endirmə uğursuz oldu</string>
+    <string name="error_update_open_failed">Mağaza səhifəsini açmaq mümkün olmadı</string>
     <string name="error_voice_search_unsupported">Səsli axtarış bu cihazda dəstəklənmir</string>
     <string name="nav_summarize">Səhifəni xülasə et</string>
     <string name="ai_summarizing">Süni intellekt səhifəni xülasə edir...</string>
@@ -77,7 +86,7 @@
     <string name="ai_error_key_missing">AI funksiyaları hazırda əlçatan deyil (Açar yoxdur).</string>
     <string name="ai_error_empty">Bu səhifədə xülasə etmək üçün mətn tapılmadı.</string>
     <string name="ai_error_generic">AI xülasəsi uğursuz oldu. Zəhmət olmasa bir az sonra yenidən cəhd edin.</string>
-    <string name="ai_status_retrying">Xidmət məşğuldur,%scəhdi...</string>
+    <string name="ai_status_retrying">Xidmət məşğuldur, %s sınanır...</string>
     <string name="ai_local_summary_note">Qeyd: AI provayderləri əlçatmaz olduğu üçün oflayn ekstraksiya göstərilir.</string>
     <string name="share_title">NaviTV Browser-i paylaş</string>
     <string name="share_message">Başqalarına Android TV-də ən yaxşı baxış təcrübəsini kəşf etməyə kömək edin!</string>

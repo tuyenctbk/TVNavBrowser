@@ -25,6 +25,7 @@ import com.tdpham.navitvbrowser.util.EmbeddedAdBlocker
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
 import com.tdpham.navitvbrowser.util.UrlUtils
 import com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -414,7 +415,8 @@ class SettingsActivity : ComponentActivity() {
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) { db.historyDao().clearAll() }
                         FirebaseInitializer.logEvent("settings_history_cleared")
-                        Toast.makeText(this@SettingsActivity, R.string.settings_history_cleared, Toast.LENGTH_SHORT).show()
+                        if (isFinishing || isDestroyed) return@launch
+                        Toast.makeText(applicationContext, R.string.settings_history_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
@@ -433,7 +435,8 @@ class SettingsActivity : ComponentActivity() {
                             BookmarkSyncManager.clearRemoteBookmarks(applicationContext)
                         }
                         FirebaseInitializer.logEvent("settings_bookmarks_cleared")
-                        Toast.makeText(this@SettingsActivity, R.string.settings_bookmarks_cleared, Toast.LENGTH_SHORT).show()
+                        if (isFinishing || isDestroyed) return@launch
+                        Toast.makeText(applicationContext, R.string.settings_bookmarks_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
@@ -442,6 +445,7 @@ class SettingsActivity : ComponentActivity() {
 
         val switchAutoCacheCleanup: Switch? = findViewById(R.id.switchAutoCacheCleanup)
         val tvCacheMaintenanceStatus: TextView? = findViewById(R.id.tvCacheMaintenanceStatus)
+        switchAutoCacheCleanup?.let { FocusAnimationHelper.apply(it) }
 
         fun refreshCacheMaintenanceStatus() {
             lifecycleScope.launch {
@@ -450,6 +454,7 @@ class SettingsActivity : ComponentActivity() {
                     val summary = com.tdpham.navitvbrowser.util.WebViewCacheManager.getLastCleanupSummary(applicationContext)
                     size to summary
                 }
+                if (isFinishing || isDestroyed) return@launch
                 val formattedSize = com.tdpham.navitvbrowser.util.WebViewCacheManager.formatByteSize(sizeBytes)
                 tvCacheMaintenanceStatus?.text = if (lastSummary != null && (lastSummary.inactiveOriginsCleared > 0 || lastSummary.totalBytesFreed > 0L)) {
                     getString(
@@ -489,15 +494,20 @@ class SettingsActivity : ComponentActivity() {
                     lifecycleScope.launch {
                         try {
                             val cleared = com.tdpham.navitvbrowser.util.WebViewCacheManager.clearEntireCache(applicationContext)
+                            if (isFinishing || isDestroyed) return@launch
                             if (cleared) {
                                 FirebaseInitializer.logEvent("settings_cache_cleared")
-                                Toast.makeText(this@SettingsActivity, R.string.settings_cache_cleared, Toast.LENGTH_SHORT).show()
+                                Toast.makeText(applicationContext, R.string.settings_cache_cleared, Toast.LENGTH_SHORT).show()
                                 refreshCacheMaintenanceStatus()
                             } else {
-                                Toast.makeText(this@SettingsActivity, R.string.settings_cache_failed, Toast.LENGTH_SHORT).show()
+                                Toast.makeText(applicationContext, R.string.settings_cache_failed, Toast.LENGTH_SHORT).show()
                             }
+                        } catch (e: CancellationException) {
+                            throw e
                         } catch (_: Exception) {
-                            Toast.makeText(this@SettingsActivity, R.string.settings_cache_failed, Toast.LENGTH_SHORT).show()
+                            if (!isFinishing && !isDestroyed) {
+                                Toast.makeText(applicationContext, R.string.settings_cache_failed, Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
                 }

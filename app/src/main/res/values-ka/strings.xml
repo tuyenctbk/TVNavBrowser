@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">ქეში წაშლილია</string>
     <string name="settings_cache_failed">ქეშის წაშლა ვერ მოხერხდა</string>
     <string name="settings_data_storage">მონაცემები და მეხსიერება</string>
+    <string name="settings_auto_cache_cleanup">არააქტიური საიტების ავტომატური გასუფთავება (30+ დღე)</string>
+    <string name="settings_auto_cache_cleanup_summary">ფონურ რეჟიმში ავტომატურად ასუფთავებს ბრაუზერის საცავსა და WebView-ის ქეშს იმ ვებსაიტებისთვის, რომლებსაც 30 დღეზე მეტია არ ეწვიეთ.</string>
+    <string name="settings_auto_cache_enabled">30-დღიანი ავტომატური ქეშის გასუფთავება ჩართულია</string>
+    <string name="settings_auto_cache_disabled">30-დღიანი ავტომატური ქეშის გასუფთავება გამორთულია</string>
+    <string name="settings_cache_status_idle">ქეშის ზომა: %1$s · ფონური შემოწმება ყოველდღიურად სრულდება</string>
+    <string name="settings_cache_status_last_run">ქეშის ზომა: %1$s · ბოლო გასუფთავებამ წაშალა %2$d არააქტიური საიტი (გათავისუფლდა %3$s)</string>
     <string name="settings_force_dark_mode">მუქი რეჟიმის იძულება</string>
     <string name="settings_force_dark_mode_summary">ავტომატურად გამოიყენეთ მუქი თემა ყველა საიტისთვის (იდეალურია TV-სთვის).</string>
     <string name="settings_dark_mode_enabled">იძულებითი მუქი რეჟიმი: ჩართულია</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad რეჟიმი აქტიურია</string>
     <string name="error_webview_missing">სისტემური WebView აკლია ან გამორთულია.</string>
     <string name="error_generic_app">მოხდა აპლიკაციის შეცდომა: %1$s</string>
+    <string name="error_unknown">უცნობი შეცდომა</string>
+    <string name="error_download_failed">ჩამოტვირთვა ვერ მოხერხდა</string>
+    <string name="error_update_open_failed">მაღაზიის გვერდის გახსნა ვერ მოხერხდა</string>
     <string name="error_voice_search_unsupported">ხმოვანი ძიება ამ მოწყობილობაზე მხარდაჭერილი არ არის</string>
     <string name="nav_summarize">გვერდის შეჯამება</string>
     <string name="ai_summarizing">AI აჯამებს გვერდს...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Mezipaměť vymazána</string>
     <string name="settings_cache_failed">Nepodařilo se vymazat mezipaměť</string>
     <string name="settings_data_storage">Data a úložiště</string>
+    <string name="settings_auto_cache_cleanup">Automaticky čistit neaktivní weby (30+ dní)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automaticky na pozadí maže úložiště prohlížeče a mezipaměť WebView pro weby nenavštívené déle než 30 dní.</string>
+    <string name="settings_auto_cache_enabled">Automatické 30denní čištění mezipaměti zapnuto</string>
+    <string name="settings_auto_cache_disabled">Automatické 30denní čištění mezipaměti vypnuto</string>
+    <string name="settings_cache_status_idle">Velikost mezipaměti: %1$s · Kontrola na pozadí probíhá denně</string>
+    <string name="settings_cache_status_last_run">Velikost mezipaměti: %1$s · Poslední čištění odstranilo %2$d neaktivních webů (uvolněno %3$s)</string>
     <string name="settings_force_dark_mode">Vynutit tmavý režim</string>
     <string name="settings_force_dark_mode_summary">Automaticky použít tmavý motiv na všechny weby (ideální pro prohlížení na TV).</string>
     <string name="settings_dark_mode_enabled">Vynucený tmavý režim: Zapnuto</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Režim směrového ovladače aktivní</string>
     <string name="error_webview_missing">Systémové WebView chybí nebo je zakázáno.</string>
     <string name="error_generic_app">Došlo k chybě aplikace: %1$s</string>
+    <string name="error_unknown">Neznámá chyba</string>
+    <string name="error_download_failed">Stahování selhalo</string>
+    <string name="error_update_open_failed">Nelze otevřít stránku obchodu</string>
     <string name="error_voice_search_unsupported">Hlasové vyhledávání není na tomto zařízení podporováno</string>
     <string name="nav_summarize">Shrnout stránku</string>
     <string name="ai_summarizing">AI shrnuje stránku...</string>

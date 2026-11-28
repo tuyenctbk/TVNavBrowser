@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Đã xóa bộ nhớ đệm</string>
     <string name="settings_cache_failed">Không thể xóa bộ nhớ đệm</string>
     <string name="settings_data_storage">Dữ liệu &amp; Bộ nhớ</string>
+    <string name="settings_auto_cache_cleanup">Tự động dọn trang không hoạt động (30+ ngày)</string>
+    <string name="settings_auto_cache_cleanup_summary">Tự động xóa bộ nhớ trình duyệt và bộ nhớ đệm WebView trong nền đối với các trang web không truy cập quá 30 ngày.</string>
+    <string name="settings_auto_cache_enabled">Đã bật tự động dọn bộ nhớ đệm 30 ngày</string>
+    <string name="settings_auto_cache_disabled">Đã tắt tự động dọn bộ nhớ đệm 30 ngày</string>
+    <string name="settings_cache_status_idle">Dung lượng đệm: %1$s · Kiểm tra nền hằng ngày</string>
+    <string name="settings_cache_status_last_run">Dung lượng đệm: %1$s · Lần dọn gần nhất đã xóa %2$d trang không hoạt động (giải phóng %3$s)</string>
     <string name="settings_force_dark_mode">Chế độ tối bắt buộc</string>
     <string name="settings_force_dark_mode_summary">Tự động áp dụng giao diện tối cho tất cả trang web (Tốt nhất cho TV).</string>
     <string name="settings_dark_mode_enabled">Chế độ tối: Bật</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Chế độ D-Pad đang hoạt động</string>
     <string name="error_webview_missing">System WebView bị thiếu hoặc bị vô hiệu hóa. Ứng dụng này cần WebView để hoạt động. Vui lòng kiểm tra cài đặt thiết bị.</string>
     <string name="error_generic_app">Lỗi ứng dụng: %1$s</string>
+    <string name="error_unknown">Lỗi không xác định</string>
+    <string name="error_download_failed">Tải xuống thất bại</string>
+    <string name="error_update_open_failed">Không thể mở trang cửa hàng</string>
     <string name="error_voice_search_unsupported">Tìm kiếm bằng giọng nói không được hỗ trợ trên thiết bị này</string>
     <string name="nav_summarize">Tóm tắt trang</string>
     <string name="ai_summarizing">AI đang tóm tắt nội dung...</string>

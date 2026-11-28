@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Na-clear na ang cache</string>
     <string name="settings_cache_failed">Hindi ma-clear ang cache</string>
     <string name="settings_data_storage">Data at storage</string>
+    <string name="settings_auto_cache_cleanup">Awtomatikong linisin ang mga hindi aktibong site (30+ araw)</string>
+    <string name="settings_auto_cache_cleanup_summary">Awtomatikong nililinis ang storage ng browser at WebView cache sa background para sa mga website na hindi binisita nang mahigit 30 araw.</string>
+    <string name="settings_auto_cache_enabled">Naka-enable ang awtomatikong 30-araw na paglilinis ng cache</string>
+    <string name="settings_auto_cache_disabled">Naka-disable ang awtomatikong 30-araw na paglilinis ng cache</string>
+    <string name="settings_cache_status_idle">Laki ng cache: %1$s · Araw-araw ang pagsusuri sa background</string>
+    <string name="settings_cache_status_last_run">Laki ng cache: %1$s · Nilinis ng huling paglilinis ang %2$d hindi aktibong site (%3$s ang napalaya)</string>
     <string name="settings_force_dark_mode">Puwersahin ang Dark Mode</string>
     <string name="settings_force_dark_mode_summary">Awtomatikong ilapat ang dark theme sa lahat ng website (Mainam para sa pag-browse sa TV).</string>
     <string name="settings_dark_mode_enabled">Puwersahang Dark Mode: Naka-enable</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Aktibo ang D-Pad Mode</string>
     <string name="error_webview_missing">Nawawala o naka-disable ang System WebView. Kailangan ng app na ito ang WebView para gumana.</string>
     <string name="error_generic_app">Nagkaroon ng error sa application: %1$s</string>
+    <string name="error_unknown">Hindi kilalang error</string>
+    <string name="error_download_failed">Nabigo ang pag-download</string>
+    <string name="error_update_open_failed">Hindi mabuksan ang pahina ng tindahan</string>
     <string name="error_voice_search_unsupported">Hindi suportado ang voice search sa device na ito</string>
     <string name="nav_summarize">I-summarize ang Pahina</string>
     <string name="ai_summarizing">Nagsusuma ang AI ng pahina...</string>
@@ -161,9 +170,9 @@
     <string name="donation_method_google_play">Google Play In-App na Pagbili</string>
     <string name="donation_method_paypal">PayPal at Live na QR Code</string>
     <string name="donation_method_kofi">Suportahan sa pamamagitan ng Ko-fi</string>
-    <string name="donation_tier_1">Tier 1: Coffee Supporter ($1.99)</string>
-    <string name="donation_tier_2">Tier 2: Fan Supporter ($4.99)</string>
-    <string name="donation_tier_3">Tier 3: VIP Supporter ($19.99)</string>
+    <string name="donation_tier_1">Antas 1: Tagasuporta ng Kape ($1.99)</string>
+    <string name="donation_tier_2">Antas 2: Tagahangang Tagasuporta ($4.99)</string>
+    <string name="donation_tier_3">Antas 3: VIP na Tagasuporta ($19.99)</string>
     <string name="donation_paypal_desc">I-scan ang QR code gamit ang camera ng telepono o PayPal app upang direktang mag-donate sa paypal.me/navitvbrowser.</string>
     <string name="donation_address_copied">Nakopya ang link sa clipboard!</string>
     <string name="donation_open_paypal">Buksan ang Link ng PayPal</string>

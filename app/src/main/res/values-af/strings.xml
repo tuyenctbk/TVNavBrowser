@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Kas uitgevee</string>
     <string name="settings_cache_failed">Kon nie kas uitvee nie</string>
     <string name="settings_data_storage">Data en berging</string>
+    <string name="settings_auto_cache_cleanup">Maak onaktiewe werwe outomaties skoon (30+ dae)</string>
+    <string name="settings_auto_cache_cleanup_summary">Maak blaaierberging en WebView-kas outomaties in die agtergrond skoon vir webwerwe wat langer as 30 dae nie besoek is nie.</string>
+    <string name="settings_auto_cache_enabled">Outomatiese 30-dae kas-skoonmaak geaktiveer</string>
+    <string name="settings_auto_cache_disabled">Outomatiese 30-dae kas-skoonmaak gedeaktiveer</string>
+    <string name="settings_cache_status_idle">Kasgrootte: %1$s · Agtergrondkontrole loop daagliks</string>
+    <string name="settings_cache_status_last_run">Kasgrootte: %1$s · Laaste skoonmaak het %2$d onaktiewe werf/werwe skoongemaak (%3$s vrygestel)</string>
     <string name="settings_force_dark_mode">Forseer Donker Modus</string>
     <string name="settings_force_dark_mode_summary">Pas outomaties \'n donker tema op alle webwerwe toe (Ideaal vir TV-blaai).</string>
     <string name="settings_dark_mode_enabled">Forseer Donker Modus: Geaktiveer</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad-modus aktief</string>
     <string name="error_webview_missing">Stelsel WebView ontbreek of is gedeaktiveer.</string>
     <string name="error_generic_app">Toepassingsfout: %1$s</string>
+    <string name="error_unknown">Onbekende fout</string>
+    <string name="error_download_failed">Aflaai het misluk</string>
+    <string name="error_update_open_failed">Kon nie winkelbladsy oopmaak nie</string>
     <string name="error_voice_search_unsupported">Stemsoektog word nie op hierdie toestel ondersteun nie</string>
     <string name="nav_summarize">Opsomming van bladsy</string>
     <string name="ai_summarizing">KI som bladsy op...</string>

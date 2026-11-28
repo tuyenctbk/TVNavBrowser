@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">حافظه پنهان پاک شد</string>
     <string name="settings_cache_failed">پاک کردن حافظه پنهان ناموفق بود</string>
     <string name="settings_data_storage">داده‌ها و فضای ذخیره‌سازی</string>
+    <string name="settings_auto_cache_cleanup">پاک‌سازی خودکار سایت‌های غیرفعال (بیش از ۳۰ روز)</string>
+    <string name="settings_auto_cache_cleanup_summary">فضای ذخیره‌سازی مرورگر و حافظه پنهان WebView را برای وب‌سایت‌هایی که بیش از ۳۰ روز بازدید نشده‌اند به صورت خودکار در پس‌زمینه پاک می‌کند.</string>
+    <string name="settings_auto_cache_enabled">پاک‌سازی خودکار ۳۰ روزه حافظه پنهان فعال شد</string>
+    <string name="settings_auto_cache_disabled">پاک‌سازی خودکار ۳۰ روزه حافظه پنهان غیرفعال شد</string>
+    <string name="settings_cache_status_idle">حجم حافظه پنهان: %1$s · بررسی پس‌زمینه روزانه انجام می‌شود</string>
+    <string name="settings_cache_status_last_run">حجم حافظه پنهان: %1$s · آخرین پاک‌سازی %2$d سایت غیرفعال را پاک کرد (%3$s آزاد شد)</string>
     <string name="settings_force_dark_mode">اجبار به حالت تیره</string>
     <string name="settings_force_dark_mode_summary">اعمال خودکار تم تیره در تمام وب‌سایت‌ها (ایده‌آل برای مرور در تلویزیون).</string>
     <string name="settings_dark_mode_enabled">اجبار به حالت تیره: فعال</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">حالت D-Pad فعال است</string>
     <string name="error_webview_missing">WebView سیستم موجود نیست یا غیرفعال است.</string>
     <string name="error_generic_app">خطای برنامه رخ داد: %1$s</string>
+    <string name="error_unknown">خطای ناشناخته</string>
+    <string name="error_download_failed">دانلود ناموفق بود</string>
+    <string name="error_update_open_failed">امکان باز کردن صفحه فروشگاه وجود ندارد</string>
     <string name="error_voice_search_unsupported">جستجوی صوتی در این دستگاه پشتیبانی نمی‌شود</string>
     <string name="nav_summarize">خلاصه‌سازی صفحه</string>
     <string name="ai_summarizing">هوش مصنوعی در حال خلاصه کردن صفحه است...</string>

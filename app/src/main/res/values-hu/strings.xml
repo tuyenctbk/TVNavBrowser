@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Gyorsítótár törölve</string>
     <string name="settings_cache_failed">Nem sikerült törölni a gyorsítótárat</string>
     <string name="settings_data_storage">Adatok és tárhely</string>
+    <string name="settings_auto_cache_cleanup">Inaktív webhelyek automatikus tisztítása (30+ nap)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automatikusan törli a böngésző tárhelyét és a WebView gyorsítótárát a háttérben a több mint 30 napja nem látogatott webhelyeknél.</string>
+    <string name="settings_auto_cache_enabled">Automatikus 30 napos gyorsítótár-tisztítás bekapcsolva</string>
+    <string name="settings_auto_cache_disabled">Automatikus 30 napos gyorsítótár-tisztítás kikapcsolva</string>
+    <string name="settings_cache_status_idle">Gyorsítótár mérete: %1$s · A háttérellenőrzés naponta fut</string>
+    <string name="settings_cache_status_last_run">Gyorsítótár mérete: %1$s · Az utolsó tisztítás %2$d inaktív webhelyet törölt (%3$s felszabadítva)</string>
     <string name="settings_force_dark_mode">Sötét mód kényszerítése</string>
     <string name="settings_force_dark_mode_summary">Automatikusan sötét témát alkalmaz minden webhelyre (ideális TV-s böngészéshez).</string>
     <string name="settings_dark_mode_enabled">Kényszerített sötét mód: Engedélyezve</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad mód aktív</string>
     <string name="error_webview_missing">A rendszer WebView hiányzik vagy le van tiltva.</string>
     <string name="error_generic_app">Alkalmazáshiba történt: %1$s</string>
+    <string name="error_unknown">Ismeretlen hiba</string>
+    <string name="error_download_failed">A letöltés sikertelen</string>
+    <string name="error_update_open_failed">Nem sikerült megnyitni az áruház oldalát</string>
     <string name="error_voice_search_unsupported">A hangalapú keresés nem támogatott ezen az eszközön</string>
     <string name="nav_summarize">Oldal összefoglalása</string>
     <string name="ai_summarizing">Az AI összefoglalja az oldalt...</string>
@@ -77,7 +86,7 @@
     <string name="ai_error_key_missing">Az AI funkciók jelenleg nem érhetők el (kulcs hiányzik).</string>
     <string name="ai_error_empty">Nem található szöveg ezen az oldalon az összefoglaláshoz.</string>
     <string name="ai_error_generic">Az AI összefoglalás sikertelen. Kérjük, próbálja meg később.</string>
-    <string name="ai_status_retrying">A szolgáltatás elfoglalt, a%spróbálkozása...</string>
+    <string name="ai_status_retrying">A szolgáltatás elfoglalt, %s próbálkozása...</string>
     <string name="ai_local_summary_note">Megjegyzés: Offline kinyerés megjelenítése, mert az AI szolgáltatók nem érhetők el.</string>
     <string name="share_title">NaviTV Böngésző megosztása</string>
     <string name="share_message">Segítsen másoknak felfedezni a legjobb böngészési élményt Android TV-n!</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache ryddet</string>
     <string name="settings_cache_failed">Kunne ikke rydde cache</string>
     <string name="settings_data_storage">Data og lagerplads</string>
+    <string name="settings_auto_cache_cleanup">Ryd inaktive websteder automatisk (30+ dage)</string>
+    <string name="settings_auto_cache_cleanup_summary">Rydder automatisk browserlager og WebView-cache i baggrunden for websteder, der ikke er besøgt i over 30 dage.</string>
+    <string name="settings_auto_cache_enabled">Automatisk 30-dages cache-oprydning aktiveret</string>
+    <string name="settings_auto_cache_disabled">Automatisk 30-dages cache-oprydning deaktiveret</string>
+    <string name="settings_cache_status_idle">Cachestørrelse: %1$s · Baggrundstjek kører dagligt</string>
+    <string name="settings_cache_status_last_run">Cachestørrelse: %1$s · Seneste oprydning ryddede %2$d inaktive websteder (%3$s frigjort)</string>
     <string name="settings_force_dark_mode">Gennemtving mørk tilstand</string>
     <string name="settings_force_dark_mode_summary">Anvend automatisk mørkt tema på alle websteder (ideelt til TV-brug).</string>
     <string name="settings_dark_mode_enabled">Mørk tilstand: Aktiveret</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad tilstand aktiv</string>
     <string name="error_webview_missing">System WebView mangler eller er deaktiveret.</string>
     <string name="error_generic_app">App-fejl opstod: %1$s</string>
+    <string name="error_unknown">Ukendt fejl</string>
+    <string name="error_download_failed">Download mislykkedes</string>
+    <string name="error_update_open_failed">Kunne ikke åbne butikssiden</string>
     <string name="error_voice_search_unsupported">Stemsøgning understøttes ikke på denne enhed</string>
     <string name="nav_summarize">Opsummer side</string>
     <string name="ai_summarizing">AI opsummerer side...</string>

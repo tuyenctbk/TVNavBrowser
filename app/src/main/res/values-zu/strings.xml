@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Inqolobane isuliwe</string>
     <string name="settings_cache_failed">Yehhlulekile ukusula inqolobane</string>
     <string name="settings_data_storage">Imininingwane nesitoreji</string>
+    <string name="settings_auto_cache_cleanup">Hlanza ngokuzenzakalelayo amasayithi angasebenzi (izinsuku ezingu-30+)</string>
+    <string name="settings_auto_cache_cleanup_summary">Isula ngokuzenzakalelayo isitoreji sesiphequluli nenqolobane ye-WebView ngemuva kumawebhusayithi angakaze avakashelwe izinsuku ezingaphezu kwezingu-30.</string>
+    <string name="settings_auto_cache_enabled">Ukuhlanzwa kwenqolobane okuzenzakalelayo kwezinsuku ezingu-30 kuvuliwe</string>
+    <string name="settings_auto_cache_disabled">Ukuhlanzwa kwenqolobane okuzenzakalelayo kwezinsuku ezingu-30 kuvaliwe</string>
+    <string name="settings_cache_status_idle">Usayizi wenqolobane: %1$s · Ukuhlolwa kwangemuva kusebenza nsuku zonke</string>
+    <string name="settings_cache_status_last_run">Usayizi wenqolobane: %1$s · Ukuhlanza kokugcina kusule amasayithi angasebenzi angu-%2$d (kukhululwe %3$s)</string>
     <string name="settings_force_dark_mode">Phoqa imodi emnyama</string>
     <string name="settings_force_dark_mode_summary">Faka itimu emnyama ngokuzenzakalelayo kuwo wonke amawebhusayithi (ilungele ukuphequlula ku-TV).</string>
     <string name="settings_dark_mode_enabled">Imodi Emnyama Ephoqelelwe: Ivuliwe</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Imodi ye-D-Pad iyasebenza</string>
     <string name="error_webview_missing">Isistimu ye-WebView ayikho noma ivaliwe.</string>
     <string name="error_generic_app">Kuvele iphutha lohlelo lokusebenza: %1$s</string>
+    <string name="error_unknown">Iphutha elingaziwa</string>
+    <string name="error_download_failed">Ukulanda kwehlulekile</string>
+    <string name="error_update_open_failed">Ayikwazanga ukuvula ikhasi lesitolo</string>
     <string name="error_voice_search_unsupported">Ukusesha ngezwi akusekelwa kule divayisi</string>
     <string name="nav_summarize">Fingqa Ikhasi</string>
     <string name="ai_summarizing">I-AI ifingqa ikhasi...</string>

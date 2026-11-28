@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">कॅशे साफ केला</string>
     <string name="settings_cache_failed">कॅशे साफ करता आला नाही</string>
     <string name="settings_data_storage">डेटा आणि स्टोरेज</string>
+    <string name="settings_auto_cache_cleanup">निष्क्रिय साइट्स आपोआप साफ करा (30+ दिवस)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 दिवसांपेक्षा जास्त काळ न पाहिलेल्या वेबसाइट्सचा ब्राउझर स्टोरेज आणि WebView कॅश बॅकग्राउंडमध्ये आपोआप साफ करते.</string>
+    <string name="settings_auto_cache_enabled">स्वयंचलित 30-दिवसीय कॅश साफसफाई सुरू केली</string>
+    <string name="settings_auto_cache_disabled">स्वयंचलित 30-दिवसीय कॅश साफसफाई बंद केली</string>
+    <string name="settings_cache_status_idle">कॅश आकार: %1$s · बॅकग्राउंड तपासणी दररोज चालते</string>
+    <string name="settings_cache_status_last_run">कॅश आकार: %1$s · शेवटच्या साफसफाईत %2$d निष्क्रिय साइट्स साफ झाल्या (%3$s मोकळे झाले)</string>
     <string name="settings_force_dark_mode">डार्क मोड सक्तीने लागू करा</string>
     <string name="settings_force_dark_mode_summary">सर्व वेबसाइट्सवर आपोआप डार्क थीम लागू करा (TV ब्राउझिंगसाठी उत्तम).</string>
     <string name="settings_dark_mode_enabled">सक्तीचा डार्क मोड: सक्षम</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad मोड सक्रिय</string>
     <string name="error_webview_missing">सिस्टम WebView गहाळ आहे किंवा अक्षम आहे.</string>
     <string name="error_generic_app">ॲप्लिकेशन त्रुटी आली: %1$s</string>
+    <string name="error_unknown">अज्ञात त्रुटी</string>
+    <string name="error_download_failed">डाउनलोड अयशस्वी झाले</string>
+    <string name="error_update_open_failed">स्टोअर पृष्ठ उघडता आले नाही</string>
     <string name="error_voice_search_unsupported">या डिव्हाइसवर व्हॉइस शोध समर्थित नाही</string>
     <string name="nav_summarize">पेजचा सारांश घ्या</string>
     <string name="ai_summarizing">AI पेजचा सारांश घेत आहे...</string>

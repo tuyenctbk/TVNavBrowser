@@ -11,6 +11,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -167,6 +168,7 @@ object WebViewCacheManager {
 
                 // Delete WebStorage for sites inactive > 30 days
                 if (plan.originsToDelete.isNotEmpty()) {
+                    val successfullyDeleted = mutableListOf<String>()
                     withContext(Dispatchers.Main) {
                         val webStorage = runCatching { WebStorage.getInstance() }.getOrNull()
                         if (webStorage != null) {
@@ -174,6 +176,7 @@ object WebViewCacheManager {
                                 try {
                                     val usage = storageOriginsMap[rawOrigin] ?: 0L
                                     webStorage.deleteOrigin(rawOrigin)
+                                    successfullyDeleted.add(rawOrigin)
                                     inactiveOriginsCleared++
                                     storageBytesFreed += usage
                                 } catch (e: Exception) {
@@ -182,14 +185,16 @@ object WebViewCacheManager {
                             }
                         }
                     }
-                    SiteActivityTracker.removeOrigins(appContext, plan.originsToDelete)
-                    for (rawOrigin in plan.originsToDelete) {
-                        val host = SiteActivityTracker.hostOfOrigin(rawOrigin)
-                        if (host.isNotEmpty()) {
-                            AppPreferences.clearSitePreferencesForHost(appContext, host)
+                    if (successfullyDeleted.isNotEmpty()) {
+                        SiteActivityTracker.removeOrigins(appContext, successfullyDeleted)
+                        for (rawOrigin in successfullyDeleted) {
+                            val host = SiteActivityTracker.hostOfOrigin(rawOrigin)
+                            if (host.isNotEmpty()) {
+                                AppPreferences.clearSitePreferencesForHost(appContext, host)
+                            }
                         }
+                        shouldFlushDiskCache = true
                     }
-                    shouldFlushDiskCache = true
                 }
             }
 
@@ -268,6 +273,8 @@ object WebViewCacheManager {
             }
 
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error during inactive-site & cache cleanup", e)
             CleanupResult(
@@ -336,6 +343,8 @@ object WebViewCacheManager {
                 }
             }
             byOrigin
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "Unable to query Room history timestamps for cache cleanup", e)
             emptyMap()
@@ -447,9 +456,8 @@ object WebViewCacheManager {
                 }
 
                 SiteActivityTracker.clearAll(appContext)
-                if (activeWebView == null) {
-                    setPendingDiskCacheFlush(appContext, true)
-                }
+                clearLastCleanupSummary(appContext)
+                setPendingDiskCacheFlush(appContext, activeWebView == null)
 
                 val cacheDirs = getWebViewCacheDirectories(appContext)
                 for (dir in cacheDirs) {
@@ -460,11 +468,23 @@ object WebViewCacheManager {
                 }
                 Log.d(TAG, "Full WebView cache & WebStorage purge completed")
                 true
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Error clearing entire cache", e)
                 false
             }
         }
+
+    private fun clearLastCleanupSummary(context: Context) {
+        context.applicationContext
+            .getSharedPreferences(META_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .remove(KEY_LAST_CLEANUP_TS)
+            .remove(KEY_LAST_INACTIVE_CLEARED)
+            .remove(KEY_LAST_BYTES_FREED)
+            .apply()
+    }
 
     /** Calculates total bytes consumed by app & WebView cache directories. */
     fun calculateTotalCacheSize(context: Context): Long {
@@ -494,9 +514,8 @@ object WebViewCacheManager {
 
     private fun getWebViewCacheDirectories(context: Context): List<File> {
         val list = mutableListOf<File>()
-        // Standard temporary cache dirs (includes cacheDir/WebView HTTP Cache; never touches dataDir/app_webview)
+        // Standard temporary cache dirs (includes cacheDir/WebView HTTP Cache; preserves ART/GPU codeCacheDir and dataDir/app_webview)
         context.cacheDir?.let { list.add(it) }
-        context.codeCacheDir?.let { list.add(it) }
         context.externalCacheDir?.let { list.add(it) }
         return list.distinctBy { it.absolutePath }
     }

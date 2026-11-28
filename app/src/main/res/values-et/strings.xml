@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Vahemälu kustutatud</string>
     <string name="settings_cache_failed">Vahemälu kustutamine ebaõnnestus</string>
     <string name="settings_data_storage">Andmed ja salvestusruum</string>
+    <string name="settings_auto_cache_cleanup">Puhasta mitteaktiivsed saidid automaatselt (30+ päeva)</string>
+    <string name="settings_auto_cache_cleanup_summary">Tühjendab taustal automaatselt brauseri salvestusruumi ja WebView vahemälu veebisaitidel, mida pole üle 30 päeva külastatud.</string>
+    <string name="settings_auto_cache_enabled">Automaatne 30-päevane vahemälu puhastus on lubatud</string>
+    <string name="settings_auto_cache_disabled">Automaatne 30-päevane vahemälu puhastus on keelatud</string>
+    <string name="settings_cache_status_idle">Vahemälu maht: %1$s · Taustakontroll toimub iga päev</string>
+    <string name="settings_cache_status_last_run">Vahemälu maht: %1$s · Viimane puhastus eemaldas %2$d mitteaktiivset saiti (vabastati %3$s)</string>
     <string name="settings_force_dark_mode">Sunni tume režiim</string>
     <string name="settings_force_dark_mode_summary">Rakenda automaatselt tume teema kõigile veebilehtedele (ideaalne TV-s sirvimiseks).</string>
     <string name="settings_dark_mode_enabled">Sunnitud tume režiim: Lubatud</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Padi režiim aktiivne</string>
     <string name="error_webview_missing">Süsteemi WebView puudub või on keelatud.</string>
     <string name="error_generic_app">Ilmnes rakenduse viga: %1$s</string>
+    <string name="error_unknown">Tundmatu viga</string>
+    <string name="error_download_failed">Allalaadimine ebaõnnestus</string>
+    <string name="error_update_open_failed">Poe lehte ei õnnestunud avada</string>
     <string name="error_voice_search_unsupported">Häälsisendit selles seadmes ei toetata</string>
     <string name="nav_summarize">Kokkuvõte lehest</string>
     <string name="ai_summarizing">AI teeb lehest kokkuvõtet...</string>

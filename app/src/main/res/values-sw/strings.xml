@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache imefutwa</string>
     <string name="settings_cache_failed">Imeshindwa kufuta cache</string>
     <string name="settings_data_storage">Data na hifadhi</string>
+    <string name="settings_auto_cache_cleanup">Safisha tovuti zisizotumika kiotomatiki (siku 30+)</string>
+    <string name="settings_auto_cache_cleanup_summary">Hufuta hifadhi ya kivinjari na akiba ya WebView kiotomatiki chinichini kwa tovuti ambazo hazijatembelewa kwa zaidi ya siku 30.</string>
+    <string name="settings_auto_cache_enabled">Usafishaji wa akiba kiotomatiki wa siku 30 umewashwa</string>
+    <string name="settings_auto_cache_disabled">Usafishaji wa akiba kiotomatiki wa siku 30 umezimwa</string>
+    <string name="settings_cache_status_idle">Ukubwa wa akiba: %1$s · Ukaguzi wa chinichini hufanyika kila siku</string>
+    <string name="settings_cache_status_last_run">Ukubwa wa akiba: %1$s · Usafishaji wa mwisho ulifuta tovuti %2$d zisizotumika (%3$s zimeachiliwa)</string>
     <string name="settings_force_dark_mode">Lazimisha Hali ya Giza</string>
     <string name="settings_force_dark_mode_summary">Tumia mandhari meusi kiotomatiki kwenye tovuti zote (Bora kwa kuvinjari kwenye TV).</string>
     <string name="settings_dark_mode_enabled">Hali ya Giza ya Lazima: Imewashwa</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Hali ya D-Pad Imewashwa</string>
     <string name="error_webview_missing">System WebView haipatikani au imezimwa.</string>
     <string name="error_generic_app">Hitilafu ya programu imetokea: %1$s</string>
+    <string name="error_unknown">Hitilafu isiyojulikana</string>
+    <string name="error_download_failed">Upakuaji umeshindwa</string>
+    <string name="error_update_open_failed">Imeshindwa kufungua ukurasa wa duka</string>
     <string name="error_voice_search_unsupported">Utafutaji wa sauti hautumiki kwenye kifaa hiki</string>
     <string name="nav_summarize">Fupisha Ukurasa</string>
     <string name="ai_summarizing">AI inafupisha ukurasa...</string>

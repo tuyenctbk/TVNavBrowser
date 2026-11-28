@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">បានលុប Cache</string>
     <string name="settings_cache_failed">មិនអាចលុប Cache បានទេ</string>
     <string name="settings_data_storage">ទិន្នន័យ និងទំហំផ្ទុក</string>
+    <string name="settings_auto_cache_cleanup">សម្អាតគេហទំព័រមិនសកម្មដោយស្វ័យប្រវត្តិ (៣០+ ថ្ងៃ)</string>
+    <string name="settings_auto_cache_cleanup_summary">សម្អាតទំហំផ្ទុកកម្មវិធីរុករក និងឃ្លាំងសម្ងាត់ WebView ដោយស្វ័យប្រវត្តិនៅផ្ទៃខាងក្រោយសម្រាប់គេហទំព័រដែលមិនបានចូលមើលលើសពី ៣០ ថ្ងៃ។</string>
+    <string name="settings_auto_cache_enabled">បានបើកការសម្អាតឃ្លាំងសម្ងាត់ស្វ័យប្រវត្តិ ៣០ ថ្ងៃ</string>
+    <string name="settings_auto_cache_disabled">បានបិទការសម្អាតឃ្លាំងសម្ងាត់ស្វ័យប្រវត្តិ ៣០ ថ្ងៃ</string>
+    <string name="settings_cache_status_idle">ទំហំឃ្លាំងសម្ងាត់៖ %1$s · ការត្រួតពិនិត្យផ្ទៃខាងក្រោយដំណើរការប្រចាំថ្ងៃ</string>
+    <string name="settings_cache_status_last_run">ទំហំឃ្លាំងសម្ងាត់៖ %1$s · ការសម្អាតចុងក្រោយបានលុបគេហទំព័រមិនសកម្ម %2$d (ទំនេរ %3$s)</string>
     <string name="settings_force_dark_mode">បង្ខំរបៀបងងឹត</string>
     <string name="settings_force_dark_mode_summary">អនុវត្តស្បែកងងឹតដោយស្វ័យប្រវត្តិទៅគ្រប់គេហទំព័រ (ស័ក្តិសមសម្រាប់ការរុករកលើ TV)។</string>
     <string name="settings_dark_mode_enabled">បង្ខំរបៀបងងឹត៖ បើក</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">របៀប D-Pad កំពុងសកម្ម</string>
     <string name="error_webview_missing">System WebView បាត់ ឬត្រូវបានបិទ។</string>
     <string name="error_generic_app">មានកំហុសកម្មវិធីកើតឡើង៖ %1$s</string>
+    <string name="error_unknown">កំហុសមិនស្គាល់</string>
+    <string name="error_download_failed">ការទាញយកបានបរាជ័យ</string>
+    <string name="error_update_open_failed">មិនអាចបើកទំព័រហាងបានទេ</string>
     <string name="error_voice_search_unsupported">ការស្វែងរកដោយសំឡេងមិនត្រូវបានគាំទ្រលើឧបករណ៍នេះទេ</string>
     <string name="nav_summarize">សង្ខេបទំព័រ</string>
     <string name="ai_summarizing">AI កំពុងសង្ខេបទំព័រ...</string>

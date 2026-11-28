@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Välimuisti tyhjennetty</string>
     <string name="settings_cache_failed">Välimuistia ei voitu tyhjentää</string>
     <string name="settings_data_storage">Data ja tallennustila</string>
+    <string name="settings_auto_cache_cleanup">Siivoa käyttämättömät sivustot automaattisesti (30+ päivää)</string>
+    <string name="settings_auto_cache_cleanup_summary">Tyhjentää selaimen tallennustilan ja WebView-välimuistin taustalla automaattisesti sivustoilta, joilla ei ole käyty yli 30 päivään.</string>
+    <string name="settings_auto_cache_enabled">Automaattinen 30 päivän välimuistin siivous käytössä</string>
+    <string name="settings_auto_cache_disabled">Automaattinen 30 päivän välimuistin siivous pois käytöstä</string>
+    <string name="settings_cache_status_idle">Välimuistin koko: %1$s · Taustatarkistus ajetaan päivittäin</string>
+    <string name="settings_cache_status_last_run">Välimuistin koko: %1$s · Viime siivous tyhjensi %2$d käyttämätöntä sivustoa (%3$s vapautettu)</string>
     <string name="settings_force_dark_mode">Pakota tumma tila</string>
     <string name="settings_force_dark_mode_summary">Käytä automaattisesti tummaa teemaa kaikilla verkkosivustoilla (ihanteellinen TV-selailuun).</string>
     <string name="settings_dark_mode_enabled">Pakotettu tumma tila: Käytössä</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Suuntapainiketila aktiivinen</string>
     <string name="error_webview_missing">Järjestelmän WebView puuttuu tai on poistettu käytöstä.</string>
     <string name="error_generic_app">Sovellusvirhe: %1$s</string>
+    <string name="error_unknown">Tuntematon virhe</string>
+    <string name="error_download_failed">Lataus epäonnistui</string>
+    <string name="error_update_open_failed">Kauppasivua ei voitu avata</string>
     <string name="error_voice_search_unsupported">Puhehaku ei ole tuettu tässä laitteessa</string>
     <string name="nav_summarize">Tiivistä sivu</string>
     <string name="ai_summarizing">Tekoäly tiivistää sivua...</string>

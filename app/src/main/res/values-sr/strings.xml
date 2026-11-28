@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кеш обрисан</string>
     <string name="settings_cache_failed">Није могуће обрисати кеш</string>
     <string name="settings_data_storage">Подаци и меморија</string>
+    <string name="settings_auto_cache_cleanup">Аутоматски очисти неактивне сајтове (30+ дана)</string>
+    <string name="settings_auto_cache_cleanup_summary">Аутоматски брише складиште прегледача и WebView кеш у позадини за веб-сајтове који нису посећени више од 30 дана.</string>
+    <string name="settings_auto_cache_enabled">Аутоматско 30-дневно чишћење кеша је омогућено</string>
+    <string name="settings_auto_cache_disabled">Аутоматско 30-дневно чишћење кеша је онемогућено</string>
+    <string name="settings_cache_status_idle">Величина кеша: %1$s · Позадинска провера се покреће дневно</string>
+    <string name="settings_cache_status_last_run">Величина кеша: %1$s · Последње чишћење је уклонило %2$d неактивних сајтова (ослобођено %3$s)</string>
     <string name="settings_force_dark_mode">Принудни тамни режим</string>
     <string name="settings_force_dark_mode_summary">Аутоматски примени тамну тему на све веб сајтове (идеално за ТВ прегледање).</string>
     <string name="settings_dark_mode_enabled">Принудни тамни режим: Омогућено</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad режим активан</string>
     <string name="error_webview_missing">Системски WebView недостаје или је онемогућен.</string>
     <string name="error_generic_app">Грешка у апликацији: %1$s</string>
+    <string name="error_unknown">Непозната грешка</string>
+    <string name="error_download_failed">Преузимање није успело</string>
+    <string name="error_update_open_failed">Није могуће отворити страницу продавнице</string>
     <string name="error_voice_search_unsupported">Гласовна претрага није подржана на овом уређају</string>
     <string name="nav_summarize">Сумирај страницу</string>
     <string name="ai_summarizing">ВИ сумира страницу...</string>

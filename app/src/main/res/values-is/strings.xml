@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Skyndiminni hreinsað</string>
     <string name="settings_cache_failed">Tókst ekki að hreinsa skyndiminni</string>
     <string name="settings_data_storage">Gögn og geymsla</string>
+    <string name="settings_auto_cache_cleanup">Hreinsa óvirkar síður sjálfkrafa (30+ dagar)</string>
+    <string name="settings_auto_cache_cleanup_summary">Hreinsar geymslu vafra og WebView skyndiminni sjálfkrafa í bakgrunni fyrir vefsíður sem ekki hafa verið heimsóttar í yfir 30 daga.</string>
+    <string name="settings_auto_cache_enabled">Sjálfvirk 30 daga skyndiminnishreinsun virkjuð</string>
+    <string name="settings_auto_cache_disabled">Sjálfvirk 30 daga skyndiminnishreinsun óvirkjuð</string>
+    <string name="settings_cache_status_idle">Stærð skyndiminnis: %1$s · Bakgrunnsskoðun keyrir daglega</string>
+    <string name="settings_cache_status_last_run">Stærð skyndiminnis: %1$s · Síðasta hreinsun eyddi %2$d óvirkum síðum (%3$s losuð)</string>
     <string name="settings_force_dark_mode">Þvinga dökka stillingu</string>
     <string name="settings_force_dark_mode_summary">Nota dökkt þema sjálfkrafa á allar vefsíður (tilvalið fyrir sjónvarp).</string>
     <string name="settings_dark_mode_enabled">Þvinguð dökk stilling: Virk</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad stilling virk</string>
     <string name="error_webview_missing">System WebView vantar eða er óvirkt.</string>
     <string name="error_generic_app">Forritsvilla kom upp: %1$s</string>
+    <string name="error_unknown">Óþekkt villa</string>
+    <string name="error_download_failed">Niðurhal mistókst</string>
+    <string name="error_update_open_failed">Ekki tókst að opna verslunarsíðu</string>
     <string name="error_voice_search_unsupported">Raddleit er ekki studd á þessu tæki</string>
     <string name="nav_summarize">Samantekt síðu</string>
     <string name="ai_summarizing">AI er að taka saman síðu...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">क्यास खाली गरियो</string>
     <string name="settings_cache_failed">क्यास खाली गर्न सकिएन</string>
     <string name="settings_data_storage">डेटा र भण्डारण</string>
+    <string name="settings_auto_cache_cleanup">निष्क्रिय साइटहरू स्वतः सफा गर्नुहोस् (३०+ दिन)</string>
+    <string name="settings_auto_cache_cleanup_summary">३० दिनभन्दा बढी समयदेखि नहेरेका वेबसाइटहरूको ब्राउजर भण्डारण र WebView क्यास पृष्ठभूमिमा स्वतः सफा गर्छ।</string>
+    <string name="settings_auto_cache_enabled">स्वचालित ३०-दिने क्यास सफाइ सक्षम गरियो</string>
+    <string name="settings_auto_cache_disabled">स्वचालित ३०-दिने क्यास सफाइ असक्षम गरियो</string>
+    <string name="settings_cache_status_idle">क्यास साइज: %1$s · पृष्ठभूमि जाँच दैनिक चल्छ</string>
+    <string name="settings_cache_status_last_run">क्यास साइज: %1$s · पछिल्लो सफाइले %2$d निष्क्रिय साइट सफा गर्‍यो (%3$s खाली भयो)</string>
     <string name="settings_force_dark_mode">डार्क मोड लागू गर्नुहोस्</string>
     <string name="settings_force_dark_mode_summary">सबै वेबसाइटहरूमा स्वचालित रूपमा डार्क थिम लागू गर्नुहोस् (TV ब्राउजिङका लागि उपयुक्त)।</string>
     <string name="settings_dark_mode_enabled">जबरन डार्क मोड: सक्षम</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad मोड सक्रिय छ</string>
     <string name="error_webview_missing">सिस्टम WebView हराइरहेको छ वा असक्षम छ।</string>
     <string name="error_generic_app">एप्लिकेशन त्रुटि भयो: %1$s</string>
+    <string name="error_unknown">अज्ञात त्रुटि</string>
+    <string name="error_download_failed">डाउनलोड असफल भयो</string>
+    <string name="error_update_open_failed">स्टोर पृष्ठ खोल्न सकिएन</string>
     <string name="error_voice_search_unsupported">यो यन्त्रमा भ्वाइस खोज समर्थित छैन</string>
     <string name="nav_summarize">पृष्ठ सारांश लिनुहोस्</string>
     <string name="ai_summarizing">AI ले पृष्ठको सारांश बनाउँदैछ...</string>

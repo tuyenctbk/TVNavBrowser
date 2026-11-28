@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache gewist</string>
     <string name="settings_cache_failed">Cache kon niet worden gewist</string>
     <string name="settings_data_storage">Gegevens en opslag</string>
+    <string name="settings_auto_cache_cleanup">Inactieve sites automatisch opschonen (30+ dagen)</string>
+    <string name="settings_auto_cache_cleanup_summary">Wist automatisch browseropslag en WebView-cache op de achtergrond voor websites die langer dan 30 dagen niet zijn bezocht.</string>
+    <string name="settings_auto_cache_enabled">Automatische 30-daagse cache-opschoning ingeschakeld</string>
+    <string name="settings_auto_cache_disabled">Automatische 30-daagse cache-opschoning uitgeschakeld</string>
+    <string name="settings_cache_status_idle">Cachegrootte: %1$s · Achtergrondcontrole draait dagelijks</string>
+    <string name="settings_cache_status_last_run">Cachegrootte: %1$s · Laatste opschoning wiste %2$d inactieve site(s) (%3$s vrijgemaakt)</string>
     <string name="settings_force_dark_mode">Donkere modus forceren</string>
     <string name="settings_force_dark_mode_summary">Pas automatisch een donker thema toe op alle websites (ideaal voor browsen op TV).</string>
     <string name="settings_dark_mode_enabled">Geforceerde donkere modus: Ingeschakeld</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad-modus actief</string>
     <string name="error_webview_missing">Systeem WebView ontbreek of is uitgeschakeld.</string>
     <string name="error_generic_app">Er is een fout opgetreden: %1$s</string>
+    <string name="error_unknown">Onbekende fout</string>
+    <string name="error_download_failed">Downloaden mislukt</string>
+    <string name="error_update_open_failed">Kan winkelpagina niet openen</string>
     <string name="error_voice_search_unsupported">Spraakgestuurd zoeken wordt niet ondersteund op dit apparaat</string>
     <string name="nav_summarize">Pagina samenvatten</string>
     <string name="ai_summarizing">AI vat de pagina samen...</string>

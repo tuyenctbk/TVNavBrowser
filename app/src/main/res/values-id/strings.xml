@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache dihapus</string>
     <string name="settings_cache_failed">Gagal menghapus cache</string>
     <string name="settings_data_storage">Data &amp; penyimpanan</string>
+    <string name="settings_auto_cache_cleanup">Bersihkan otomatis situs tidak aktif (30+ hari)</string>
+    <string name="settings_auto_cache_cleanup_summary">Secara otomatis menghapus penyimpanan browser dan cache WebView di latar belakang untuk situs web yang tidak dikunjungi lebih dari 30 hari.</string>
+    <string name="settings_auto_cache_enabled">Pembersihan cache otomatis 30 hari diaktifkan</string>
+    <string name="settings_auto_cache_disabled">Pembersihan cache otomatis 30 hari dinonaktifkan</string>
+    <string name="settings_cache_status_idle">Ukuran cache: %1$s · Pemeriksaan latar belakang berjalan setiap hari</string>
+    <string name="settings_cache_status_last_run">Ukuran cache: %1$s · Pembersihan terakhir menghapus %2$d situs tidak aktif (%3$s dibebaskan)</string>
     <string name="settings_force_dark_mode">Paksa Mode Gelap</string>
     <string name="settings_force_dark_mode_summary">Terapkan tema gelap secara otomatis ke semua situs web (Ideal untuk browsing di TV).</string>
     <string name="settings_dark_mode_enabled">Paksa Mode Gelap: Diaktifkan</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Mode D-Pad Aktif</string>
     <string name="error_webview_missing">System WebView hilang atau dinonaktifkan.</string>
     <string name="error_generic_app">Terjadi kesalahan aplikasi: %1$s</string>
+    <string name="error_unknown">Kesalahan tidak diketahui</string>
+    <string name="error_download_failed">Unduhan gagal</string>
+    <string name="error_update_open_failed">Tidak dapat membuka halaman toko</string>
     <string name="error_voice_search_unsupported">Pencarian suara tidak didukung di perangkat ini</string>
     <string name="nav_summarize">Ringkas Halaman</string>
     <string name="ai_summarizing">AI sedang meringkas halaman...</string>

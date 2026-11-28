@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кешот е избришан</string>
     <string name="settings_cache_failed">Неуспешно бришење на кешот</string>
     <string name="settings_data_storage">Податоци и складиште</string>
+    <string name="settings_auto_cache_cleanup">Автоматски исчисти неактивни сајтови (30+ дена)</string>
+    <string name="settings_auto_cache_cleanup_summary">Автоматски ги брише складот на прелистувачот и кешот на WebView во заднина за веб-сајтови што не биле посетени повеќе од 30 дена.</string>
+    <string name="settings_auto_cache_enabled">Автоматското 30-дневно чистење на кешот е вклучено</string>
+    <string name="settings_auto_cache_disabled">Автоматското 30-дневно чистење на кешот е исклучено</string>
+    <string name="settings_cache_status_idle">Големина на кеш: %1$s · Проверката во заднина се извршува секојдневно</string>
+    <string name="settings_cache_status_last_run">Големина на кеш: %1$s · Последното чистење отстрани %2$d неактивни сајтови (ослободени %3$s)</string>
     <string name="settings_force_dark_mode">Принуден темен режим</string>
     <string name="settings_force_dark_mode_summary">Автоматски примени темна тема на сите веб-сајтови (идеално за ТВ).</string>
     <string name="settings_dark_mode_enabled">Принуден темен режим: Овозможено</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Режимот D-Pad е активен</string>
     <string name="error_webview_missing">Системски WebView недостасува или е оневозможен.</string>
     <string name="error_generic_app">Се појави грешка во апликацијата: %1$s</string>
+    <string name="error_unknown">Непозната грешка</string>
+    <string name="error_download_failed">Преземањето не успеа</string>
+    <string name="error_update_open_failed">Не може да се отвори страницата на продавницата</string>
     <string name="error_voice_search_unsupported">Гласовното пребарување не е поддржано на овој уред</string>
     <string name="nav_summarize">Сумирај ја страницата</string>
     <string name="ai_summarizing">ВИ ја сумира страницата...</string>

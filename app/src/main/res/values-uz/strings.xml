@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Kesh tozalandi</string>
     <string name="settings_cache_failed">Keshni tozalab bo‘lmadi</string>
     <string name="settings_data_storage">Ma’lumotlar va xotira</string>
+    <string name="settings_auto_cache_cleanup">Nofaol saytlarni avtomatik tozalash (30+ kun)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 kundan ortiq tashrif buyurilmagan veb-saytlar uchun brauzer xotirasi va WebView keshini fonda avtomatik ravishda tozalaydi.</string>
+    <string name="settings_auto_cache_enabled">Avtomatik 30 kunlik kesh tozalash yoqildi</string>
+    <string name="settings_auto_cache_disabled">Avtomatik 30 kunlik kesh tozalash o\'chirildi</string>
+    <string name="settings_cache_status_idle">Kesh hajmi: %1$s · Fon tekshiruvi har kuni bajariladi</string>
+    <string name="settings_cache_status_last_run">Kesh hajmi: %1$s · Oxirgi tozalash %2$d ta nofaol saytni tozaladi (%3$s bo\'shatildi)</string>
     <string name="settings_force_dark_mode">Majburiy tungi rejim</string>
     <string name="settings_force_dark_mode_summary">Barcha saytlarga avtomatik ravishda tungi mavzuni qo‘llash (TV uchun qulay).</string>
     <string name="settings_dark_mode_enabled">Majburiy tungi rejim: Yoqilgan</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad rejimi faol</string>
     <string name="error_webview_missing">Tizim WebView-si yo‘q yoki o‘chirilgan.</string>
     <string name="error_generic_app">Ilova xatosi yuz berdi: %1$s</string>
+    <string name="error_unknown">Noma\'lum xato</string>
+    <string name="error_download_failed">Yuklab olish amalga oshmadi</string>
+    <string name="error_update_open_failed">Do\'kon sahifasini ochib bo\'lmadi</string>
     <string name="error_voice_search_unsupported">Ovozli qidiruv ushbu qurilmada qo‘llab-quvvatlanmaydi</string>
     <string name="nav_summarize">Sahifani xulosa qilish</string>
     <string name="ai_summarizing">SI sahifani xulosa qilmoqda...</string>
@@ -77,7 +86,7 @@
     <string name="ai_error_key_missing">SI funksiyalari hozircha mavjud emas (Kalit yo‘q).</string>
     <string name="ai_error_empty">Ushbu sahifada xulosa qilish uchun matn topilmadi.</string>
     <string name="ai_error_generic">SI xulosasi muvaffaqiyatsiz tugadi. Keyinroq qayta urinib ko‘ring.</string>
-    <string name="ai_status_retrying">Xizmat band,%ssinab ko\'rilmoqda...</string>
+    <string name="ai_status_retrying">Xizmat band, %s sinab ko\'rilmoqda...</string>
     <string name="ai_local_summary_note">Eslatma: SI provayderlariga ulanib bo‘lmagani uchun oflayn natija ko‘rsatilmoqda.</string>
     <string name="share_title">NaviTV brauzerini ulashish</string>
     <string name="share_message">Boshqalarga Android TV-dagi eng yaxshi ko‘rish imkoniyatini kashf qilishga yordam bering!</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Cache ကို ရှင်းလင်းပြီးပါပြီ</string>
     <string name="settings_cache_failed">Cache ကို ရှင်းလင်း၍မရပါ</string>
     <string name="settings_data_storage">ဒေတာနှင့် သိုလှောင်ခန်း</string>
+    <string name="settings_auto_cache_cleanup">အသုံးမပြုသော ဆိုက်များကို အလိုအလျောက် ရှင်းလင်းမည် (ရက် ၃၀+)</string>
+    <string name="settings_auto_cache_cleanup_summary">ရက်ပေါင်း ၃၀ ကျော် မဝင်ရောက်ခဲ့သော ဝဘ်ဆိုက်များ၏ ဘရောက်ဇာသိုလှောင်မှုနှင့် WebView ကက်ရှ်ကို နောက်ကွယ်တွင် အလိုအလျောက် ရှင်းလင်းပေးသည်။</string>
+    <string name="settings_auto_cache_enabled">ရက် ၃၀ အလိုအလျောက် ကက်ရှ်ရှင်းလင်းမှုကို ဖွင့်ထားသည်</string>
+    <string name="settings_auto_cache_disabled">ရက် ၃၀ အလိုအလျောက် ကက်ရှ်ရှင်းလင်းမှုကို ပိတ်ထားသည်</string>
+    <string name="settings_cache_status_idle">ကက်ရှ်အရွယ်အစား- %1$s · နောက်ကွယ်စစ်ဆေးမှုကို နေ့စဉ်လုပ်ဆောင်သည်</string>
+    <string name="settings_cache_status_last_run">ကက်ရှ်အရွယ်အစား- %1$s · နောက်ဆုံးရှင်းလင်းမှုတွင် အသုံးမပြုသော ဆိုက် %2$d ခုကို ရှင်းလင်းခဲ့သည် (%3$s လွတ်သွားသည်)</string>
     <string name="settings_force_dark_mode">Dark Mode ကို အတင်းသုံးရန်</string>
     <string name="settings_force_dark_mode_summary">ဝဘ်ဆိုက်အားလုံးသို့ Dark Theme ကို အလိုအလျောက် သတ်မှတ်ပါ (TV ကြည့်ရှုရန် အထူးသင့်လျော်သည်)။</string>
     <string name="settings_dark_mode_enabled">Dark Mode: ဖွင့်ထားသည်</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad Mode အသုံးပြုနေသည်</string>
     <string name="error_webview_missing">System WebView မရှိပါ (သို့) ပိတ်ထားသည်။</string>
     <string name="error_generic_app">အက်ပ် ချို့ယွင်းချက် ဖြစ်ပေါ်ခဲ့သည်: %1$s</string>
+    <string name="error_unknown">အမည်မသိ အမှား</string>
+    <string name="error_download_failed">ဒေါင်းလုဒ်မအောင်မြင်ပါ</string>
+    <string name="error_update_open_failed">စတိုးစာမျက်နှာကို ဖွင့်၍မရပါ</string>
     <string name="error_voice_search_unsupported">ဤစက်ပစ္စည်းတွင် အသံဖြင့်ရှာဖွေခြင်းကို အသုံးမပြုနိုင်ပါ</string>
     <string name="nav_summarize">စာမျက်နှာကို အနှစ်ချုပ်ပါ</string>
     <string name="ai_summarizing">AI မှ အနှစ်ချုပ်နေပါသည်...</string>

@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Predpomnilnik počiščen</string>
     <string name="settings_cache_failed">Predpomnilnika ni bilo mogoče počistiti</string>
     <string name="settings_data_storage">Podatki in shramba</string>
+    <string name="settings_auto_cache_cleanup">Samodejno počisti neaktivna spletna mesta (30+ dni)</string>
+    <string name="settings_auto_cache_cleanup_summary">V ozadju samodejno počisti shrambo brskalnika in predpomnilnik WebView za spletna mesta, ki niso bila obiskana več kot 30 dni.</string>
+    <string name="settings_auto_cache_enabled">Samodejno 30-dnevno čiščenje predpomnilnika je omogočeno</string>
+    <string name="settings_auto_cache_disabled">Samodejno 30-dnevno čiščenje predpomnilnika je onemogočeno</string>
+    <string name="settings_cache_status_idle">Velikost predpomnilnika: %1$s · Preverjanje v ozadju poteka dnevno</string>
+    <string name="settings_cache_status_last_run">Velikost predpomnilnika: %1$s · Zadnje čiščenje je odstranilo %2$d neaktivnih mest (sproščenih %3$s)</string>
     <string name="settings_force_dark_mode">Prisili temni način</string>
     <string name="settings_force_dark_mode_summary">Samodejno uporabi temno temo na vseh spletnih mestih (idealno za TV).</string>
     <string name="settings_dark_mode_enabled">Prisilni temni način: Omogočeno</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Način D-Pad aktiven</string>
     <string name="error_webview_missing">Sistemski WebView manjka ali je onemogočen.</string>
     <string name="error_generic_app">Prišlo je do napake v aplikaciji: %1$s</string>
+    <string name="error_unknown">Neznana napaka</string>
+    <string name="error_download_failed">Prenos ni uspel</string>
+    <string name="error_update_open_failed">Strani trgovine ni mogoče odpreti</string>
     <string name="error_voice_search_unsupported">Glasovno iskanje na tej napravi ni podprto</string>
     <string name="nav_summarize">Povzemi stran</string>
     <string name="ai_summarizing">UI povzema stran...</string>

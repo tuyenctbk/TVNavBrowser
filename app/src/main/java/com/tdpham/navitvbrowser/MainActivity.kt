@@ -226,7 +226,11 @@ class MainActivity : ComponentActivity() {
                 return
             } else {
                 // If it's not a clear WebView error, show a general error
-                Toast.makeText(this, getString(R.string.error_generic_app, msg.ifBlank { "Unknown error" }), Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    getString(R.string.error_generic_app, msg.ifBlank { getString(R.string.error_unknown) }),
+                    Toast.LENGTH_LONG
+                ).show()
                 finish()
                 return
             }
@@ -1249,7 +1253,14 @@ class MainActivity : ComponentActivity() {
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
                 } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, getString(R.string.error_generic_app, e.message ?: "Download failed"), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(
+                            R.string.error_generic_app,
+                            e.message?.takeIf { it.isNotBlank() } ?: getString(R.string.error_download_failed)
+                        ),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
@@ -1730,9 +1741,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun setGameModeButtonVisible(visible: Boolean) {
+        val hadFocus = !visible && btnGameMode.hasFocus()
         btnGameMode.visibility = if (visible) View.VISIBLE else View.GONE
         btnSummarize.nextFocusRightId = if (visible) R.id.btnGameMode else R.id.btnMouseMode
         btnMouseMode.nextFocusLeftId = if (visible) R.id.btnGameMode else R.id.btnSummarize
+        if (hadFocus) {
+            btnMouseMode.requestFocus()
+        }
     }
 
     private fun injectGameModeBridge(view: WebView?) {
@@ -1836,6 +1851,7 @@ class MainActivity : ComponentActivity() {
                     return
                 }
                 if (summaryOverlayContainer.visibility == View.VISIBLE) {
+                    aiRequestJob?.cancel()
                     ttsHelper?.stop()
                     summaryOverlayContainer.visibility = View.GONE
                     webView.requestFocus()
@@ -2006,6 +2022,9 @@ class MainActivity : ComponentActivity() {
         lastNavBackState = canGoBack
         lastNavForwardState = canGoForward
 
+        val backHadFocus = btnBack.hasFocus()
+        val forwardHadFocus = btnForward.hasFocus()
+
         btnBack.isEnabled = canGoBack
         btnBack.alpha = if (canGoBack) 1.0f else 0.4f
 
@@ -2020,6 +2039,12 @@ class MainActivity : ComponentActivity() {
             canGoForward -> R.id.btnForward
             canGoBack -> R.id.btnBack
             else -> View.NO_ID
+        }
+
+        if (forwardHadFocus && !canGoForward) {
+            if (canGoBack) btnBack.requestFocus() else btnRefresh.requestFocus()
+        } else if (backHadFocus && !canGoBack) {
+            if (canGoForward) btnForward.requestFocus() else btnRefresh.requestFocus()
         }
     }
 
@@ -2299,7 +2324,14 @@ class MainActivity : ComponentActivity() {
         } catch (e: Exception) {
             isVoiceListening = false
             voiceOverlay.visibility = View.GONE
-            Toast.makeText(this, getString(R.string.voice_error_speech, e.message.orEmpty()), Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                getString(
+                    R.string.voice_error_speech,
+                    e.message?.takeIf { it.isNotBlank() } ?: getString(R.string.error_unknown)
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 

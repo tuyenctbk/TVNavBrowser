@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Memòria cau esborrada</string>
     <string name="settings_cache_failed">No s\'ha pogut esborrar la memòria cau</string>
     <string name="settings_data_storage">Dades i emmagatzematge</string>
+    <string name="settings_auto_cache_cleanup">Neteja automàtica de llocs inactius (més de 30 dies)</string>
+    <string name="settings_auto_cache_cleanup_summary">Esborra automàticament l\'emmagatzematge del navegador i la memòria cau de WebView en segon pla per als llocs web no visitats durant més de 30 dies.</string>
+    <string name="settings_auto_cache_enabled">Neteja automàtica de la memòria cau de 30 dies activada</string>
+    <string name="settings_auto_cache_disabled">Neteja automàtica de la memòria cau de 30 dies desactivada</string>
+    <string name="settings_cache_status_idle">Mida de la memòria cau: %1$s · La comprovació en segon pla s\'executa diàriament</string>
+    <string name="settings_cache_status_last_run">Mida de la memòria cau: %1$s · L\'última neteja ha esborrat %2$d llocs inactius (%3$s alliberats)</string>
     <string name="settings_force_dark_mode">Força el mode fosc</string>
     <string name="settings_force_dark_mode_summary">Aplica automàticament el tema fosc a tots els webs (ideal per a TV).</string>
     <string name="settings_dark_mode_enabled">Mode fosc: Activat</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Mode D-Pad actiu</string>
     <string name="error_webview_missing">Falta el WebView del sistema o està desactivat.</string>
     <string name="error_generic_app">S\'ha produït un error de l\'aplicació: %1$s</string>
+    <string name="error_unknown">Error desconegut</string>
+    <string name="error_download_failed">Error en la baixada</string>
+    <string name="error_update_open_failed">No s\'ha pogut obrir la pàgina de la botiga</string>
     <string name="error_voice_search_unsupported">La cerca per veu no és compatible amb aquest dispositiu</string>
     <string name="nav_summarize">Resumeix la pàgina</string>
     <string name="ai_summarizing">La IA està resumint la pàgina...</string>

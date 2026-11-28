@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">缓存已清除</string>
     <string name="settings_cache_failed">无法清除缓存</string>
     <string name="settings_data_storage">数据与存储</string>
+    <string name="settings_auto_cache_cleanup">自动清理不活跃网站（30天以上）</string>
+    <string name="settings_auto_cache_cleanup_summary">在后台自动清理超过 30 天未访问网站的浏览器存储和 WebView 缓存。</string>
+    <string name="settings_auto_cache_enabled">已开启 30 天自动缓存清理</string>
+    <string name="settings_auto_cache_disabled">已关闭 30 天自动缓存清理</string>
+    <string name="settings_cache_status_idle">缓存大小：%1$s · 后台每日检查一次</string>
+    <string name="settings_cache_status_last_run">缓存大小：%1$s · 上次清理已清除 %2$d 个不活跃网站（释放 %3$s）</string>
     <string name="settings_force_dark_mode">强制深色模式</string>
     <string name="settings_force_dark_mode_summary">自动为所有网站应用深色主题（非常适合电视浏览）。</string>
     <string name="settings_dark_mode_enabled">强制深色模式：已开启</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">方向键模式已激活</string>
     <string name="error_webview_missing">系统 WebView 缺失或已禁用。此应用需要 WebView 才能运行。</string>
     <string name="error_generic_app">发生应用错误：%1$s</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="error_download_failed">下载失败</string>
+    <string name="error_update_open_failed">无法打开商店页面</string>
     <string name="error_voice_search_unsupported">此设备不支持语音搜索</string>
     <string name="nav_summarize">总结页面</string>
     <string name="ai_summarizing">AI 正在总结页面...</string>

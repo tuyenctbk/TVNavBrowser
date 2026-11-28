@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Memoria cache ștearsă</string>
     <string name="settings_cache_failed">Nu s-a putut șterge memoria cache</string>
     <string name="settings_data_storage">Date și stocare</string>
+    <string name="settings_auto_cache_cleanup">Curăță automat site-urile inactive (30+ zile)</string>
+    <string name="settings_auto_cache_cleanup_summary">Șterge automat în fundal stocarea browserului și memoria cache WebView pentru site-urile nevizitate de peste 30 de zile.</string>
+    <string name="settings_auto_cache_enabled">Curățarea automată a memoriei cache la 30 de zile este activată</string>
+    <string name="settings_auto_cache_disabled">Curățarea automată a memoriei cache la 30 de zile este dezactivată</string>
+    <string name="settings_cache_status_idle">Dimensiune cache: %1$s · Verificarea în fundal rulează zilnic</string>
+    <string name="settings_cache_status_last_run">Dimensiune cache: %1$s · Ultima curățare a eliminat %2$d site-uri inactive (%3$s eliberați)</string>
     <string name="settings_force_dark_mode">Forțează Modul Întunecat</string>
     <string name="settings_force_dark_mode_summary">Aplică automat tema întunecată pe toate site-urile (Ideal pentru navigarea pe TV).</string>
     <string name="settings_dark_mode_enabled">Mod Întunecat forțat: Activat</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Mod D-Pad activ</string>
     <string name="error_webview_missing">System WebView lipsește sau este dezactivat.</string>
     <string name="error_generic_app">A apărut o eroare de aplicație: %1$s</string>
+    <string name="error_unknown">Eroare necunoscută</string>
+    <string name="error_download_failed">Descărcarea a eșuat</string>
+    <string name="error_update_open_failed">Nu s-a putut deschide pagina magazinului</string>
     <string name="error_voice_search_unsupported">Căutarea vocală nu este suportată pe acest dispozitiv</string>
     <string name="nav_summarize">Rezumat pagină</string>
     <string name="ai_summarizing">AI rezumă pagina...</string>

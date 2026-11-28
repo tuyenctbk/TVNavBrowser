@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">හැඹිලිය මකා දැමීය</string>
     <string name="settings_cache_failed">හැඹිලිය මකා දැමීමට නොහැකි විය</string>
     <string name="settings_data_storage">දත්ත සහ ආචයනය</string>
+    <string name="settings_auto_cache_cleanup">අක්‍රිය අඩවි ස්වයංක්‍රීයව පිරිසිදු කරන්න (දින 30+)</string>
+    <string name="settings_auto_cache_cleanup_summary">දින 30කට වැඩි කාලයක් පිවිස නොමැති වෙබ් අඩවි සඳහා බ්‍රව්සර් ආචයනය සහ WebView හැඹිලිය පසුබිමේ ස්වයංක්‍රීයව මකා දමයි.</string>
+    <string name="settings_auto_cache_enabled">ස්වයංක්‍රීය දින 30 හැඹිලි පිරිසිදු කිරීම සබල කරන ලදී</string>
+    <string name="settings_auto_cache_disabled">ස්වයංක්‍රීය දින 30 හැඹිලි පිරිසිදු කිරීම අබල කරන ලදී</string>
+    <string name="settings_cache_status_idle">හැඹිලි ප්‍රමාණය: %1$s · පසුබිම් පරීක්ෂාව දිනපතා ක්‍රියාත්මක වේ</string>
+    <string name="settings_cache_status_last_run">හැඹිලි ප්‍රමාණය: %1$s · අවසන් පිරිසිදු කිරීමෙන් අක්‍රිය අඩවි %2$dක් ඉවත් විය (%3$s නිදහස් විය)</string>
     <string name="settings_force_dark_mode">අඳුරු මාදිලිය බල කරන්න</string>
     <string name="settings_force_dark_mode_summary">සියලුම වෙබ් අඩවි සඳහා ස්වයංක්‍රීයව අඳුරු තේමාව යොදන්න (TV පිරික්සුම සඳහා වඩාත් සුදුසුය).</string>
     <string name="settings_dark_mode_enabled">බල කරන ලද අඳුරු මාදිලිය: සක්‍රීයයි</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad මාදිලිය සක්‍රීයයි</string>
     <string name="error_webview_missing">System WebView නොමැත හෝ අක්‍රීය කර ඇත.</string>
     <string name="error_generic_app">යෙදුම් දෝෂයක් ඇති විය: %1$s</string>
+    <string name="error_unknown">නොදන්නා දෝෂයකි</string>
+    <string name="error_download_failed">බාගත කිරීම අසාර්ථක විය</string>
+    <string name="error_update_open_failed">වෙළඳසැල් පිටුව විවෘත කිරීමට නොහැකි විය</string>
     <string name="error_voice_search_unsupported">මෙම උපාංගයේ හඬ සෙවීම සහාය නොදක්වයි</string>
     <string name="nav_summarize">පිටුව සාරාංශ කරන්න</string>
     <string name="ai_summarizing">AI මගින් පිටුව සාරාංශ කරයි...</string>

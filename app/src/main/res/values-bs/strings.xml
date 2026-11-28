@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Keš obrisan</string>
     <string name="settings_cache_failed">Nije moguće obrisati keš</string>
     <string name="settings_data_storage">Podaci i pohrana</string>
+    <string name="settings_auto_cache_cleanup">Automatski očisti neaktivne stranice (30+ dana)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automatski briše pohranu preglednika i WebView keš u pozadini za web stranice koje nisu posjećene više od 30 dana.</string>
+    <string name="settings_auto_cache_enabled">Automatsko 30-dnevno čišćenje keša je omogućeno</string>
+    <string name="settings_auto_cache_disabled">Automatsko 30-dnevno čišćenje keša je onemogućeno</string>
+    <string name="settings_cache_status_idle">Veličina keša: %1$s · Pozadinska provjera se pokreće dnevno</string>
+    <string name="settings_cache_status_last_run">Veličina keša: %1$s · Posljednje čišćenje uklonilo je %2$d neaktivnih stranica (oslobođeno %3$s)</string>
     <string name="settings_force_dark_mode">Prisilni tamni režim</string>
     <string name="settings_force_dark_mode_summary">Automatski primijeni tamnu temu na sve web stranice (idealno za TV pregledanje).</string>
     <string name="settings_dark_mode_enabled">Tamni režim: Omogućen</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad režim aktivan</string>
     <string name="error_webview_missing">Sistemski WebView nedostaje ili je onemogućen.</string>
     <string name="error_generic_app">Greška u aplikaciji: %1$s</string>
+    <string name="error_unknown">Nepoznata greška</string>
+    <string name="error_download_failed">Preuzimanje nije uspjelo</string>
+    <string name="error_update_open_failed">Nije moguće otvoriti stranicu trgovine</string>
     <string name="error_voice_search_unsupported">Glasovna pretraga nije podržana na ovom uređaju</string>
     <string name="nav_summarize">Sažmi stranicu</string>
     <string name="ai_summarizing">AI sažima stranicu...</string>

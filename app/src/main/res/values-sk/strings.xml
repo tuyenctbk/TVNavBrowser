@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Vyrovnávacia pamäť vymazaná</string>
     <string name="settings_cache_failed">Nepodarilo sa vymazať pamäť</string>
     <string name="settings_data_storage">Dáta a úložisko</string>
+    <string name="settings_auto_cache_cleanup">Automaticky čistiť neaktívne stránky (30+ dní)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automaticky na pozadí vymaže úložisko prehliadača a vyrovnávaciu pamäť WebView pre weby nenavštívené viac ako 30 dní.</string>
+    <string name="settings_auto_cache_enabled">Automatické 30-dňové čistenie vyrovnávacej pamäte zapnuté</string>
+    <string name="settings_auto_cache_disabled">Automatické 30-dňové čistenie vyrovnávacej pamäte vypnuté</string>
+    <string name="settings_cache_status_idle">Veľkosť vyrovnávacej pamäte: %1$s · Kontrola na pozadí prebieha denne</string>
+    <string name="settings_cache_status_last_run">Veľkosť vyrovnávacej pamäte: %1$s · Posledné čistenie vymazalo %2$d neaktívnych stránok (uvoľnených %3$s)</string>
     <string name="settings_force_dark_mode">Vynútiť tmavý režim</string>
     <string name="settings_force_dark_mode_summary">Automaticky použiť tmavú tému na všetky weby (ideálne pre TV).</string>
     <string name="settings_dark_mode_enabled">Vynútený tmavý režim: Zapnutý</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Režim smerového ovládača aktívny</string>
     <string name="error_webview_missing">Systémové WebView chýba alebo je zakázané.</string>
     <string name="error_generic_app">Vyskytla sa chyba aplikácie: %1$s</string>
+    <string name="error_unknown">Neznáma chyba</string>
+    <string name="error_download_failed">Sťahovanie zlyhalo</string>
+    <string name="error_update_open_failed">Nepodarilo sa otvoriť stránku obchodu</string>
     <string name="error_voice_search_unsupported">Hlasové vyhľadávanie nie je na tomto zariadení podporované</string>
     <string name="nav_summarize">Zhrnúť stránku</string>
     <string name="ai_summarizing">AI zhrňuje stránku...</string>

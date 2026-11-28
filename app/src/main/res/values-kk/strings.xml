@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кэш тазартылды</string>
     <string name="settings_cache_failed">Кэшті тазарту мүмкін болмады</string>
     <string name="settings_data_storage">Деректер мен жад</string>
+    <string name="settings_auto_cache_cleanup">Белсенді емес сайттарды автоматты тазалау (30+ күн)</string>
+    <string name="settings_auto_cache_cleanup_summary">30 күннен астам уақыт кірмеген веб-сайттар үшін браузер жадын және WebView кэшін фондық режимде автоматты түрде тазалайды.</string>
+    <string name="settings_auto_cache_enabled">30 күндік автоматты кэш тазалау қосылды</string>
+    <string name="settings_auto_cache_disabled">30 күндік автоматты кэш тазалау өшірілді</string>
+    <string name="settings_cache_status_idle">Кэш өлшемі: %1$s · Фондық тексеру күн сайын орындалады</string>
+    <string name="settings_cache_status_last_run">Кэш өлшемі: %1$s · Соңғы тазалау %2$d белсенді емес сайтты өшірді (%3$s босатылды)</string>
     <string name="settings_force_dark_mode">Түнгі режимге мәжбүрлеу</string>
     <string name="settings_force_dark_mode_summary">Барлық сайттарға түнгі тақырыпты автоматты түрде қолдану (ТВ үшін қолайлы).</string>
     <string name="settings_dark_mode_enabled">Түнгі режим: Қосулы</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">D-Pad режимі белсенді</string>
     <string name="error_webview_missing">Жүйелік WebView жоқ немесе өшірулі.</string>
     <string name="error_generic_app">Қолданба қатесі: %1$s</string>
+    <string name="error_unknown">Белгісіз қате</string>
+    <string name="error_download_failed">Жүктеп алу сәтсіз аяқталды</string>
+    <string name="error_update_open_failed">Дүкен бетін ашу мүмкін болмады</string>
     <string name="error_voice_search_unsupported">Дауыспен іздеу бұл құрылғыда қолдау көрсетілмейді</string>
     <string name="nav_summarize">Бетті қорытындылау</string>
     <string name="ai_summarizing">ЖИ бетті қорытындылауда...</string>

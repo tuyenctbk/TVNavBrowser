@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Pamięć podręczna wyczyszczona</string>
     <string name="settings_cache_failed">Nie udało się wyczyścić pamięci</string>
     <string name="settings_data_storage">Dane i pamięć</string>
+    <string name="settings_auto_cache_cleanup">Automatycznie czyść nieaktywne witryny (30+ dni)</string>
+    <string name="settings_auto_cache_cleanup_summary">Automatycznie usuwa w tle pamięć przeglądarki i pamięć podręczną WebView dla witryn nieodwiedzanych przez ponad 30 dni.</string>
+    <string name="settings_auto_cache_enabled">Automatyczne 30-dniowe czyszczenie pamięci podręcznej włączone</string>
+    <string name="settings_auto_cache_disabled">Automatyczne 30-dniowe czyszczenie pamięci podręcznej wyłączone</string>
+    <string name="settings_cache_status_idle">Rozmiar pamięci podręcznej: %1$s · Kontrola w tle działa codziennie</string>
+    <string name="settings_cache_status_last_run">Rozmiar pamięci podręcznej: %1$s · Ostatnie czyszczenie usunęło %2$d nieaktywnych witryn (zwolniono %3$s)</string>
     <string name="settings_force_dark_mode">Wymuś tryb ciemny</string>
     <string name="settings_force_dark_mode_summary">Automatycznie stosuj ciemny motyw na wszystkich stronach (idealne dla TV).</string>
     <string name="settings_dark_mode_enabled">Wymuszony tryb ciemny: Włączony</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Tryb przycisków kierunkowych aktywny</string>
     <string name="error_webview_missing">Brak systemowego WebView lub jest wyłączone.</string>
     <string name="error_generic_app">Błąd aplikacji: %1$s</string>
+    <string name="error_unknown">Nieznany błąd</string>
+    <string name="error_download_failed">Pobieranie nie powiodło się</string>
+    <string name="error_update_open_failed">Nie można otworzyć strony sklepu</string>
     <string name="error_voice_search_unsupported">Wyszukiwanie głosowe nie jest wspierane na tym urządzeniu</string>
     <string name="nav_summarize">Podsumuj stronę</string>
     <string name="ai_summarizing">Sztuczna inteligencja podsumowuje stronę...</string>

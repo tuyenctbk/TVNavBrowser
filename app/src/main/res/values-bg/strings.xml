@@ -28,6 +28,12 @@
     <string name="settings_cache_cleared">Кешът е изчистен</string>
     <string name="settings_cache_failed">Неуспешно изчистване на кеша</string>
     <string name="settings_data_storage">Данни и хранилище</string>
+    <string name="settings_auto_cache_cleanup">Автоматично почистване на неактивни сайтове (30+ дни)</string>
+    <string name="settings_auto_cache_cleanup_summary">Автоматично изчиства хранилището на браузъра и кеша на WebView във фонов режим за уебсайтове, непосещавани повече от 30 дни.</string>
+    <string name="settings_auto_cache_enabled">Автоматичното 30-дневно почистване на кеша е включено</string>
+    <string name="settings_auto_cache_disabled">Автоматичното 30-дневно почистване на кеша е изключено</string>
+    <string name="settings_cache_status_idle">Размер на кеша: %1$s · Фоновата проверка се извършва ежедневно</string>
+    <string name="settings_cache_status_last_run">Размер на кеша: %1$s · Последното почистване изчисти %2$d неактивни сайта (освободени %3$s)</string>
     <string name="settings_force_dark_mode">Принудителен тъмен режим</string>
     <string name="settings_force_dark_mode_summary">Автоматично прилагане на тъмна тема към всички сайтове (идеално за ТV).</string>
     <string name="settings_dark_mode_enabled">Тъмен режим: Активиран</string>
@@ -70,6 +76,9 @@
     <string name="mode_dpad">Режим D-Pad е активен</string>
     <string name="error_webview_missing">Системният WebView лиπсва или е деактивиран.</string>
     <string name="error_generic_app">Възникна грешка в приложениеτο: %1$s</string>
+    <string name="error_unknown">Неизвестна грешка</string>
+    <string name="error_download_failed">Изтеглянето неуспешно</string>
+    <string name="error_update_open_failed">Не може да се отвори страницата в магазина</string>
     <string name="error_voice_search_unsupported">Гласовоτο търсене не се поддържа на това устройство</string>
     <string name="nav_summarize">Обобщи страницата</string>
     <string name="ai_summarizing">ИИ обобщава страницата...</string>

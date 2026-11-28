@@ -1,9 +1,11 @@
 package com.tdpham.navitvbrowser.util
 
+import android.app.ActivityManager
 import android.content.Context
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.CancellationException
 
 /**
  * OS-scheduled periodic background worker (via Jetpack WorkManager) that automatically
@@ -23,7 +25,7 @@ class CacheCleanupWorker(
         return try {
             val result = WebViewCacheManager.cleanupInactiveSitesAndCache(
                 context = applicationContext,
-                isAppInBackground = true
+                isAppInBackground = isProcessInBackground()
             )
             Log.d(
                 TAG,
@@ -32,9 +34,22 @@ class CacheCleanupWorker(
                     "staleTracked=${result.staleTrackedEntriesRemoved}"
             )
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Background cache cleanup failed (attempt $runAttemptCount)", e)
             if (runAttemptCount < MAX_RETRIES) Result.retry() else Result.failure()
+        }
+    }
+
+    private fun isProcessInBackground(): Boolean {
+        return try {
+            val processInfo = ActivityManager.RunningAppProcessInfo()
+            ActivityManager.getMyMemoryState(processInfo)
+            processInfo.importance != ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND &&
+                processInfo.importance != ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE
+        } catch (_: Exception) {
+            false
         }
     }
 
