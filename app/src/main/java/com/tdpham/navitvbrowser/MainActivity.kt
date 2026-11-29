@@ -1035,6 +1035,7 @@ class MainActivity : ComponentActivity() {
                 virtualCursor.setHoveringInteractive(false)
 
                 val urlStr = url.orEmpty()
+                syncUrlBar(urlStr)
                 val host = UrlUtils.hostOf(urlStr)
                 if (host.isNotBlank() && !isDashboardOrAssetUrl(urlStr)) {
                     val savedZoom = AppPreferences.getSiteTextZoom(this@MainActivity, host)
@@ -1068,6 +1069,14 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                super.doUpdateVisitedHistory(view, url, isReload)
+                if (isFinishing || isDestroyed) return
+                val urlStr = url.orEmpty()
+                syncUrlBar(urlStr)
+                updateNavButtonsState()
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (isFinishing || isDestroyed) return
@@ -1097,11 +1106,7 @@ class MainActivity : ComponentActivity() {
                 }
                 updateNavButtonsState()
                 if (!UrlUtils.isBrowsableUrl(pageUrlStr)) return
-                if (isDashboardOrAssetUrl(pageUrlStr)) {
-                    urlInput.setText("")
-                } else {
-                    urlInput.setText(url)
-                }
+                syncUrlBar(pageUrlStr)
                 if (AppPreferences.isBlockEmbeddedAdsEnabled(this@MainActivity)) {
                     view?.let { EmbeddedAdBlocker.applyDomCleanup(it) }
                 }
@@ -1907,6 +1912,14 @@ class MainActivity : ComponentActivity() {
 
     private fun isDashboardOrAssetUrl(url: String): Boolean {
         return url.isBlank() || url.startsWith(TRUSTED_ASSET_PREFIX) || url.contains("dashboard.html")
+    }
+
+    private fun syncUrlBar(urlStr: String) {
+        if (urlInput.hasFocus() || !UrlUtils.isBrowsableUrl(urlStr)) return
+        val displayUrl = if (isDashboardOrAssetUrl(urlStr)) "" else urlStr
+        if (urlInput.text?.toString() != displayUrl) {
+            urlInput.setText(displayUrl)
+        }
     }
 
     private fun loadInitialUrl(intent: Intent) {
