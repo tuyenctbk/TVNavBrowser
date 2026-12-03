@@ -10,9 +10,6 @@ object RemoteConfigHelper {
     private const val KEY_ADBLOCK_LIST = "adblock_suffixes"
     private const val KEY_LATEST_VERSION = "latest_version_code"
     private const val KEY_UPDATE_URL = "update_url"
-    private const val KEY_ADS_ENABLED = "ads_enabled"
-    private const val KEY_ADS_MIN_DAYS = "ads_min_days"
-    private const val KEY_ADS_MIN_OPENS = "ads_min_opens"
     private const val KEY_SAFE_BROWSING = "safe_browsing_enabled"
     private const val KEY_AI_MODEL_NAME = "ai_model_name"
     private const val KEY_AI_LITE_MODEL_NAME = "ai_lite_model_name"
@@ -34,9 +31,6 @@ object RemoteConfigHelper {
                 KEY_ADBLOCK_LIST to "",
                 KEY_LATEST_VERSION to 0,
                 KEY_UPDATE_URL to "",
-                KEY_ADS_ENABLED to true,
-                KEY_ADS_MIN_DAYS to 15L,
-                KEY_ADS_MIN_OPENS to 3L,
                 KEY_SAFE_BROWSING to true,
                 KEY_AI_MODEL_NAME to DEFAULT_AI_MODEL,
                 KEY_AI_LITE_MODEL_NAME to DEFAULT_AI_LITE_MODEL
@@ -73,18 +67,6 @@ object RemoteConfigHelper {
 
     fun getUpdateUrl(): String {
         return runCatching { Firebase.remoteConfig.getString(KEY_UPDATE_URL) }.getOrDefault("")
-    }
-
-    fun isAdsEnabled(): Boolean {
-        return runCatching { Firebase.remoteConfig.getBoolean(KEY_ADS_ENABLED) }.getOrDefault(true)
-    }
-
-    fun getMinDays(): Int {
-        return runCatching { Firebase.remoteConfig.getLong(KEY_ADS_MIN_DAYS).toInt() }.getOrDefault(15)
-    }
-
-    fun getMinOpens(): Int {
-        return runCatching { Firebase.remoteConfig.getLong(KEY_ADS_MIN_OPENS).toInt() }.getOrDefault(3)
     }
 
     fun isSafeBrowsingEnabled(): Boolean {

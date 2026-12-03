@@ -10,7 +10,6 @@ material = "1.14.0"
  roomVersion = "2.8.4"
 kotlinVersion = "1.9.20"
 firebaseVersion = "33.1.0"
-admobVersion = "25.4.0"
 leanbackVersion = "1.2.0"
 webkit = "1.16.0"
 generativeai = "0.9.0"
@@ -41,7 +40,6 @@ firebase-remoteconfig = { group = "com.google.firebase", name = "firebase-config
 firebase-vertexai = { group = "com.google.firebase", name = "firebase-vertexai", version.ref = "firebaseVertexAi" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore-ktx" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth-ktx" }
-google-admob = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "admobVersion" }
 androidx-leanback = { group = "androidx.leanback", name = "leanback", version.ref = "leanbackVersion" }
 androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
 google-generativeai = { group = "com.google.ai.client.generativeai", name = "generativeai", version.ref = "generativeai" }
