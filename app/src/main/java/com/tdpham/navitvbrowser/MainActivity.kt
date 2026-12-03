@@ -120,6 +120,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var btnMouseMode: ImageButton
     private lateinit var ivCursor: ImageView
     private lateinit var cursorRipple: View
+    private lateinit var cursorHoverRing: View
+    private var progressAnimator: android.animation.ObjectAnimator? = null
     private lateinit var gameModeOverlay: FrameLayout
     private lateinit var tvGameModeStatus: TextView
     private lateinit var webViewContainer: View
@@ -236,10 +238,10 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
         } else {
             @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
         val db = BrowserDatabase.getInstance(applicationContext)
@@ -266,6 +268,7 @@ class MainActivity : ComponentActivity() {
         btnMouseMode = findViewById(R.id.btnMouseMode)
         ivCursor = findViewById(R.id.ivCursor)
         cursorRipple = findViewById(R.id.cursorRipple)
+        cursorHoverRing = findViewById(R.id.cursorHoverRing)
         gameModeOverlay = findViewById(R.id.gameModeOverlay)
         tvGameModeStatus = findViewById(R.id.tvGameModeStatus)
         webViewContainer = findViewById(R.id.webViewContainer)
@@ -412,13 +415,11 @@ class MainActivity : ComponentActivity() {
             BookmarkSyncManager.syncBookmarks(this@MainActivity, bookmarkRepo)
         }
 
-        virtualCursor = VirtualCursorController(rootLayout, ivCursor, webView, cursorRipple)
+        virtualCursor = VirtualCursorController(rootLayout, ivCursor, webView, cursorRipple, cursorHoverRing)
         virtualCursor.speedMultiplier = AppPreferences.getMouseSpeedMultiplier(this)
         virtualCursor.onCursorActivity = {
-            if (isFullscreenMode) {
-                if (ivCursor.y <= 10f) {
-                    toggleFullscreen(false)
-                }
+            if (isFullscreenMode && virtualCursor.hotspotY <= 12f) {
+                toggleFullscreen(false)
             }
             resetInactivityTimer()
         }
@@ -698,6 +699,14 @@ class MainActivity : ComponentActivity() {
             } catch (_: Exception) {}
             globalFocusChangeListener = null
         }
+        progressAnimator?.cancel()
+        progressAnimator = null
+        if (::toolbarScroll.isInitialized) {
+            toolbarScroll.animate().cancel()
+        }
+        if (::progressBar.isInitialized) {
+            progressBar.animate().cancel()
+        }
         if (::bookmarkBar.isInitialized) {
             bookmarkBar.animate().cancel()
         }
@@ -766,7 +775,7 @@ class MainActivity : ComponentActivity() {
         if (event.action == KeyEvent.ACTION_DOWN) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_UP -> {
-                    val cursorAtTopEdge = !virtualCursor.isEnabled || ivCursor.y <= 16f
+                    val cursorAtTopEdge = !virtualCursor.isEnabled || virtualCursor.hotspotY <= 18f
                     if (isFullscreenMode && cursorAtTopEdge) {
                         toggleFullscreen(false)
                         urlInput.requestFocus()
@@ -1199,9 +1208,11 @@ class MainActivity : ComponentActivity() {
                     customViewContainer.addView(view)
                 }
                 customViewContainer.visibility = View.VISIBLE
+                toolbarScroll.animate().cancel()
                 toolbarScroll.visibility = View.GONE
                 bookmarkBar.visibility = View.GONE
                 webViewContainer.visibility = View.GONE
+                virtualCursor.hideForPhysicalPointer()
                 ivCursor.visibility = View.GONE
             }
 
@@ -1210,6 +1221,9 @@ class MainActivity : ComponentActivity() {
                 customViewContainer.removeView(customView)
                 customView = null
                 customViewContainer.visibility = View.GONE
+                toolbarScroll.animate().cancel()
+                toolbarScroll.alpha = 1f
+                toolbarScroll.translationY = 0f
                 toolbarScroll.visibility = if (isFullscreenMode) View.GONE else View.VISIBLE
                 webViewContainer.visibility = View.VISIBLE
                 customViewCallback?.onCustomViewHidden()
@@ -1218,8 +1232,34 @@ class MainActivity : ComponentActivity() {
             }
 
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                progressBar.progress = newProgress
-                progressBar.isVisible = newProgress in 1..99
+                if (newProgress in 1..99) {
+                    if (!progressBar.isVisible) {
+                        progressBar.animate().cancel()
+                        progressBar.alpha = 1f
+                        progressBar.progress = 0
+                        progressBar.isVisible = true
+                    }
+                    progressAnimator?.cancel()
+                    progressAnimator = android.animation.ObjectAnimator.ofInt(
+                        progressBar, "progress", progressBar.progress, newProgress
+                    ).apply {
+                        duration = 160L
+                        interpolator = android.view.animation.DecelerateInterpolator()
+                        start()
+                    }
+                } else if (newProgress >= 100 && progressBar.isVisible) {
+                    progressAnimator?.cancel()
+                    progressBar.progress = 100
+                    progressBar.animate()
+                        .alpha(0f)
+                        .setDuration(220L)
+                        .withEndAction {
+                            progressBar.isVisible = false
+                            progressBar.alpha = 1f
+                            progressBar.progress = 0
+                        }
+                        .start()
+                }
                 updateNavButtonsState()
 
                 if (!hasAppliedProgressAdBlock && newProgress >= 30 && AppPreferences.isBlockEmbeddedAdsEnabled(this@MainActivity)) {
@@ -1322,11 +1362,12 @@ class MainActivity : ComponentActivity() {
                 val added = withContext(Dispatchers.IO) {
                     bookmarkRepo.addBookmark(title = title, url = url)
                 }
+                if (isFinishing || isDestroyed) return@launch
                 val message = if (added) R.string.bookmark_saved else R.string.bookmark_exists
-                Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
+                Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show()
                 if (added) {
                     updateBookmarkButtonState(url)
-                    BookmarkSyncManager.pushBookmark(this@MainActivity, BookmarkEntity(title = title, url = url))
+                    BookmarkSyncManager.pushBookmark(applicationContext, BookmarkEntity(title = title, url = url))
                     EngagementHelper.recordBookmarkAdded(this@MainActivity)
                     handleCoreOperationCompleted()
                     FirebaseInitializer.logEvent("bookmark_added", mapOf("host" to UrlUtils.hostOf(url)))
@@ -1858,8 +1899,20 @@ class MainActivity : ComponentActivity() {
                 if (summaryOverlayContainer.visibility == View.VISIBLE) {
                     aiRequestJob?.cancel()
                     ttsHelper?.stop()
-                    summaryOverlayContainer.visibility = View.GONE
-                    webView.requestFocus()
+                    val card = summaryOverlayContainer.findViewById<View>(R.id.cardSummary)
+                    if (card != null) {
+                        card.animate().cancel()
+                        card.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(140L).withEndAction {
+                            summaryOverlayContainer.visibility = View.GONE
+                            card.alpha = 1f
+                            card.scaleX = 1f
+                            card.scaleY = 1f
+                            webView.requestFocus()
+                        }.start()
+                    } else {
+                        summaryOverlayContainer.visibility = View.GONE
+                        webView.requestFocus()
+                    }
                     return
                 }
                 if (voiceOverlay.visibility == View.VISIBLE) {
@@ -2491,15 +2544,29 @@ class MainActivity : ComponentActivity() {
                 if (!window.__tvnavMagnetBound) {
                     window.__tvnavMagnetBound = true;
                     window.__tvnavLastHover = null;
-                    document.addEventListener('mouseover', function(e) {
-                        var t = e.target;
-                        var clickable = !!(t && t.closest && t.closest('a, button, input, select, textarea, [role="button"], [onclick]'));
+                    function setMagnetState(clickable) {
                         if (window.__tvnavLastHover !== clickable) {
                             window.__tvnavLastHover = clickable;
                             if (window.AndroidApp && window.AndroidApp.onInteractiveHover) {
                                 window.AndroidApp.onInteractiveHover(clickable);
                             }
                         }
+                    }
+                    document.addEventListener('mouseover', function(e) {
+                        var t = e.target;
+                        var clickable = false;
+                        if (t && t.closest) {
+                            clickable = !!t.closest('a, button, input, select, textarea, label, summary, video, [role="button"], [role="link"], [role="tab"], [tabindex]:not([tabindex="-1"]), [onclick]');
+                        }
+                        if (!clickable && t && t.nodeType === 1 && window.getComputedStyle) {
+                            try {
+                                clickable = window.getComputedStyle(t).cursor === 'pointer';
+                            } catch (err) {}
+                        }
+                        setMagnetState(clickable);
+                    }, { passive: true });
+                    window.addEventListener('scroll', function() {
+                        setMagnetState(false);
                     }, { passive: true });
                 }
                 if (window.MutationObserver && !window.__tvnavFocusObserverAttached) {
@@ -2526,7 +2593,30 @@ class MainActivity : ComponentActivity() {
         if (isFullscreenMode == enabled) return
         isFullscreenMode = enabled
 
-        toolbarScroll.visibility = if (enabled) View.GONE else View.VISIBLE
+        toolbarScroll.animate().cancel()
+        if (enabled) {
+            toolbarScroll.animate()
+                .alpha(0f)
+                .translationY(-toolbarScroll.height.toFloat().coerceAtLeast(36f))
+                .setDuration(170L)
+                .setInterpolator(android.view.animation.DecelerateInterpolator())
+                .withEndAction {
+                    toolbarScroll.visibility = View.GONE
+                    toolbarScroll.alpha = 1f
+                    toolbarScroll.translationY = 0f
+                }
+                .start()
+        } else {
+            toolbarScroll.alpha = 0f
+            toolbarScroll.translationY = -24f * resources.displayMetrics.density
+            toolbarScroll.visibility = View.VISIBLE
+            toolbarScroll.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(190L)
+                .setInterpolator(android.view.animation.DecelerateInterpolator())
+                .start()
+        }
 
         val iconRes = if (enabled) R.drawable.ic_nav_fullscreen_exit else R.drawable.ic_nav_fullscreen
         btnFullscreen.setImageResource(iconRes)

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean monochrome silhouette for Android 13+ Material You themed icons (inside 72dp safe zone) -->
+    <!-- Rounded TV screen frame -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31,38 H77 A4,4 0 0 1 81,42 V66 A4,4 0 0 1 77,70 H31 A4,4 0 0 1 27,66 V42 A4,4 0 0 1 31,38 Z" />
+    <!-- TV stand base -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:pathData="M43,76 H65" />
+    <!-- Precision compass needle pointing top-right -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M68,40 L57,57 L40,68 L51,51 Z" />
+    <!-- Center compass pivot cutout -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.2"
+        android:pathData="M54,44 V47 M54,61 V64 M44,54 H47 M61,54 H64" />
+</vector>

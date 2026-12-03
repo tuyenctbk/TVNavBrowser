@@ -4,5 +4,5 @@
     <stroke
         android:width="2.5dp"
         android:color="@color/accent" />
-    <solid android:color="@color/accent_soft" />
+    <solid android:color="#4000E5FF" />
 </shape>

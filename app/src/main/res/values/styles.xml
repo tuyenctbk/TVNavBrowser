@@ -10,7 +10,7 @@
         <item name="android:textSize">14sp</item>
         <item name="android:background">?attr/toolbarButtonBackground</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="ToolbarIconButton">
@@ -21,7 +21,7 @@
         <item name="android:background">?attr/toolbarButtonBackground</item>
         <item name="android:tint">?android:attr/textColorPrimary</item>
         <item name="android:focusable">true</item>
-        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:focusableInTouchMode">false</item>
     </style>
 
     <style name="ScreenTitle">

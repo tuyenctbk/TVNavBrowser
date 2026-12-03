@@ -36,10 +36,10 @@ class BookmarksActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bookmarks)
         if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
         } else {
             @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
@@ -74,7 +74,7 @@ class BookmarksActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             // Auto-sync from cloud on launch if enabled
-            com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(this@BookmarksActivity, repository)
+            com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(applicationContext, repository)
         }
 
         lifecycleScope.launch {
@@ -161,7 +161,7 @@ class BookmarksActivity : ComponentActivity() {
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
                         repository.removeBookmark(bookmark)
-                        com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.deleteBookmark(this@BookmarksActivity, bookmark)
+                        com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.deleteBookmark(applicationContext, bookmark)
                     }
                 }
             }

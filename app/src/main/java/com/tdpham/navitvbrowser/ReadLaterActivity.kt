@@ -37,10 +37,10 @@ class ReadLaterActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_read_later)
         if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
         } else {
             @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
@@ -68,7 +68,8 @@ class ReadLaterActivity : ComponentActivity() {
                 .setPositiveButton(android.R.string.ok) { _, _ ->
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) { repository.clearAll() }
-                        Toast.makeText(this@ReadLaterActivity, R.string.read_later_cleared, Toast.LENGTH_SHORT).show()
+                        if (isFinishing || isDestroyed) return@launch
+                        Toast.makeText(applicationContext, R.string.read_later_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
@@ -171,7 +172,8 @@ class ReadLaterActivity : ComponentActivity() {
             .setPositiveButton(R.string.action_delete) { _, _ ->
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) { repository.deleteArticle(article) }
-                    Toast.makeText(this@ReadLaterActivity, R.string.read_later_removed, Toast.LENGTH_SHORT).show()
+                    if (isFinishing || isDestroyed) return@launch
+                    Toast.makeText(applicationContext, R.string.read_later_removed, Toast.LENGTH_SHORT).show()
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)

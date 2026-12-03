@@ -8,6 +8,7 @@ import com.tdpham.navitvbrowser.data.entity.BookmarkEntity
 import com.tdpham.navitvbrowser.data.repository.BookmarkRepository
 import com.tdpham.navitvbrowser.util.AppPreferences
 import com.tdpham.navitvbrowser.util.UrlUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -81,6 +82,8 @@ object BookmarkSyncManager {
 
                 Log.d(TAG, "Synced bookmarks successfully. New added: $newCount")
                 Result.success(newCount)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Error syncing bookmarks to Firestore", e)
                 Result.failure(e)
@@ -106,6 +109,8 @@ object BookmarkSyncManager {
                 .document(docId)
                 .set(data, SetOptions.merge())
                 .await()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error pushing bookmark to Firestore", e)
         }
@@ -122,6 +127,8 @@ object BookmarkSyncManager {
                 .document(docId)
                 .delete()
                 .await()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error deleting bookmark from Firestore", e)
         }
@@ -143,6 +150,8 @@ object BookmarkSyncManager {
                     chunk.forEach { batch.delete(it.reference) }
                     batch.commit().await()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Error clearing remote bookmarks", e)
             }

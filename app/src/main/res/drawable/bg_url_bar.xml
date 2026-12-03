@@ -2,10 +2,10 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/bg_card" />
+            <solid android:color="#FF223052" />
             <corners android:radius="14dp" />
             <stroke
-                android:width="2dp"
+                android:width="2.5dp"
                 android:color="@color/accent" />
         </shape>
     </item>

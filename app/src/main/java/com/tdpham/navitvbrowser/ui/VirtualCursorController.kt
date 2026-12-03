@@ -1,5 +1,6 @@
 package com.tdpham.navitvbrowser.ui
 
+import android.animation.ObjectAnimator
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -10,6 +11,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.webkit.WebView
 import android.widget.ImageView
 import kotlin.math.abs
@@ -17,42 +19,49 @@ import kotlin.math.max
 import kotlin.math.sqrt
 
 /**
- * Smooth, time-based virtual pointer for Android TV remotes and gamepads.
+ * Smooth, frame-rate-independent virtual pointer for Android TV remotes and gamepads.
  *
- * Design goals (driven by user feedback: "mouse is clunky", "pointer gets stuck", "can't click"):
- *  - A short tap moves a small, predictable step for precise aiming; holding glides with an eased
- *    acceleration that is frame-rate independent (TVs run at 50/60/120 Hz).
- *  - The click hotspot is the visible arrow tip and can reach every pixel of the screen, including
- *    the right/bottom edges that the old clamp made unreachable.
- *  - Edge scrolling works on pages whose content scrolls inside an inner element (SPAs, YouTube,
- *    game portals) by falling back to synthetic mouse-wheel events at the pointer position.
- *  - Analog sticks drive the pointer continuously even while the stick is held still.
- *  - Long-pressing OK is exposed as a separate action (used to toggle game controls).
+ * Key UX optimizations:
+ *  - Zero dead-freeze on hold: a crisp micro-step on tap transitions seamlessly after 85ms into
+ *    a cubic precision-to-cruise velocity ramp (105 -> 920 dp/s) with instant stop on release.
+ *  - The arrow tip hotspot reaches every pixel of the screen, including right/bottom video player
+ *    controls.
+ *  - Smart Link Magnet 2.0 gently slows the pointer (0.70x) and blooms a subtle magnetic halo ring
+ *    around the arrow tip whenever hovering over interactive links, buttons, or controls.
+ *  - Sub-pixel frame-rate-independent edge scrolling handles both document scrollers and inner SPA
+ *    scroll containers (via synthetic mouse-wheel events).
+ *  - Animated page-up / page-down scrolling works with Page/Channel and Fast-Forward/Rewind keys.
  */
 class VirtualCursorController(
     private val container: View,
     private val cursor: ImageView,
     private val webView: WebView,
-    private val clickRipple: View? = null
+    private val clickRipple: View? = null,
+    private val hoverRing: View? = null
 ) : Choreographer.FrameCallback {
 
     companion object {
         /** Arrow tip position inside ic_cursor_pointer (24x24 viewport). */
         private const val HOTSPOT_X_FRACTION = 4f / 24f
         private const val HOTSPOT_Y_FRACTION = 2f / 24f
+        private const val DEFAULT_CURSOR_SIZE_DP = 32f
 
-        private const val TAP_STEP_DP = 5.5f
-        private const val HOLD_DELAY_MS = 185L
-        private const val RAMP_MS = 1100f
-        private const val MIN_SPEED_DP_PER_S = 165f
-        private const val MAX_SPEED_DP_PER_S = 820f
-        private const val JOYSTICK_MAX_SPEED_DP_PER_S = 780f
-        private const val JOYSTICK_DEADZONE = 0.18f
+        private const val TAP_STEP_DP = 6.0f
+        private const val HOLD_DELAY_MS = 85L
+        private const val RAMP_MS = 950f
+        private const val MIN_SPEED_DP_PER_S = 105f
+        private const val MAX_SPEED_DP_PER_S = 920f
+        private const val JOYSTICK_MAX_SPEED_DP_PER_S = 840f
+        private const val JOYSTICK_DEADZONE = 0.16f
 
-        private const val IDLE_FADE_DELAY_MS = 6000L
+        private const val EDGE_ZONE_DP = 8f
+        private const val MIN_EDGE_SCROLL_DP_PER_S = 420f
+        private const val MAX_EDGE_SCROLL_DP_PER_S = 1280f
+
+        private const val IDLE_FADE_DELAY_MS = 5500L
         private const val IDLE_ALPHA = 0.35f
-        private const val HOVER_INTERVAL_MS = 45L
-        private const val WHEEL_INTERVAL_MS = 70L
+        private const val HOVER_INTERVAL_MS = 40L
+        private const val WHEEL_INTERVAL_MS = 65L
         private const val MAX_FRAME_DT_MS = 50f
     }
 
@@ -77,8 +86,16 @@ class VirtualCursorController(
         if (isHoveringInteractive == hovering) return
         isHoveringInteractive = hovering
         if (isEnabled && cursor.visibility == View.VISIBLE) {
-            val targetScale = if (hovering) 1.16f else 1f
-            cursor.animate().scaleX(targetScale).scaleY(targetScale).setDuration(110).start()
+            val targetScale = if (hovering) 1.18f else 1f
+            cursor.animate()
+                .scaleX(targetScale)
+                .scaleY(targetScale)
+                .setInterpolator(if (hovering) overshootInterpolator else decelerateInterpolator)
+                .setDuration(120)
+                .start()
+            updateHoverRing(visible = hovering)
+        } else {
+            updateHoverRing(visible = false)
         }
     }
 
@@ -88,6 +105,8 @@ class VirtualCursorController(
     var onEscapeToToolbar: (() -> Unit)? = null
 
     private val density = container.resources.displayMetrics.density
+    private val decelerateInterpolator = DecelerateInterpolator(1.35f)
+    private val overshootInterpolator = OvershootInterpolator(1.25f)
     private val mainHandler = Handler(Looper.getMainLooper())
     private val containerLoc = IntArray(2)
     private val webLoc = IntArray(2)
@@ -113,6 +132,9 @@ class VirtualCursorController(
     )
     private var isFrameCallbackPosted = false
     private var lastFrameNanos = 0L
+    private var edgeScrollCarryX = 0f
+    private var edgeScrollCarryY = 0f
+    private var pageScrollAnimator: ObjectAnimator? = null
 
     private var isClickPending = false
     private var pendingDownRunnable: Runnable? = null
@@ -145,6 +167,7 @@ class VirtualCursorController(
     private val idleFadeRunnable = Runnable {
         if (isEnabled && cursor.visibility == View.VISIBLE) {
             cursor.animate().alpha(IDLE_ALPHA).setDuration(450).start()
+            hoverRing?.takeIf { it.visibility == View.VISIBLE }?.animate()?.alpha(0.18f)?.setDuration(450)?.start()
         }
     }
 
@@ -156,11 +179,20 @@ class VirtualCursorController(
             isFocusable = false
             visibility = View.GONE
         }
+        hoverRing?.apply {
+            isClickable = false
+            isFocusable = false
+            visibility = View.GONE
+        }
     }
 
     /** Hotspot (arrow tip) offset inside the cursor view, in pixels. */
-    private val hotspotOffsetX: Float get() = cursor.width * HOTSPOT_X_FRACTION
-    private val hotspotOffsetY: Float get() = cursor.height * HOTSPOT_Y_FRACTION
+    private val effectiveCursorWidth: Float
+        get() = if (cursor.width > 0) cursor.width.toFloat() else DEFAULT_CURSOR_SIZE_DP * density
+    private val effectiveCursorHeight: Float
+        get() = if (cursor.height > 0) cursor.height.toFloat() else DEFAULT_CURSOR_SIZE_DP * density
+    private val hotspotOffsetX: Float get() = effectiveCursorWidth * HOTSPOT_X_FRACTION
+    private val hotspotOffsetY: Float get() = effectiveCursorHeight * HOTSPOT_Y_FRACTION
 
     /** Hotspot position in [container] coordinates. */
     val hotspotX: Float get() = cursor.x + hotspotOffsetX
@@ -172,11 +204,11 @@ class VirtualCursorController(
         if (enabled) {
             cursor.visibility = View.VISIBLE
             cursor.alpha = 0f
-            cursor.scaleX = 0.6f
-            cursor.scaleY = 0.6f
+            cursor.scaleX = 0.65f
+            cursor.scaleY = 0.65f
             cursor.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                .setInterpolator(DecelerateInterpolator())
-                .setDuration(180)
+                .setInterpolator(overshootInterpolator)
+                .setDuration(190)
                 .start()
             if (!hasPlacedCursor) centerCursor() else clampIntoBounds()
             webView.requestFocus()
@@ -184,11 +216,14 @@ class VirtualCursorController(
         } else {
             stopMotion()
             cancelPendingClick()
+            cancelPageScrollAnimator()
             mainHandler.removeCallbacks(resetPressRunnable)
             mainHandler.removeCallbacks(idleFadeRunnable)
             setHoveringInteractive(false)
             cursor.animate().cancel()
             cursor.visibility = View.GONE
+            hoverRing?.animate()?.cancel()
+            hoverRing?.visibility = View.GONE
         }
     }
 
@@ -214,11 +249,11 @@ class VirtualCursorController(
                 handleSelectKey(event)
                 return true
             }
-            KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_CHANNEL_UP -> {
+            KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_REWIND -> {
                 if (isDown) scrollPage(-1)
                 return true
             }
-            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> {
+            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
                 if (isDown) scrollPage(1)
                 return true
             }
@@ -234,7 +269,7 @@ class VirtualCursorController(
             setHeld(true)
             if (pressStartTime == 0L) pressStartTime = now
             if (event.repeatCount == 0) {
-                // Immediate, small step so single taps are precise and feel responsive.
+                // Immediate, crisp micro-step so single taps feel instant and precise.
                 nudgeTowardsHeldDirections()
             }
             startFrameLoop()
@@ -242,6 +277,8 @@ class VirtualCursorController(
             setHeld(false)
             if (!anyDirectionHeld()) {
                 pressStartTime = 0L
+                edgeScrollCarryX = 0f
+                edgeScrollCarryY = 0f
                 if (!isJoystickActive()) stopFrameLoop()
                 dispatchHover(force = true)
             }
@@ -256,9 +293,13 @@ class VirtualCursorController(
         if (holdingUp) dy -= 1f
         if (holdingDown) dy += 1f
         if (dx == 0f && dy == 0f) return
-        val magnetStepFactor = if (isHoveringInteractive) 0.75f else 1f
-        val step = TAP_STEP_DP * density * (0.7f + 0.3f * speedMultiplier) * magnetStepFactor
-        applyMove(dx * step, dy * step, 0L)
+        if (dx != 0f && dy != 0f) {
+            dx *= 0.7071f
+            dy *= 0.7071f
+        }
+        val magnetStepFactor = if (isHoveringInteractive) 0.72f else 1f
+        val step = TAP_STEP_DP * density * (0.72f + 0.28f * speedMultiplier) * magnetStepFactor
+        applyMove(dx * step, dy * step, 0L, 16.6f)
     }
 
     private fun handleSelectKey(event: KeyEvent) {
@@ -280,6 +321,8 @@ class VirtualCursorController(
             wakeCursor()
             startFrameLoop()
         } else if (!anyDirectionHeld()) {
+            edgeScrollCarryX = 0f
+            edgeScrollCarryY = 0f
             stopFrameLoop()
             dispatchHover(force = true)
         }
@@ -312,6 +355,8 @@ class VirtualCursorController(
         joystickX = 0f
         joystickY = 0f
         pressStartTime = 0L
+        edgeScrollCarryX = 0f
+        edgeScrollCarryY = 0f
         stopFrameLoop()
     }
 
@@ -351,9 +396,10 @@ class VirtualCursorController(
             holdMs = (now - pressStartTime).coerceAtLeast(0L)
             if (holdMs >= HOLD_DELAY_MS) {
                 val p = ((holdMs - HOLD_DELAY_MS) / RAMP_MS).coerceIn(0f, 1f)
-                // Gentle precision ease-in: stays slow for the first ~400ms of holding so users can aim accurately
-                val eased = p * p * (0.35f + 0.65f * p)
-                val magnetFactor = if (isHoveringInteractive) 0.72f else 1f
+                // Smooth precision-to-cruise ease: fine control early, effortless fast glide across 4K TVs
+                val smooth = p * p * (3f - 2f * p)
+                val eased = smooth * (0.28f + 0.72f * p)
+                val magnetFactor = if (isHoveringInteractive) 0.70f else 1f
                 val speed = (MIN_SPEED_DP_PER_S + (MAX_SPEED_DP_PER_S - MIN_SPEED_DP_PER_S) * eased) * speedMultiplier * magnetFactor
                 val distance = speed * density * dtMs / 1000f
                 dx += dirX * distance
@@ -365,7 +411,7 @@ class VirtualCursorController(
             val rawMagnitude = sqrt(joystickX * joystickX + joystickY * joystickY)
             val magnitude = rawMagnitude.coerceAtMost(1f)
             // Quadratic response curve: fine control near the centre, fast at full tilt.
-            val magnetFactor = if (isHoveringInteractive) 0.72f else 1f
+            val magnetFactor = if (isHoveringInteractive) 0.70f else 1f
             val speed = JOYSTICK_MAX_SPEED_DP_PER_S * magnitude * magnitude * speedMultiplier * magnetFactor
             val distance = speed * density * dtMs / 1000f
             dx += joystickX / rawMagnitude * distance
@@ -379,7 +425,7 @@ class VirtualCursorController(
             return
         }
 
-        if (dx != 0f || dy != 0f) applyMove(dx, dy, holdMs)
+        if (dx != 0f || dy != 0f) applyMove(dx, dy, holdMs, dtMs)
 
         isFrameCallbackPosted = true
         Choreographer.getInstance().postFrameCallback(this)
@@ -389,14 +435,13 @@ class VirtualCursorController(
     fun move(dx: Float, dy: Float) {
         if (!isEnabled) return
         wakeCursor()
-        applyMove(dx, dy, 0L)
+        applyMove(dx, dy, 0L, 16.6f)
     }
 
-    private fun applyMove(dx: Float, dy: Float, holdDurationMs: Long) {
+    private fun applyMove(dx: Float, dy: Float, holdDurationMs: Long, dtMs: Float) {
         if (container.width <= 0 || container.height <= 0) return
 
-        // Let the arrow tip reach every pixel of the screen (the old clamp kept the whole icon
-        // on-screen, so the right/bottom ~28dp — e.g. player controls — were unreachable).
+        // Let the arrow tip reach every pixel of the screen (including bottom/right video controls).
         val minX = -hotspotOffsetX
         val minY = -hotspotOffsetY
         val maxX = container.width - 1f - hotspotOffsetX
@@ -405,52 +450,68 @@ class VirtualCursorController(
         cursor.x = (cursor.x + dx).coerceIn(minX, maxX)
         cursor.y = (cursor.y + dy).coerceIn(minY, maxY)
         hasPlacedCursor = true
+        positionHoverRing()
 
-        val atTop = cursor.y <= minY + 0.5f && dy < 0
-        val atBottom = cursor.y >= maxY - 0.5f && dy > 0
-        val atLeft = cursor.x <= minX + 0.5f && dx < 0
-        val atRight = cursor.x >= maxX - 0.5f && dx > 0
+        val edgeZonePx = EDGE_ZONE_DP * density
+        val atTop = cursor.y <= minY + 1f && dy < 0
+        val atBottom = cursor.y >= maxY - edgeZonePx && dy > 0 && holdDurationMs >= HOLD_DELAY_MS
+        val atLeft = cursor.x <= minX + 1f && dx < 0 && holdDurationMs >= HOLD_DELAY_MS
+        val atRight = cursor.x >= maxX - edgeZonePx && dx > 0 && holdDurationMs >= HOLD_DELAY_MS
 
         if (atTop || atBottom || atLeft || atRight) {
             edgeScroll(
                 dirX = if (atLeft) -1 else if (atRight) 1 else 0,
                 dirY = if (atTop) -1 else if (atBottom) 1 else 0,
-                dx = dx,
-                dy = dy,
-                holdDurationMs = holdDurationMs
+                holdDurationMs = holdDurationMs,
+                dtMs = dtMs
             )
+        } else {
+            edgeScrollCarryX = 0f
+            edgeScrollCarryY = 0f
         }
 
         dispatchHover(force = false)
         onCursorActivity?.invoke()
     }
 
-    private fun edgeScroll(dirX: Int, dirY: Int, dx: Float, dy: Float, holdDurationMs: Long) {
-        val scrollMultiplier = (1.5f + (holdDurationMs / 300f)).coerceIn(1.5f, 5.0f)
+    private fun edgeScroll(dirX: Int, dirY: Int, holdDurationMs: Long, dtMs: Float) {
+        val ramp = (holdDurationMs / 900f).coerceIn(0f, 1f)
+        val scrollSpeedPxPerSec =
+            (MIN_EDGE_SCROLL_DP_PER_S + (MAX_EDGE_SCROLL_DP_PER_S - MIN_EDGE_SCROLL_DP_PER_S) * ramp) *
+                density * (0.75f + 0.25f * speedMultiplier)
+        val stepPx = scrollSpeedPxPerSec * dtMs / 1000f
+
         var needsWheelY = false
         var needsWheelX = false
 
         if (dirY != 0) {
             if (webView.canScrollVertically(dirY)) {
-                val delta = (dy * scrollMultiplier).toInt().let { if (it == 0) dirY else it }
-                webView.scrollBy(0, delta)
+                edgeScrollCarryY += dirY * stepPx
+                val intDelta = edgeScrollCarryY.toInt()
+                if (intDelta != 0) {
+                    edgeScrollCarryY -= intDelta
+                    webView.scrollBy(0, intDelta)
+                }
             } else {
                 needsWheelY = true
             }
         }
         if (dirX != 0) {
             if (webView.canScrollHorizontally(dirX)) {
-                val delta = (dx * scrollMultiplier).toInt().let { if (it == 0) dirX else it }
-                webView.scrollBy(delta, 0)
+                edgeScrollCarryX += dirX * stepPx
+                val intDelta = edgeScrollCarryX.toInt()
+                if (intDelta != 0) {
+                    edgeScrollCarryX -= intDelta
+                    webView.scrollBy(intDelta, 0)
+                }
             } else {
                 needsWheelX = true
             }
         }
 
         if (needsWheelY || needsWheelX) {
-            // The document itself can't scroll: the content probably lives in an inner scroller.
-            // A wheel event at the pointer lets Chromium scroll whatever element is under it.
-            val amount = (0.6f + holdDurationMs / 900f).coerceIn(0.6f, 1.6f)
+            // Document itself can't scroll: forward wheel events so inner SPA containers scroll smoothly.
+            val amount = (0.75f + ramp * 1.15f).coerceIn(0.75f, 1.9f)
             dispatchWheel(
                 vScroll = if (needsWheelY) -dirY * amount else 0f,
                 hScroll = if (needsWheelX) dirX * amount else 0f,
@@ -462,11 +523,24 @@ class VirtualCursorController(
     private fun scrollPage(direction: Int) {
         wakeCursor()
         if (webView.canScrollVertically(direction)) {
-            if (direction < 0) webView.pageUp(false) else webView.pageDown(false)
+            val pageDelta = (webView.height * 0.78f).toInt().coerceAtLeast((180f * density).toInt())
+            val startY = webView.scrollY
+            val targetY = (startY + direction * pageDelta).coerceAtLeast(0)
+            cancelPageScrollAnimator()
+            pageScrollAnimator = ObjectAnimator.ofInt(webView, "scrollY", startY, targetY).apply {
+                duration = 220L
+                interpolator = decelerateInterpolator
+                start()
+            }
         } else {
-            dispatchWheel(vScroll = -direction * 4f, hScroll = 0f, throttle = false)
+            dispatchWheel(vScroll = -direction * 4.5f, hScroll = 0f, throttle = false)
         }
         onCursorActivity?.invoke()
+    }
+
+    private fun cancelPageScrollAnimator() {
+        pageScrollAnimator?.cancel()
+        pageScrollAnimator = null
     }
 
     /**
@@ -544,9 +618,13 @@ class VirtualCursorController(
         if (isEnabled) {
             stopMotion()
             cancelPendingClick()
+            cancelPageScrollAnimator()
             mainHandler.removeCallbacks(idleFadeRunnable)
+            setHoveringInteractive(false)
             cursor.animate().cancel()
             cursor.visibility = View.GONE
+            hoverRing?.animate()?.cancel()
+            hoverRing?.visibility = View.GONE
         }
     }
 
@@ -560,10 +638,13 @@ class VirtualCursorController(
     fun onPause() {
         stopMotion()
         cancelPendingClick()
+        cancelPageScrollAnimator()
         mainHandler.removeCallbacks(resetPressRunnable)
         mainHandler.removeCallbacks(idleFadeRunnable)
         cursor.animate().cancel()
         clickRipple?.animate()?.cancel()
+        hoverRing?.animate()?.cancel()
+        hoverRing?.visibility = View.GONE
     }
 
     fun onDestroy() {
@@ -577,6 +658,10 @@ class VirtualCursorController(
         if (cursor.alpha < 1f) {
             cursor.animate().alpha(1f).setDuration(90).start()
         }
+        if (isHoveringInteractive) {
+            hoverRing?.takeIf { it.visibility == View.VISIBLE && it.alpha < 0.9f }
+                ?.animate()?.alpha(0.92f)?.setDuration(90)?.start()
+        }
         scheduleIdleFade()
     }
 
@@ -585,13 +670,65 @@ class VirtualCursorController(
         mainHandler.postDelayed(idleFadeRunnable, IDLE_FADE_DELAY_MS)
     }
 
+    private fun positionHoverRing() {
+        val ring = hoverRing ?: return
+        val w = if (ring.width > 0) ring.width.toFloat() else 34f * density
+        val h = if (ring.height > 0) ring.height.toFloat() else 34f * density
+        ring.x = hotspotX - w / 2f
+        ring.y = hotspotY - h / 2f
+    }
+
+    private fun updateHoverRing(visible: Boolean) {
+        val ring = hoverRing ?: return
+        if (!ring.isAttachedToWindow) return
+        ring.animate().cancel()
+        if (visible) {
+            if (ring.width <= 0) {
+                ring.visibility = View.INVISIBLE
+                ring.post {
+                    if (isEnabled && isHoveringInteractive && ring.isAttachedToWindow && ring.width > 0) {
+                        updateHoverRing(true)
+                    }
+                }
+                return
+            }
+            positionHoverRing()
+            if (ring.visibility != View.VISIBLE) {
+                ring.scaleX = 0.65f
+                ring.scaleY = 0.65f
+                ring.alpha = 0f
+                ring.visibility = View.VISIBLE
+            }
+            ring.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .alpha(0.92f)
+                .setInterpolator(overshootInterpolator)
+                .setDuration(140)
+                .start()
+        } else if (ring.visibility == View.VISIBLE) {
+            ring.animate()
+                .scaleX(0.65f)
+                .scaleY(0.65f)
+                .alpha(0f)
+                .setDuration(110)
+                .withEndAction { ring.visibility = View.GONE }
+                .start()
+        }
+    }
+
     private fun animatePress(pressed: Boolean) {
         val target = when {
-            pressed -> 0.82f
-            isHoveringInteractive -> 1.16f
+            pressed -> 0.80f
+            isHoveringInteractive -> 1.18f
             else -> 1f
         }
-        cursor.animate().scaleX(target).scaleY(target).setDuration(if (pressed) 70 else 120).start()
+        cursor.animate()
+            .scaleX(target)
+            .scaleY(target)
+            .setInterpolator(if (pressed) decelerateInterpolator else overshootInterpolator)
+            .setDuration(if (pressed) 65 else 130)
+            .start()
     }
 
     private fun showClickRipple() {
@@ -606,16 +743,16 @@ class VirtualCursorController(
         ripple.animate().cancel()
         ripple.x = hotspotX - ripple.width / 2f
         ripple.y = hotspotY - ripple.height / 2f
-        ripple.scaleX = 0.3f
-        ripple.scaleY = 0.3f
+        ripple.scaleX = 0.30f
+        ripple.scaleY = 0.30f
         ripple.alpha = 0.95f
         ripple.visibility = View.VISIBLE
         ripple.animate()
-            .scaleX(1.25f)
-            .scaleY(1.25f)
+            .scaleX(1.42f)
+            .scaleY(1.42f)
             .alpha(0f)
-            .setInterpolator(DecelerateInterpolator())
-            .setDuration(340)
+            .setInterpolator(decelerateInterpolator)
+            .setDuration(320)
             .withEndAction { ripple.visibility = View.GONE }
             .start()
     }
@@ -686,7 +823,7 @@ class VirtualCursorController(
             isDispatchingSyntheticEvent = true
             try {
                 targetView.dispatchTouchEvent(downEvent)
-            } catch (e: Throwable) {
+            } catch (_: Throwable) {
                 isClickPending = false
                 return@Runnable
             } finally {
@@ -738,6 +875,7 @@ class VirtualCursorController(
                 cursor.x = container.width / 2f - hotspotOffsetX
                 cursor.y = container.height / 2f - hotspotOffsetY
                 hasPlacedCursor = true
+                positionHoverRing()
             }
         }
         if (container.width > 0 && container.height > 0 && cursor.width > 0) {
@@ -753,6 +891,7 @@ class VirtualCursorController(
             if (container.width <= 0 || container.height <= 0) return@post
             cursor.x = cursor.x.coerceIn(-hotspotOffsetX, container.width - 1f - hotspotOffsetX)
             cursor.y = cursor.y.coerceIn(-hotspotOffsetY, container.height - 1f - hotspotOffsetY)
+            positionHoverRing()
         }
     }
 }
