@@ -8,6 +8,7 @@ import android.net.Uri
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.tdpham.navitvbrowser.R
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.dismissSafely
 
 object RatingHelper {
 
@@ -36,23 +37,27 @@ object RatingHelper {
             return
         }
 
+        FirebaseInitializer.logEvent("rating_prompt_shown")
         AlertDialog.Builder(activity, ThemeHelper.getDialogTheme(activity))
             .setTitle(R.string.rating_title)
             .setMessage(R.string.rating_message)
             .setPositiveButton(R.string.rating_rate) { dialog, _ ->
-                dialog.dismiss()
+                (dialog as? AlertDialog)?.dismissSafely() ?: dialog.dismiss()
                 prefs.edit().putBoolean(KEY_DONT_SHOW_AGAIN, true).apply()
                 onDismissedPermanently?.invoke()
+                FirebaseInitializer.logEvent("rating_prompt_action", mapOf("action" to "rate"))
                 launchInAppReview(activity)
             }
             .setNegativeButton(R.string.rating_remind_later) { dialog, _ ->
-                dialog.dismiss()
+                (dialog as? AlertDialog)?.dismissSafely() ?: dialog.dismiss()
                 prefs.edit().putLong(KEY_LAST_REMIND_TIME, System.currentTimeMillis()).apply()
+                FirebaseInitializer.logEvent("rating_prompt_action", mapOf("action" to "remind_later"))
             }
             .setNeutralButton(R.string.rating_no_thanks) { dialog, _ ->
-                dialog.dismiss()
+                (dialog as? AlertDialog)?.dismissSafely() ?: dialog.dismiss()
                 prefs.edit().putBoolean(KEY_DONT_SHOW_AGAIN, true).apply()
                 onDismissedPermanently?.invoke()
+                FirebaseInitializer.logEvent("rating_prompt_action", mapOf("action" to "no_thanks"))
             }
             .setCancelable(true)
             .create()

@@ -1,5 +1,6 @@
 package com.tdpham.navitvbrowser
 
+import com.tdpham.navitvbrowser.util.AiHelper
 import com.tdpham.navitvbrowser.util.AiModelConfig
 import com.tdpham.navitvbrowser.util.AppPreferences
 import com.tdpham.navitvbrowser.util.UsageQuotaManager
@@ -87,5 +88,32 @@ class BusinessLogicUnitTest {
         assertEquals("local-extractive-v3", AiModelConfig.LOCAL_DETERMINISTIC_ENGINE)
         assertTrue(AiModelConfig.DEFAULT_PRIMARY_REASONING_MODEL.isNotBlank())
         assertTrue(AiModelConfig.DEFAULT_ECONOMY_LITE_MODEL.isNotBlank())
+    }
+
+    @Test
+    fun testCompactPageTextForAi_deduplicatesLinesAndRespectsBudget() {
+        val raw = """
+            Subscribe to our newsletter now
+            Subscribe to our newsletter now
+            Breaking TV Tech News.    New Android TV update improves performance significantly.
+            Subscribe to our newsletter now
+            Additional analysis covers GPU rendering efficiency and battery life improvements.
+        """.trimIndent()
+
+        val compacted = AiHelper.compactPageTextForAi(raw, maxChars = 160)
+        assertFalse(compacted.contains("    "))
+        val firstIdx = compacted.indexOf("Subscribe to our newsletter now")
+        val lastIdx = compacted.lastIndexOf("Subscribe to our newsletter now")
+        assertTrue("Duplicate boilerplate lines should only appear once", firstIdx == lastIdx && firstIdx >= 0)
+        assertTrue("Compacted text should stay near max budget", compacted.length <= 165)
+    }
+
+    @Test
+    fun testAiHelperFingerprint_deterministicAndDistinct() {
+        val fp1 = AiHelper.fingerprint("summary", "Hello Android TV")
+        val fp2 = AiHelper.fingerprint("summary", "Hello Android TV")
+        val fp3 = AiHelper.fingerprint("qa", "Hello Android TV")
+        assertEquals(fp1, fp2)
+        assertFalse(fp1 == fp3)
     }
 }

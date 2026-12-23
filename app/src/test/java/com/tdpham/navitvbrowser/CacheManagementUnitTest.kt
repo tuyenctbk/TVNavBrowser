@@ -140,6 +140,42 @@ class CacheManagementUnitTest {
     }
 
     @Test
+    fun testDeleteExpiredFilesRecursive_protectsGpuAndShaderCaches() {
+        val now = System.currentTimeMillis()
+        val cutoff = now - SiteActivityTracker.INACTIVE_SITE_THRESHOLD_MS
+
+        val gpuCacheDir = tempFolder.newFolder("WebView", "Default", "GPUCache")
+        val shaderCacheDir = tempFolder.newFolder("WebView", "Default", "ShaderCache")
+        val grShaderDir = tempFolder.newFolder("GrShaderCache")
+        val codeCacheDir = tempFolder.newFolder("WebView", "Default", "Code Cache")
+
+        val gpuBlob = File(gpuCacheDir, "data_0").apply {
+            writeBytes(ByteArray(2048) { 5 })
+            setLastModified(now - 60L * dayMs)
+        }
+        val shaderBlob = File(shaderCacheDir, "shader_0").apply {
+            writeBytes(ByteArray(2048) { 6 })
+            setLastModified(now - 60L * dayMs)
+        }
+        val grShaderBlob = File(grShaderDir, "gr_0").apply {
+            writeBytes(ByteArray(2048) { 7 })
+            setLastModified(now - 60L * dayMs)
+        }
+        val codeCacheBlob = File(codeCacheDir, "js_0").apply {
+            writeBytes(ByteArray(2048) { 8 })
+            setLastModified(now - 60L * dayMs)
+        }
+
+        val freed = WebViewCacheManager.deleteExpiredFilesRecursive(tempFolder.root, cutoff)
+
+        assertEquals(0L, freed)
+        assertTrue("GPUCache files must be protected while WebView may be live", gpuBlob.exists())
+        assertTrue("ShaderCache files must be protected", shaderBlob.exists())
+        assertTrue("GrShaderCache files must be protected", grShaderBlob.exists())
+        assertTrue("Code Cache files must be protected", codeCacheBlob.exists())
+    }
+
+    @Test
     fun testFormatByteSize() {
         assertEquals("0 B", WebViewCacheManager.formatByteSize(0L))
         assertEquals("512 B", WebViewCacheManager.formatByteSize(512L))

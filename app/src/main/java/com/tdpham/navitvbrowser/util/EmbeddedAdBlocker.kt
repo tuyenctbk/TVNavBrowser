@@ -206,57 +206,9 @@ object EmbeddedAdBlocker {
     (document.head || document.documentElement).appendChild(style);
   }
 
-  var selectors = [
-    'ins.adsbygoogle',
-    '[class~="ad-container"]', '[class~="ad_container"]', '[class~="ad-wrapper"]',
-    '[class~="advert"]', '[class~="sponsored"]', '[id^="ad-slot"]', '[id^="ad_slot"]',
-    '[id^="google_ads"]', '[id^="div-gpt-ad"]', '[data-ad]', '[data-ad-slot]',
-    'iframe[src*="doubleclick"]', 'iframe[src*="googlesyndication"]',
-    'iframe[src*="taboola"]', 'iframe[src*="outbrain"]', '.google-auto-placed'
-  ];
-
-  function hideAds() {
-    selectors.forEach(function(selector) {
-      try {
-        var nodes = document.querySelectorAll(selector);
-        for (var i = 0; i < nodes.length; i++) {
-          var node = nodes[i];
-          if (node.style.display !== 'none') {
-            node.style.setProperty('display', 'none', 'important');
-            node.style.setProperty('visibility', 'hidden', 'important');
-            node.style.setProperty('height', '0', 'important');
-            node.style.setProperty('max-height', '0', 'important');
-            node.style.setProperty('overflow', 'hidden', 'important');
-            node.style.setProperty('opacity', '0', 'important');
-            node.style.setProperty('pointer-events', 'none', 'important');
-          }
-        }
-      } catch (e) {}
-    });
-  }
-
-  hideAds();
-
-  if (window.__tvnavAdBlockerObserverAttached) {
-    return;
-  }
-  window.__tvnavAdBlockerObserverAttached = true;
-
-  var pendingTimer = null;
-  function debouncedHideAds() {
-    if (pendingTimer) return;
-    pendingTimer = setTimeout(function() {
-      pendingTimer = null;
-      hideAds();
-    }, 450);
-  }
-
-  if (window.MutationObserver) {
-    new MutationObserver(debouncedHideAds)
-      .observe(document.documentElement || document.body, { childList: true, subtree: true });
-  }
-
-  setTimeout(hideAds, 1200);
+  // Native CSS engine applies tvnav-adblock-style automatically to both existing and
+  // dynamically inserted ad elements without running expensive subtree MutationObserver
+  // querySelectorAll sweeps on every video/SPA frame.
 })();
 """
 }

@@ -50,12 +50,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import androidx.webkit.WebViewRenderProcess
+import androidx.webkit.WebViewRenderProcessClient
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import org.json.JSONObject
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.finishSafely
+import com.tdpham.navitvbrowser.ui.recreateSafely
 import com.tdpham.navitvbrowser.data.entity.BookmarkEntity
 import kotlinx.coroutines.flow.collectLatest
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
@@ -92,6 +98,7 @@ class MainActivity : ComponentActivity() {
         private const val VOICE_SEARCH_REQUEST_CODE = 999
         private const val RECORD_AUDIO_PERMISSION_CODE = 1001
         private const val MAX_OFFLINE_TEXT_CHARS = 100_000
+        private const val MAX_POPUP_WEBVIEWS = 2
         private const val TRUSTED_ASSET_PREFIX = "file:///android_asset/"
 
         /**
@@ -122,6 +129,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var cursorRipple: View
     private lateinit var cursorHoverRing: View
     private var progressAnimator: android.animation.ObjectAnimator? = null
+    private var summarizePulseAnimator: android.animation.ObjectAnimator? = null
+    private var hasStartedDeferredInit = false
+    private var pendingValuePromptAfterSummary = false
     private lateinit var gameModeOverlay: FrameLayout
     private lateinit var tvGameModeStatus: TextView
     private lateinit var webViewContainer: View
@@ -212,11 +222,26 @@ class MainActivity : ComponentActivity() {
         modeToast?.show()
     }
 
+    private fun isWebViewPackageAvailable(): Boolean {
+        return try {
+            WebViewCompat.getCurrentWebViewPackage(this) != null
+        } catch (_: Exception) {
+            true
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         currentAppliedTheme = AppPreferences.getAppTheme(this)
         super.onCreate(savedInstanceState)
+
+        if (!isWebViewPackageAvailable()) {
+            Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
+            finishSafely()
+            return
+        }
+
         try {
             setContentView(R.layout.activity_main)
         } catch (e: Exception) {
@@ -224,7 +249,7 @@ class MainActivity : ComponentActivity() {
             val msg = e.message ?: ""
             if (msg.contains("WebView", ignoreCase = true) || msg.contains("Browser", ignoreCase = true)) {
                 Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
-                finish()
+                finishSafely()
                 return
             } else {
                 // If it's not a clear WebView error, show a general error
@@ -233,16 +258,11 @@ class MainActivity : ComponentActivity() {
                     getString(R.string.error_generic_app, msg.ifBlank { getString(R.string.error_unknown) }),
                     Toast.LENGTH_LONG
                 ).show()
-                finish()
+                finishSafely()
                 return
             }
         }
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         val db = BrowserDatabase.getInstance(applicationContext)
         historyRepo = HistoryRepository(db.historyDao())
@@ -353,6 +373,7 @@ class MainActivity : ComponentActivity() {
         btnClaimGraceCredits.setOnClickListener {
             if (com.tdpham.navitvbrowser.util.UsageQuotaManager.claimDailyGraceCredits(this)) {
                 AiHelper.clearCache()
+                FirebaseInitializer.logEvent("ai_grace_claimed")
                 Toast.makeText(this, R.string.ai_grace_claimed_toast, Toast.LENGTH_SHORT).show()
                 refreshAiQuotaOverlayUi(lastSummaryTier)
             }
@@ -385,35 +406,15 @@ class MainActivity : ComponentActivity() {
                 Toast.makeText(this, R.string.ai_summary_copied, Toast.LENGTH_SHORT).show()
             }
         }
-        val closeOverlayAction = {
-            aiRequestJob?.cancel()
-            ttsHelper?.stop()
-            val card = summaryOverlayContainer.findViewById<View>(R.id.cardSummary)
-            if (card != null) {
-                card.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(140L).withEndAction {
-                    summaryOverlayContainer.visibility = View.GONE
-                    card.alpha = 1f
-                    card.scaleX = 1f
-                    card.scaleY = 1f
-                    webView.requestFocus()
-                }.start()
-            } else {
-                summaryOverlayContainer.visibility = View.GONE
-                webView.requestFocus()
-            }
-        }
-        btnCloseSummary.setOnClickListener { closeOverlayAction() }
-        btnCloseSummaryIcon.setOnClickListener { closeOverlayAction() }
+        btnCloseSummary.setOnClickListener { closeSummaryOverlay() }
+        btnCloseSummaryIcon.setOnClickListener { closeSummaryOverlay() }
 
         // Voice Overlay
         voiceOverlay = findViewById(R.id.voiceOverlay)
         tvVoiceStatus = findViewById(R.id.tvVoiceStatus)
 
-        // Initial setup for custom ad rules and background bookmark sync
+        // Apply custom ad rules from already-loaded preferences without starting network/Firestore on frame 0
         EmbeddedAdBlocker.updateCustomRules(AppPreferences.getCustomAdRules(this))
-        lifecycleScope.launch(Dispatchers.IO) {
-            BookmarkSyncManager.syncBookmarks(this@MainActivity, bookmarkRepo)
-        }
 
         virtualCursor = VirtualCursorController(rootLayout, ivCursor, webView, cursorRipple, cursorHoverRing)
         virtualCursor.speedMultiplier = AppPreferences.getMouseSpeedMultiplier(this)
@@ -447,11 +448,10 @@ class MainActivity : ComponentActivity() {
         setupBookmarkBarFlow()
         setupQuotaLedgerFlow()
         setupBookmarkBarAutoHide()
-        com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(this)
 
-        // Init Dark Mode from preferences (update UI state without clobbering asset CSS yet)
+        // Init Dark Mode from preferences without triggering a redundant SharedPreferences fsync on cold start
         isDarkModeActive = AppPreferences.isForceDarkModeEnabled(this)
-        applyDarkMode(isDarkModeActive, showToast = false)
+        applyDarkMode(isDarkModeActive, showToast = false, persist = false)
 
         val recovering = recoverToHomepage
         recoverToHomepage = false
@@ -484,14 +484,120 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        com.tdpham.navitvbrowser.util.DonationManager.initOrRecordLaunch(this)
+        applyInterfaceTheme()
+        scheduleDeferredStartupWork()
+    }
 
-        if (AppPreferences.isOnboardingComplete(this)) {
-            EngagementHelper.recordLaunch(this)
-            SmartPromptHelper.maybeShowNextPrompt(this)
+    /**
+     * Defers non-critical launch bookkeeping, Crashlytics metadata, and optional cloud sync
+     * until after the first frame settles so low-end 32-bit TV boxes do not experience
+     * cold-start CPU / eMMC fsync / SQLite contention during Chromium & Mali initialization.
+     */
+    private fun scheduleDeferredStartupWork() {
+        window.decorView.post {
+            if (isFinishing || isDestroyed) return@post
+            lifecycleScope.launch {
+                delay(1_500L)
+                if (isFinishing || isDestroyed) return@launch
+                withContext(Dispatchers.IO) {
+                    val appCtx = applicationContext
+                    if (!AppPreferences.isOnboardingComplete(appCtx)) {
+                        AppPreferences.setOnboardingComplete(appCtx, true)
+                    }
+                    com.tdpham.navitvbrowser.util.DonationManager.initOrRecordLaunch(appCtx)
+                    EngagementHelper.recordLaunch(appCtx)
+                    recordCrashlyticsRuntimeMetadata(appCtx)
+                }
+
+                delay(2_000L)
+                if (isFinishing || isDestroyed) return@launch
+                hasStartedDeferredInit = true
+                com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(applicationContext)
+                launch(Dispatchers.IO) {
+                    BookmarkSyncManager.syncBookmarks(applicationContext, bookmarkRepo)
+                }
+
+                delay(1_000L)
+                if (!isFinishing && !isDestroyed &&
+                    customView == null &&
+                    summaryOverlayContainer.visibility != View.VISIBLE &&
+                    voiceOverlay.visibility != View.VISIBLE
+                ) {
+                    SmartPromptHelper.maybeShowNextPrompt(this@MainActivity)
+                }
+            }
+        }
+    }
+
+    private fun recordCrashlyticsRuntimeMetadata(appCtx: Context) {
+        runCatching {
+            val crashlytics = FirebaseCrashlytics.getInstance()
+            val wvPkg = WebViewCompat.getCurrentWebViewPackage(appCtx)
+            crashlytics.setCustomKey("webview_version", wvPkg?.versionName ?: "unknown")
+            crashlytics.setCustomKey("is_low_ram", webViewMemoryManager.isLowRamDevice)
+            crashlytics.setCustomKey("force_dark", isDarkModeActive)
+        }
+    }
+
+    private fun closeSummaryOverlay() {
+        aiRequestJob?.cancel()
+        setSummarizeLoading(false)
+        ttsHelper?.stop()
+        val shouldPrompt = pendingValuePromptAfterSummary
+        pendingValuePromptAfterSummary = false
+
+        val onClosed = {
+            summaryOverlayContainer.visibility = View.GONE
+            webView.requestFocus()
+            if (shouldPrompt && !isFinishing && !isDestroyed && !isFullscreenMode && customView == null) {
+                handler.postDelayed({
+                    if (!isFinishing && !isDestroyed &&
+                        summaryOverlayContainer.visibility != View.VISIBLE &&
+                        voiceOverlay.visibility != View.VISIBLE &&
+                        customView == null
+                    ) {
+                        SmartPromptHelper.maybeShowRatingAtValueMoment(this@MainActivity)
+                    }
+                }, 450L)
+            }
         }
 
-        applyInterfaceTheme()
+        val card = summaryOverlayContainer.findViewById<View>(R.id.cardSummary)
+        if (card != null && summaryOverlayContainer.visibility == View.VISIBLE) {
+            card.animate().cancel()
+            card.animate()
+                .alpha(0f)
+                .scaleX(0.94f)
+                .scaleY(0.94f)
+                .setDuration(140L)
+                .withEndAction {
+                    card.alpha = 1f
+                    card.scaleX = 1f
+                    card.scaleY = 1f
+                    onClosed()
+                }
+                .start()
+        } else {
+            onClosed()
+        }
+    }
+
+    private fun setSummarizeLoading(loading: Boolean) {
+        if (!::btnSummarize.isInitialized) return
+        summarizePulseAnimator?.cancel()
+        summarizePulseAnimator = null
+        if (loading) {
+            summarizePulseAnimator = android.animation.ObjectAnimator.ofFloat(
+                btnSummarize, View.ALPHA, 1f, 0.42f
+            ).apply {
+                duration = 550L
+                repeatMode = android.animation.ValueAnimator.REVERSE
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                start()
+            }
+        } else {
+            btnSummarize.alpha = 1f
+        }
     }
 
     private fun applyInterfaceTheme() {
@@ -584,8 +690,10 @@ class MainActivity : ComponentActivity() {
         btnCloseSummaryIcon.setBackgroundResource(btnBg)
         btnCloseSummaryIcon.imageTintList = iconTint
 
-        // Ensure dashboard.html reflects the active theme immediately
-        webView.evaluateJavascript("if (typeof applyTheme === 'function') { applyTheme($isLight); }", null)
+        // Ensure dashboard.html reflects the active theme when already loaded
+        if (!webView.url.isNullOrBlank()) {
+            webView.evaluateJavascript("if (typeof applyTheme === 'function') { applyTheme($isLight); }", null)
+        }
     }
 
     override fun onResume() {
@@ -593,17 +701,17 @@ class MainActivity : ComponentActivity() {
         val latestTheme = AppPreferences.getAppTheme(this)
         if (currentAppliedTheme.isNotEmpty() && latestTheme != currentAppliedTheme) {
             currentAppliedTheme = latestTheme
-            recreate()
+            recreateSafely()
             return
         }
         if (::virtualCursor.isInitialized) {
             virtualCursor.speedMultiplier = AppPreferences.getMouseSpeedMultiplier(this)
         }
-        // Keep the toolbar toggle in sync with the Settings switch (both write the same preference).
+        // Keep the toolbar toggle in sync with the Settings switch without redundant prefs writes.
         if (::webView.isInitialized) {
             val darkPref = AppPreferences.isForceDarkModeEnabled(this)
             if (darkPref != isDarkModeActive) {
-                applyDarkMode(darkPref, showToast = false)
+                applyDarkMode(darkPref, showToast = false, persist = false)
             }
         }
         if (::webViewMemoryManager.isInitialized) {
@@ -612,7 +720,9 @@ class MainActivity : ComponentActivity() {
             webView.onResume()
         }
         resetInactivityTimer(force = true)
-        com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(this)
+        if (hasStartedDeferredInit) {
+            com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(applicationContext)
+        }
     }
 
     override fun onPause() {
@@ -701,6 +811,14 @@ class MainActivity : ComponentActivity() {
         }
         progressAnimator?.cancel()
         progressAnimator = null
+        summarizePulseAnimator?.cancel()
+        summarizePulseAnimator = null
+        if (::voiceOverlay.isInitialized) {
+            voiceOverlay.animate().cancel()
+        }
+        if (::tvInputHint.isInitialized) {
+            tvInputHint.animate().cancel()
+        }
         if (::toolbarScroll.isInitialized) {
             toolbarScroll.animate().cancel()
         }
@@ -872,8 +990,9 @@ class MainActivity : ComponentActivity() {
         resetInactivityTimer()
         if (InputHelper.isMouseEvent(event)) {
             virtualCursor.hideForPhysicalPointer()
-            tvInputHint.text = getString(R.string.input_hint_mouse)
-            tvInputHint.isVisible = true
+            if (tvInputHint.visibility != View.VISIBLE || tvInputHint.text != getString(R.string.input_hint_mouse)) {
+                showInputHint(getString(R.string.input_hint_mouse), 2500L)
+            }
             if (webView.dispatchGenericMotionEvent(event)) return true
         } else if (event.source and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK &&
             event.action == MotionEvent.ACTION_MOVE
@@ -926,10 +1045,9 @@ class MainActivity : ComponentActivity() {
         resetInactivityTimer()
         if (::virtualCursor.isInitialized && !virtualCursor.isDispatchingSyntheticEvent && InputHelper.isTouchEvent(event)) {
             virtualCursor.hideForPhysicalPointer()
-            tvInputHint.text = getString(R.string.input_hint_touch)
-            tvInputHint.isVisible = true
-            tvInputHint.removeCallbacks(hideInputHintRunnable)
-            tvInputHint.postDelayed(hideInputHintRunnable, 2500)
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                showInputHint(getString(R.string.input_hint_touch), 2200L)
+            }
         }
         return super.dispatchTouchEvent(event)
     }
@@ -949,7 +1067,8 @@ class MainActivity : ComponentActivity() {
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
-        settings.mediaPlaybackRequiresUserGesture = false
+        // Prevent low-RAM 32-bit Mali TVs from auto-playing multiple desktop videos concurrently
+        settings.mediaPlaybackRequiresUserGesture = webViewMemoryManager.isLowRamDevice
         settings.builtInZoomControls = true
         settings.displayZoomControls = false
         settings.setSupportZoom(true)
@@ -961,6 +1080,37 @@ class MainActivity : ComponentActivity() {
         }
         settings.userAgentString =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE)) {
+            runCatching {
+                WebViewCompat.setWebViewRenderProcessClient(
+                    webView,
+                    object : WebViewRenderProcessClient() {
+                        override fun onRenderProcessUnresponsive(
+                            view: WebView,
+                            renderer: WebViewRenderProcess?
+                        ) {
+                            val host = UrlUtils.hostOf(view.url.orEmpty())
+                            runCatching {
+                                FirebaseCrashlytics.getInstance().log("WebView renderer unresponsive on host=$host")
+                                FirebaseInitializer.logEvent("webview_renderer_unresponsive", mapOf("host" to host))
+                            }
+                            // Recover cleanly if a heavy desktop page locks up the 32-bit renderer
+                            if (!isFinishing && !isDestroyed) {
+                                runCatching { renderer?.terminate() }
+                            }
+                        }
+
+                        override fun onRenderProcessResponsive(
+                            view: WebView,
+                            renderer: WebViewRenderProcess?
+                        ) {
+                            // Renderer recovered on its own.
+                        }
+                    }
+                )
+            }
+        }
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -1028,7 +1178,7 @@ class MainActivity : ComponentActivity() {
                 }
                 recoverToHomepage = true
                 runOnUiThread {
-                    if (!isFinishing && !isDestroyed) recreate()
+                    if (!isFinishing && !isDestroyed) recreateSafely()
                 }
                 return true
             }
@@ -1041,6 +1191,7 @@ class MainActivity : ComponentActivity() {
                 isWebViewInputFocused = false
                 lastExtractedPageText = ""
                 aiRequestJob?.cancel()
+                setSummarizeLoading(false)
                 virtualCursor.setHoveringInteractive(false)
 
                 val urlStr = url.orEmpty()
@@ -1051,9 +1202,17 @@ class MainActivity : ComponentActivity() {
                     view?.settings?.textZoom = savedZoom
                     val wantDesktop = AppPreferences.getSiteDesktopMode(this@MainActivity, host)
                     applySiteDesktopSetting(wantDesktop)
+                    runCatching {
+                        val crashlytics = FirebaseCrashlytics.getInstance()
+                        crashlytics.setCustomKey("current_host", host)
+                        crashlytics.setCustomKey("desktop_mode", wantDesktop)
+                    }
                 } else {
                     view?.settings?.textZoom = 100
                     applySiteDesktopSetting(true)
+                    runCatching {
+                        FirebaseCrashlytics.getInstance().setCustomKey("current_host", "dashboard")
+                    }
                 }
                 updateBookmarkButtonState(urlStr)
                 
@@ -1093,7 +1252,10 @@ class MainActivity : ComponentActivity() {
                 injectFocusStyle(view)
                 injectGameModeBridge(view)
                 val pageUrlStr = url.orEmpty()
-                if (AppPreferences.isForceDarkModeEnabled(this@MainActivity) && !isDashboardOrAssetUrl(pageUrlStr)) {
+                if (AppPreferences.isForceDarkModeEnabled(this@MainActivity) &&
+                    !isDashboardOrAssetUrl(pageUrlStr) &&
+                    !WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)
+                ) {
                     injectDarkMode(view)
                 } else {
                     view?.evaluateJavascript(darkModeScript(false), null)
@@ -1146,12 +1308,28 @@ class MainActivity : ComponentActivity() {
                     return false
                 }
                 val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
-                val tempWebView = WebView(this@MainActivity)
+                // Cap concurrent detached popup WebViews so rapid popups cannot exhaust 32-bit renderer/GPU RAM
+                while (activePopupWebViews.size >= MAX_POPUP_WEBVIEWS) {
+                    val oldest = activePopupWebViews.firstOrNull() ?: break
+                    activePopupWebViews.remove(oldest)
+                    try {
+                        oldest.stopLoading()
+                        oldest.webViewClient = WebViewClient()
+                        oldest.destroy()
+                    } catch (_: Exception) {}
+                }
+                val tempWebView = WebView(this@MainActivity).apply {
+                    settings.javaScriptEnabled = false
+                    settings.mediaPlaybackRequiresUserGesture = true
+                }
                 activePopupWebViews.add(tempWebView)
                 var destroyed = false
+                var timeoutRunnable: Runnable? = null
                 fun cleanupTempWebView() {
                     if (destroyed) return
                     destroyed = true
+                    timeoutRunnable?.let { handler.removeCallbacks(it) }
+                    timeoutRunnable = null
                     activePopupWebViews.remove(tempWebView)
                     try {
                         tempWebView.stopLoading()
@@ -1160,7 +1338,9 @@ class MainActivity : ComponentActivity() {
                     } catch (_: Exception) {}
                 }
                 // Guarantee cleanup even if the popup fails to trigger a top-level redirect
-                handler.postDelayed({ cleanupTempWebView() }, 5000L)
+                val cleanupTask = Runnable { cleanupTempWebView() }
+                timeoutRunnable = cleanupTask
+                handler.postDelayed(cleanupTask, 5000L)
 
                 tempWebView.webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(popupView: WebView?, request: WebResourceRequest?): Boolean {
@@ -1239,13 +1419,15 @@ class MainActivity : ComponentActivity() {
                         progressBar.progress = 0
                         progressBar.isVisible = true
                     }
-                    progressAnimator?.cancel()
-                    progressAnimator = android.animation.ObjectAnimator.ofInt(
-                        progressBar, "progress", progressBar.progress, newProgress
-                    ).apply {
-                        duration = 160L
-                        interpolator = android.view.animation.DecelerateInterpolator()
-                        start()
+                    if (newProgress > progressBar.progress) {
+                        progressAnimator?.cancel()
+                        progressAnimator = android.animation.ObjectAnimator.ofInt(
+                            progressBar, "progress", progressBar.progress, newProgress
+                        ).apply {
+                            duration = 150L
+                            interpolator = android.view.animation.DecelerateInterpolator()
+                            start()
+                        }
                     }
                 } else if (newProgress >= 100 && progressBar.isVisible) {
                     progressAnimator?.cancel()
@@ -1259,8 +1441,8 @@ class MainActivity : ComponentActivity() {
                             progressBar.progress = 0
                         }
                         .start()
+                    updateNavButtonsState()
                 }
-                updateNavButtonsState()
 
                 if (!hasAppliedProgressAdBlock && newProgress >= 30 && AppPreferences.isBlockEmbeddedAdsEnabled(this@MainActivity)) {
                     hasAppliedProgressAdBlock = true
@@ -1367,10 +1549,15 @@ class MainActivity : ComponentActivity() {
                 Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show()
                 if (added) {
                     updateBookmarkButtonState(url)
-                    BookmarkSyncManager.pushBookmark(applicationContext, BookmarkEntity(title = title, url = url))
+                    launch(Dispatchers.IO) {
+                        BookmarkSyncManager.pushBookmark(applicationContext, BookmarkEntity(title = title, url = url))
+                    }
                     EngagementHelper.recordBookmarkAdded(this@MainActivity)
                     handleCoreOperationCompleted()
                     FirebaseInitializer.logEvent("bookmark_added", mapOf("host" to UrlUtils.hostOf(url)))
+                    if (!isFullscreenMode && customView == null && summaryOverlayContainer.visibility != View.VISIBLE) {
+                        SmartPromptHelper.maybeShowRatingAtValueMoment(this@MainActivity)
+                    }
                 }
             }
         }
@@ -1440,6 +1627,7 @@ class MainActivity : ComponentActivity() {
                     readLaterRepo.saveArticle(title, url, contentHtml, excerpt)
                 }
                 if (savedId > 0 && !isFinishing && !isDestroyed) {
+                    FirebaseInitializer.logEvent("read_later_saved", mapOf("host" to UrlUtils.hostOf(url)))
                     Toast.makeText(applicationContext, R.string.read_later_saved, Toast.LENGTH_SHORT).show()
                 }
             }
@@ -1679,19 +1867,30 @@ class MainActivity : ComponentActivity() {
 
     private val hideInputHintRunnable = Runnable {
         if (!isFinishing && !isDestroyed && ::tvInputHint.isInitialized) {
-            tvInputHint.isVisible = false
+            FocusAnimationHelper.animateFloatingOut(tvInputHint, slideToTop = false)
         }
     }
 
-    private fun updateInputHint() {
+    private fun showInputHint(message: String, durationMs: Long = 2200L) {
         tvInputHint.removeCallbacks(hideInputHintRunnable)
-        tvInputHint.text = when {
+        tvInputHint.text = message
+        if (tvInputHint.visibility != View.VISIBLE) {
+            FocusAnimationHelper.animateFloatingIn(tvInputHint, slideFromTop = false)
+        } else {
+            tvInputHint.animate().cancel()
+            tvInputHint.alpha = 1f
+            tvInputHint.translationY = 0f
+        }
+        tvInputHint.postDelayed(hideInputHintRunnable, durationMs)
+    }
+
+    private fun updateInputHint() {
+        val message = when {
             virtualCursor.isEnabled -> getString(R.string.input_hint_virtual_mouse)
             hasConnectedMouse() -> getString(R.string.input_hint_mouse)
             else -> getString(R.string.input_hint_default)
         }
-        tvInputHint.isVisible = true
-        tvInputHint.postDelayed(hideInputHintRunnable, 2200)
+        showInputHint(message, 2200L)
     }
 
     private var lastMouseCheckTime = 0L
@@ -1745,14 +1944,7 @@ class MainActivity : ComponentActivity() {
 
     private val hideGameModeHudRunnable = Runnable {
         if (!isFinishing && !isDestroyed) {
-            gameModeOverlay.animate()
-                .alpha(0f)
-                .setDuration(250)
-                .withEndAction {
-                    gameModeOverlay.visibility = View.GONE
-                    gameModeOverlay.alpha = 1f
-                }
-                .start()
+            FocusAnimationHelper.animateFloatingOut(gameModeOverlay, slideToTop = true)
         }
     }
 
@@ -1768,9 +1960,8 @@ class MainActivity : ComponentActivity() {
             virtualCursor.setEnabled(false)
             updateMouseModeButtonUi(false)
             btnGameMode.imageTintList = ColorStateList.valueOf(ThemeHelper.getAccentColor(this))
-            gameModeOverlay.alpha = 1f
-            gameModeOverlay.visibility = View.VISIBLE
             tvGameModeStatus.text = getString(R.string.game_mode_active_hint)
+            FocusAnimationHelper.animateFloatingIn(gameModeOverlay, slideFromTop = true)
             handler.postDelayed(hideGameModeHudRunnable, 4000L)
             webView.requestFocus()
             Toast.makeText(this, R.string.game_mode_enabled, Toast.LENGTH_SHORT).show()
@@ -1778,7 +1969,7 @@ class MainActivity : ComponentActivity() {
         } else {
             activeJoystickGameKey = null
             btnGameMode.imageTintList = ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
-            gameModeOverlay.visibility = View.GONE
+            FocusAnimationHelper.animateFloatingOut(gameModeOverlay, slideToTop = true)
             virtualCursor.setEnabled(mouseModeBeforeGameMode)
             updateMouseModeButtonUi(mouseModeBeforeGameMode)
             Toast.makeText(this, R.string.game_mode_disabled, Toast.LENGTH_SHORT).show()
@@ -1897,28 +2088,13 @@ class MainActivity : ComponentActivity() {
                     return
                 }
                 if (summaryOverlayContainer.visibility == View.VISIBLE) {
-                    aiRequestJob?.cancel()
-                    ttsHelper?.stop()
-                    val card = summaryOverlayContainer.findViewById<View>(R.id.cardSummary)
-                    if (card != null) {
-                        card.animate().cancel()
-                        card.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(140L).withEndAction {
-                            summaryOverlayContainer.visibility = View.GONE
-                            card.alpha = 1f
-                            card.scaleX = 1f
-                            card.scaleY = 1f
-                            webView.requestFocus()
-                        }.start()
-                    } else {
-                        summaryOverlayContainer.visibility = View.GONE
-                        webView.requestFocus()
-                    }
+                    closeSummaryOverlay()
                     return
                 }
                 if (voiceOverlay.visibility == View.VISIBLE) {
                     isVoiceListening = false
                     speechRecognizer?.cancel()
-                    voiceOverlay.visibility = View.GONE
+                    FocusAnimationHelper.animateFloatingOut(voiceOverlay, slideToTop = true)
                     webView.requestFocus()
                     return
                 }
@@ -1958,7 +2134,7 @@ class MainActivity : ComponentActivity() {
                     Toast.makeText(this@MainActivity, getString(R.string.nav_returning_home), Toast.LENGTH_SHORT).show()
                     return
                 }
-                finish()
+                finishSafely()
             }
         })
     }
@@ -2052,9 +2228,10 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Single source of truth for the injected dark stylesheet. Page loads and the toolbar toggle
-     * previously injected two different stylesheets with different ids, so turning dark mode off
-     * only removed one of them and the page stayed dark.
+     * Single source of truth for the fallback injected dark stylesheet (used only on older WebViews
+     * lacking native ALGORITHMIC_DARKENING). Intentionally avoids CSS `filter:` on `video`/`img`
+     * (which breaks hardware video overlay scanout and can stall Mali GLES drivers) and avoids
+     * universal `*` selectors.
      */
     private fun darkModeScript(enabled: Boolean): String = if (enabled) {
         """
@@ -2065,7 +2242,7 @@ class MainActivity : ComponentActivity() {
             if (!style) {
                 style = document.createElement('style');
                 style.id = '__tvnav_dark_style__';
-                style.innerHTML = 'html, body { background-color: #121212 !important; color: #e6e6e6 !important; } * { border-color: #2e2e2e !important; } p, span, h1, h2, h3, h4, h5, h6, li, td, th { color: #e6e6e6 !important; } a { color: #82b1ff !important; } input, textarea, select { background: #242424 !important; color: #ffffff !important; } img, video { filter: brightness(0.88) contrast(1.05) !important; }';
+                style.innerHTML = 'html, body { background-color: #121212 !important; color: #e6e6e6 !important; } p, span, h1, h2, h3, h4, h5, h6, li, td, th { color: #e6e6e6 !important; } a { color: #82b1ff !important; } input, textarea, select { background: #242424 !important; color: #ffffff !important; border-color: #3a3a3a !important; }';
                 (document.head || document.documentElement).appendChild(style);
             }
         })();
@@ -2278,12 +2455,18 @@ class MainActivity : ComponentActivity() {
         return false
     }
 
-    private fun applyDarkMode(enabled: Boolean, showToast: Boolean = true) {
+    private fun applyDarkMode(enabled: Boolean, showToast: Boolean = true, persist: Boolean = true) {
         isDarkModeActive = enabled
-        AppPreferences.setForceDarkModeEnabled(this, enabled)
+        if (persist) {
+            AppPreferences.setForceDarkModeEnabled(this, enabled)
+        }
+        runCatching {
+            FirebaseCrashlytics.getInstance().setCustomKey("force_dark", enabled)
+        }
 
-        // WebSettingsCompat Darkening: prefer ALGORITHMIC_DARKENING on API 33+ WebViews, fallback to FORCE_DARK on older ones
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+        val supportsAlgorithmicDarkening = WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)
+        // WebSettingsCompat Darkening: prefer native ALGORITHMIC_DARKENING on API 33+ WebViews, fallback to FORCE_DARK on older ones
+        if (supportsAlgorithmicDarkening) {
             try {
                 WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, enabled)
             } catch (_: Exception) {}
@@ -2297,12 +2480,14 @@ class MainActivity : ComponentActivity() {
             } catch (_: Exception) {}
         }
 
-        // Only inject/remove CSS dark mode on external web pages (preserve local dashboard & game assets)
+        // Only inject fallback CSS on external pages when native algorithmic darkening isn't available
         val currentUrl = webView.url.orEmpty()
-        if (!isDashboardOrAssetUrl(currentUrl)) {
-            webView.evaluateJavascript(darkModeScript(enabled), null)
-        } else {
-            webView.evaluateJavascript(darkModeScript(false), null)
+        if (currentUrl.isNotBlank()) {
+            if (!isDashboardOrAssetUrl(currentUrl) && !supportsAlgorithmicDarkening) {
+                webView.evaluateJavascript(darkModeScript(enabled), null)
+            } else {
+                webView.evaluateJavascript(darkModeScript(false), null)
+            }
         }
         if (showToast) {
             showModeNotice(getString(if (enabled) R.string.dark_mode_active else R.string.dark_mode_inactive))
@@ -2335,8 +2520,8 @@ class MainActivity : ComponentActivity() {
         }
 
         isVoiceListening = true
-        voiceOverlay.visibility = View.VISIBLE
         tvVoiceStatus.text = getString(R.string.voice_search_prompt)
+        FocusAnimationHelper.animateFloatingIn(voiceOverlay, slideFromTop = true)
 
         try {
             speechRecognizer?.destroy()
@@ -2357,7 +2542,7 @@ class MainActivity : ComponentActivity() {
                         val wasListening = isVoiceListening
                         isVoiceListening = false
                         if (isFinishing || isDestroyed) return
-                        voiceOverlay.visibility = View.GONE
+                        FocusAnimationHelper.animateFloatingOut(voiceOverlay, slideToTop = true)
                         if (!wasListening) return
                         val errorMsg = when (error) {
                             SpeechRecognizer.ERROR_NO_MATCH -> getString(R.string.voice_error_no_match)
@@ -2370,7 +2555,7 @@ class MainActivity : ComponentActivity() {
                         val wasListening = isVoiceListening
                         isVoiceListening = false
                         if (isFinishing || isDestroyed) return
-                        voiceOverlay.visibility = View.GONE
+                        FocusAnimationHelper.animateFloatingOut(voiceOverlay, slideToTop = true)
                         if (!wasListening) return
                         val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
                         val spokenText = matches?.firstOrNull()?.trim()
@@ -2389,7 +2574,7 @@ class MainActivity : ComponentActivity() {
             speechRecognizer?.startListening(intent)
         } catch (e: Exception) {
             isVoiceListening = false
-            voiceOverlay.visibility = View.GONE
+            FocusAnimationHelper.animateFloatingOut(voiceOverlay, slideToTop = true)
             Toast.makeText(
                 this,
                 getString(
@@ -2522,25 +2707,32 @@ class MainActivity : ComponentActivity() {
         return urlInput.hasFocus() || isWebViewInputFocused
     }
 
+    /**
+     * Lightweight delegated listeners with ZERO subtree MutationObservers and ZERO getComputedStyle
+     * calls so the out-of-process WebView renderer never stalls during hardware video playback or
+     * rapid virtual-cursor hover updates on low-end 32-bit TVs.
+     */
     private fun injectInputFocusListeners(view: WebView?) {
         val js = """
             (function() {
-                function addFocusListeners() {
-                    var inputs = document.querySelectorAll('input, textarea, [contenteditable]');
-                    for (var i = 0; i < inputs.length; i++) {
-                        var input = inputs[i];
-                        if (!input.dataset.hasTvnavListeners) {
-                            input.dataset.hasTvnavListeners = 'true';
-                            input.addEventListener('focus', function() {
-                                if (window.AndroidApp) window.AndroidApp.onInputFocused();
-                            });
-                            input.addEventListener('blur', function() {
-                                if (window.AndroidApp) window.AndroidApp.onInputBlurred();
-                            });
-                        }
+                if (!window.__tvnavFocusDelegated) {
+                    window.__tvnavFocusDelegated = true;
+                    function isEditableTarget(el) {
+                        if (!el || el.nodeType !== 1) return false;
+                        var tag = el.tagName;
+                        return tag === 'INPUT' || tag === 'TEXTAREA' || !!el.isContentEditable;
                     }
+                    document.addEventListener('focusin', function(e) {
+                        if (isEditableTarget(e.target) && window.AndroidApp) {
+                            window.AndroidApp.onInputFocused();
+                        }
+                    }, true);
+                    document.addEventListener('focusout', function(e) {
+                        if (isEditableTarget(e.target) && window.AndroidApp) {
+                            window.AndroidApp.onInputBlurred();
+                        }
+                    }, true);
                 }
-                addFocusListeners();
                 if (!window.__tvnavMagnetBound) {
                     window.__tvnavMagnetBound = true;
                     window.__tvnavLastHover = null;
@@ -2558,31 +2750,14 @@ class MainActivity : ComponentActivity() {
                         if (t && t.closest) {
                             clickable = !!t.closest('a, button, input, select, textarea, label, summary, video, [role="button"], [role="link"], [role="tab"], [tabindex]:not([tabindex="-1"]), [onclick]');
                         }
-                        if (!clickable && t && t.nodeType === 1 && window.getComputedStyle) {
-                            try {
-                                clickable = window.getComputedStyle(t).cursor === 'pointer';
-                            } catch (err) {}
+                        if (!clickable && t && t.nodeType === 1 && t.style) {
+                            clickable = t.style.cursor === 'pointer';
                         }
                         setMagnetState(clickable);
                     }, { passive: true });
                     window.addEventListener('scroll', function() {
                         setMagnetState(false);
                     }, { passive: true });
-                }
-                if (window.MutationObserver && !window.__tvnavFocusObserverAttached) {
-                    var root = document.body || document.documentElement;
-                    if (root) {
-                        window.__tvnavFocusObserverAttached = true;
-                        var pendingFocusTimer = null;
-                        var observer = new MutationObserver(function() {
-                            if (pendingFocusTimer) return;
-                            pendingFocusTimer = setTimeout(function() {
-                                pendingFocusTimer = null;
-                                addFocusListeners();
-                            }, 400);
-                        });
-                        observer.observe(root, { childList: true, subtree: true });
-                    }
                 }
             })();
         """.trimIndent()
@@ -2779,12 +2954,14 @@ class MainActivity : ComponentActivity() {
         """.trimIndent()
 
         aiRequestJob?.cancel()
+        setSummarizeLoading(true)
         val progressToast = Toast.makeText(this, getString(R.string.ai_summarizing), Toast.LENGTH_LONG)
         progressToast.show()
         val requestUrl = url
 
         webView.evaluateJavascript(js) { extractedText ->
             if (isFinishing || isDestroyed || webView.url != requestUrl) {
+                setSummarizeLoading(false)
                 progressToast.cancel()
                 return@evaluateJavascript
             }
@@ -2796,23 +2973,32 @@ class MainActivity : ComponentActivity() {
             }?.trim()
 
             if (cleanText.isNullOrBlank()) {
+                setSummarizeLoading(false)
                 progressToast.cancel()
                 Toast.makeText(applicationContext, getString(R.string.ai_error_empty), Toast.LENGTH_SHORT).show()
                 return@evaluateJavascript
             }
 
-            val truncatedText = if (cleanText.length > 4000) cleanText.take(4000) + "..." else cleanText
-            lastExtractedPageText = truncatedText
+            val compactText = AiHelper.compactPageTextForAi(cleanText)
+            lastExtractedPageText = compactText
 
             aiRequestJob?.cancel()
             aiRequestJob = lifecycleScope.launch {
                 try {
-                    val result = AiHelper.getSummaryDetailed(this@MainActivity, truncatedText)
+                    val result = AiHelper.getSummaryDetailed(this@MainActivity, compactText)
                     if (isFinishing || isDestroyed || webView.url != requestUrl) return@launch
 
                     result.onSuccess { response ->
                         EngagementHelper.recordAiSummary(this@MainActivity)
                         handleCoreOperationCompleted()
+                        pendingValuePromptAfterSummary = true
+                        FirebaseInitializer.logEvent(
+                            "ai_summary_completed",
+                            mapOf(
+                                "tier" to response.usedTier.name,
+                                "from_cache" to response.fromCache
+                            )
+                        )
                         lastSummaryTier = response.usedTier
                         showSummaryDialog(response.text, response.usedTier)
                     }.onFailure { error ->
@@ -2824,6 +3010,7 @@ class MainActivity : ComponentActivity() {
                         Toast.makeText(applicationContext, message, Toast.LENGTH_LONG).show()
                     }
                 } finally {
+                    setSummarizeLoading(false)
                     progressToast.cancel()
                 }
             }
@@ -2839,6 +3026,7 @@ class MainActivity : ComponentActivity() {
         fun runQuestionWithPageText(pageText: String) {
             if (isFinishing || isDestroyed) return
             aiRequestJob?.cancel()
+            setSummarizeLoading(true)
             val progressToast = Toast.makeText(this, getString(R.string.ai_asking_question), Toast.LENGTH_SHORT)
             progressToast.show()
             aiRequestJob = lifecycleScope.launch {
@@ -2847,6 +3035,14 @@ class MainActivity : ComponentActivity() {
                     if (isFinishing || isDestroyed || webView.url.orEmpty() != requestUrl) return@launch
                     result.onSuccess { response ->
                         handleCoreOperationCompleted()
+                        pendingValuePromptAfterSummary = true
+                        FirebaseInitializer.logEvent(
+                            "ai_question_completed",
+                            mapOf(
+                                "tier" to response.usedTier.name,
+                                "from_cache" to response.fromCache
+                            )
+                        )
                         lastSummaryTier = response.usedTier
                         val formattedAnswer = getString(R.string.ai_question_answer_format, question, response.text)
                         showSummaryDialog(formattedAnswer, response.usedTier)
@@ -2854,6 +3050,7 @@ class MainActivity : ComponentActivity() {
                         Toast.makeText(applicationContext, getString(R.string.ai_error_generic), Toast.LENGTH_SHORT).show()
                     }
                 } finally {
+                    setSummarizeLoading(false)
                     progressToast.cancel()
                 }
             }
@@ -2918,20 +3115,20 @@ class MainActivity : ComponentActivity() {
         summary: String,
         usedTier: com.tdpham.navitvbrowser.util.AiModelConfig.CapabilityTier = com.tdpham.navitvbrowser.util.AiModelConfig.CapabilityTier.TIER_1_PRIMARY_CLOUD
     ) {
+        val wasVisible = summaryOverlayContainer.visibility == View.VISIBLE
         tvSummaryContent.text = summary
+        if (wasVisible) {
+            tvSummaryContent.alpha = 0f
+            tvSummaryContent.animate().alpha(1f).setDuration(180L).start()
+        } else {
+            tvSummaryContent.alpha = 1f
+        }
         refreshAiQuotaOverlayUi(usedTier)
         summaryOverlayContainer.visibility = View.VISIBLE
-        val card = summaryOverlayContainer.findViewById<View>(R.id.cardSummary)
-        if (card != null) {
-            card.alpha = 0f
-            card.scaleX = 0.92f
-            card.scaleY = 0.92f
-            card.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(200L)
-                .start()
+        if (!wasVisible) {
+            summaryOverlayContainer.findViewById<View>(R.id.cardSummary)?.let { card ->
+                FocusAnimationHelper.animateModalCardIn(card)
+            }
         }
         btnSpeakSummary.requestFocus()
     }

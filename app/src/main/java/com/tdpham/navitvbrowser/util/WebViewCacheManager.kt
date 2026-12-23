@@ -218,12 +218,21 @@ object WebViewCacheManager {
                 shouldFlushDiskCache = true
             }
 
-            // 4. Prune expired cache files (> 30 days on standard TVs, > 7 days on low-RAM TVs)
-            //    and enforce device-aware disk cache size budget
-            val (freedFiles, exceededBudget) = pruneExpiredCacheFiles(appContext, nowMs)
-            cacheFilesFreed = freedFiles
-            if (exceededBudget) {
-                shouldFlushDiskCache = true
+            // 4. Prune expired cache files ONLY when running in the background so we never delete
+            //    files out from under a live foreground Chromium WebView / Mali GPU process.
+            if (isAppInBackground) {
+                val (freedFiles, exceededBudget) = pruneExpiredCacheFiles(appContext, nowMs)
+                cacheFilesFreed = freedFiles
+                if (exceededBudget) {
+                    shouldFlushDiskCache = true
+                }
+            } else {
+                val activityManager = appContext.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+                val isLowRam = activityManager?.isLowRamDevice ?: false
+                val budgetBytes = if (isLowRam) LOW_RAM_CACHE_BUDGET_BYTES else DEFAULT_CACHE_BUDGET_BYTES
+                if (calculateTotalCacheSize(appContext) > budgetBytes) {
+                    shouldFlushDiskCache = true
+                }
             }
 
             // 5. Flush Chromium HTTP disk cache safely
@@ -547,14 +556,25 @@ object WebViewCacheManager {
     }
 
     /**
-     * Protects critical database, cookie, preferences, and active Chromium cache index metadata files
-     * while allowing stale HTTP/code cache payload files inside `cacheDir/WebView` to be pruned.
+     * Protects critical database, cookie, preferences, active Chromium cache index metadata,
+     * and GPU/shader cache directories (deleting live Mali/Skia shader caches under a running
+     * WebView causes shader recompilation stalls and GPU driver hangs) while allowing stale
+     * HTTP cache payload files inside `cacheDir/WebView/Default/HTTP Cache` to be pruned.
      */
     internal fun isProtectedFile(fileName: String): Boolean {
         val lower = fileName.lowercase()
         return lower == "index" ||
             lower == "index-dir" ||
             lower == "the-real-index" ||
+            lower == "gpucache" ||
+            lower == "gpu_cache" ||
+            lower == "shadercache" ||
+            lower == "shader_cache" ||
+            lower == "shader-cache" ||
+            lower == "grshadercache" ||
+            lower == "graphitedawncache" ||
+            lower == "dawncache" ||
+            lower == "code cache" ||
             lower.startsWith("cookies") ||
             lower.startsWith("browser_database") ||
             lower.startsWith("user_prefs") ||
@@ -577,10 +597,13 @@ object WebViewCacheManager {
     }
 
     private fun deleteRecursively(file: File) {
+        if (isProtectedFile(file.name)) return
         if (file.isDirectory) {
             file.listFiles()?.forEach { deleteRecursively(it) }
-        }
-        if (!isProtectedFile(file.name)) {
+            if (file.listFiles()?.isEmpty() == true) {
+                file.delete()
+            }
+        } else {
             file.delete()
         }
     }

@@ -15,6 +15,7 @@ object AppPreferences {
     private const val KEY_CUSTOM_AD_RULES = "custom_ad_rules"
     private const val KEY_FIRESTORE_SYNC_ENABLED = "firestore_sync_enabled"
     private const val KEY_SYNC_USER_ID = "sync_user_id"
+    private const val KEY_HAS_CUSTOM_SYNC_USER_ID = "has_custom_sync_user_id"
     private const val KEY_MOUSE_SPEED = "mouse_speed"
     private const val KEY_SITE_DESKTOP_PREFIX = "site_desktop_"
     private const val KEY_SITE_ZOOM_PREFIX = "site_zoom_"
@@ -99,12 +100,32 @@ object AppPreferences {
         return userId
     }
 
+    fun hasCustomSyncUserId(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_HAS_CUSTOM_SYNC_USER_ID, false)
+
+    fun markSyncOptedIn(context: Context) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(KEY_HAS_CUSTOM_SYNC_USER_ID, false)) {
+            prefs.edit().putBoolean(KEY_HAS_CUSTOM_SYNC_USER_ID, true).apply()
+        }
+    }
+
+    /**
+     * Automatic background Firestore sync only runs when sync is enabled AND the user has
+     * explicitly configured/used cloud sync, preventing unauthenticated gRPC/SQLite startup churn
+     * for single-device offline TV users.
+     */
+    fun isAutoCloudSyncActive(context: Context): Boolean =
+        isFirestoreSyncEnabled(context) && hasCustomSyncUserId(context)
+
     fun setSyncUserId(context: Context, userId: String) {
         val clean = sanitizeSyncUserId(userId)
         if (clean.isEmpty()) return
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
             .putString(KEY_SYNC_USER_ID, clean)
+            .putBoolean(KEY_HAS_CUSTOM_SYNC_USER_ID, true)
             .apply()
     }
 
@@ -162,6 +183,9 @@ object AppPreferences {
     @Volatile
     private var cachedAutoFullscreen: Boolean? = null
 
+    @Volatile
+    private var cachedForceDarkMode: Boolean? = null
+
     fun isBlockEmbeddedAdsEnabled(context: Context): Boolean {
         val cached = cachedBlockEmbeddedAds
         if (cached != null) return cached
@@ -179,13 +203,21 @@ object AppPreferences {
             .apply()
     }
 
-    fun isForceDarkModeEnabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun isForceDarkModeEnabled(context: Context): Boolean {
+        val cached = cachedForceDarkMode
+        if (cached != null) return cached
+        val value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(KEY_FORCE_DARK_MODE, false)
+        cachedForceDarkMode = value
+        return value
+    }
 
     fun setForceDarkModeEnabled(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
+        if (cachedForceDarkMode == enabled) return
+        cachedForceDarkMode = enabled
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_FORCE_DARK_MODE, false) == enabled) return
+        prefs.edit()
             .putBoolean(KEY_FORCE_DARK_MODE, enabled)
             .apply()
     }

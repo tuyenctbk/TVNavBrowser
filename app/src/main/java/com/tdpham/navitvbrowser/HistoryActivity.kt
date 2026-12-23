@@ -14,6 +14,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
 import com.tdpham.navitvbrowser.data.entity.HistoryEntity
 import com.tdpham.navitvbrowser.data.repository.HistoryRepository
@@ -30,17 +33,13 @@ class HistoryActivity : ComponentActivity() {
     private lateinit var emptyView: TextView
     private lateinit var repository: HistoryRepository
     private var hasRenderedOnce = false
+    private var renderedSnapshot: List<HistoryEntity>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -52,7 +51,7 @@ class HistoryActivity : ComponentActivity() {
         btnHistoryBack.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
         btnHistoryBack.imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
         FocusAnimationHelper.apply(btnHistoryBack)
-        btnHistoryBack.setOnClickListener { finish() }
+        btnHistoryBack.setOnClickListener { finishSafely() }
 
         val db = BrowserDatabase.getInstance(applicationContext)
         repository = HistoryRepository(db.historyDao())
@@ -67,6 +66,10 @@ class HistoryActivity : ComponentActivity() {
     }
 
     private fun renderHistory(list: List<HistoryEntity>) {
+        if (renderedSnapshot == list && hasRenderedOnce) return
+        val isFirstRender = !hasRenderedOnce
+        renderedSnapshot = list
+
         val focusedIndex = (0 until container.childCount).firstOrNull { i ->
             val child = container.getChildAt(i)
             child.hasFocus() || child.findFocus() != null
@@ -129,6 +132,8 @@ class HistoryActivity : ComponentActivity() {
             } else {
                 findViewById<android.view.View>(R.id.btnHistoryBack)?.requestFocus()
             }
+        } else if (isFirstRender && container.childCount > 0) {
+            container.getChildAt(0)?.findViewById<android.view.View>(R.id.rowContent)?.requestFocus()
         }
     }
 
@@ -136,13 +141,16 @@ class HistoryActivity : ComponentActivity() {
         AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
             .setTitle(R.string.history)
             .setMessage(getString(R.string.url_row_format, history.title, history.url))
-            .setPositiveButton(R.string.action_delete) { _, _ ->
+            .setPositiveButton(R.string.action_delete) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
                 FirebaseInitializer.logEvent("history_deleted", mapOf("host" to UrlUtils.hostOf(history.url)))
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) { repository.removeFromHistory(history) }
                 }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
+            }
             .show()
     }
 
@@ -153,6 +161,6 @@ class HistoryActivity : ComponentActivity() {
                 putExtra(MainActivity.EXTRA_URL, url)
             }
         )
-        finish()
+        finishSafely()
     }
 }

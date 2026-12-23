@@ -34,9 +34,19 @@ object BookmarkSyncManager {
         }
     }
 
-    suspend fun syncBookmarks(context: Context, repository: BookmarkRepository): Result<Int> = withContext(Dispatchers.IO) {
+    suspend fun syncBookmarks(
+        context: Context,
+        repository: BookmarkRepository,
+        forceManual: Boolean = false
+    ): Result<Int> = withContext(Dispatchers.IO) {
         if (!AppPreferences.isFirestoreSyncEnabled(context)) {
             return@withContext Result.success(0)
+        }
+        if (!forceManual && !AppPreferences.hasCustomSyncUserId(context)) {
+            return@withContext Result.success(0)
+        }
+        if (forceManual) {
+            AppPreferences.markSyncOptedIn(context)
         }
         val userId = resolveSafeUserId(context)
         if (userId.isEmpty()) return@withContext Result.success(0)
@@ -92,7 +102,7 @@ object BookmarkSyncManager {
     }
 
     suspend fun pushBookmark(context: Context, bookmark: BookmarkEntity) = withContext(Dispatchers.IO) {
-        if (!AppPreferences.isFirestoreSyncEnabled(context)) return@withContext
+        if (!AppPreferences.isAutoCloudSyncActive(context)) return@withContext
         if (!UrlUtils.isBrowsableUrl(bookmark.url) || bookmark.url.startsWith("file:///")) return@withContext
         val userId = resolveSafeUserId(context)
         if (userId.isEmpty()) return@withContext
@@ -117,7 +127,7 @@ object BookmarkSyncManager {
     }
 
     suspend fun deleteBookmark(context: Context, bookmark: BookmarkEntity) = withContext(Dispatchers.IO) {
-        if (!AppPreferences.isFirestoreSyncEnabled(context)) return@withContext
+        if (!AppPreferences.isAutoCloudSyncActive(context)) return@withContext
         val userId = resolveSafeUserId(context)
         if (userId.isEmpty()) return@withContext
         try {
@@ -136,7 +146,7 @@ object BookmarkSyncManager {
 
     /** Deletes every bookmark stored in the cloud for this sync id. */
     suspend fun clearRemoteBookmarks(context: Context) = withContext(Dispatchers.IO) {
-        if (!AppPreferences.isFirestoreSyncEnabled(context)) return@withContext
+        if (!AppPreferences.isAutoCloudSyncActive(context)) return@withContext
         val userId = resolveSafeUserId(context)
         if (userId.isEmpty()) return@withContext
         syncMutex.withLock {

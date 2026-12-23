@@ -9,6 +9,7 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.tdpham.navitvbrowser.R
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.dismissSafely
 
 object UpdateHelper {
 
@@ -37,7 +38,8 @@ object UpdateHelper {
         AlertDialog.Builder(activity, ThemeHelper.getDialogTheme(activity))
             .setTitle(R.string.update_available_title)
             .setMessage(R.string.update_available_message)
-            .setPositiveButton(R.string.update_now) { _, _ ->
+            .setPositiveButton(R.string.update_now) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely() ?: dialog.dismiss()
                 activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
                     putInt(KEY_LAST_CHECKED_VERSION, latestVersion)
                 }
@@ -66,7 +68,7 @@ object UpdateHelper {
                 activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
                     putInt(KEY_LAST_CHECKED_VERSION, latestVersion)
                 }
-                dialog.dismiss()
+                (dialog as? AlertDialog)?.dismissSafely() ?: dialog.dismiss()
             }
             .setOnCancelListener {
                 activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {

@@ -14,6 +14,8 @@ import com.tdpham.navitvbrowser.data.entity.ReadLaterEntity
 import com.tdpham.navitvbrowser.data.repository.ReadLaterRepository
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
 import com.tdpham.navitvbrowser.util.ShareHelper
 import com.tdpham.navitvbrowser.util.TtsHelper
@@ -44,12 +46,7 @@ class ReadLaterReaderActivity : ComponentActivity() {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_read_later_reader)
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -94,7 +91,7 @@ class ReadLaterReaderActivity : ComponentActivity() {
             )
         }
 
-        btnReaderBack.setOnClickListener { finish() }
+        btnReaderBack.setOnClickListener { finishSafely() }
 
         btnSpeakArticle.setOnClickListener {
             val title = tvArticleTitle.text?.toString().orEmpty()
@@ -111,7 +108,7 @@ class ReadLaterReaderActivity : ComponentActivity() {
         val articleId = intent.getLongExtra(EXTRA_ARTICLE_ID, -1L)
         if (articleId == -1L) {
             Toast.makeText(this, R.string.read_later_empty, Toast.LENGTH_SHORT).show()
-            finish()
+            finishSafely()
             return
         }
 
@@ -120,7 +117,7 @@ class ReadLaterReaderActivity : ComponentActivity() {
             if (isFinishing || isDestroyed) return@launch
             if (article == null) {
                 Toast.makeText(applicationContext, R.string.read_later_empty, Toast.LENGTH_SHORT).show()
-                finish()
+                finishSafely()
                 return@launch
             }
             val formattedText = withContext(Dispatchers.Default) {
@@ -164,7 +161,7 @@ class ReadLaterReaderActivity : ComponentActivity() {
                     putExtra(MainActivity.EXTRA_URL, url)
                 }
             )
-            finish()
+            finishSafely()
         }
     }
 

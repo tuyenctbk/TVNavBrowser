@@ -33,10 +33,7 @@
 -dontwarn com.google.zxing.**
 -keep class com.google.zxing.** { *; }
 
-# 7. Android TV Leanback
--keep class androidx.leanback.** { *; }
-
-# 8. OkHttp
+# 7. OkHttp
 -dontwarn okhttp3.**
 -dontwarn okio.**
 

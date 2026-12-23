@@ -84,6 +84,9 @@ object UsageQuotaManager {
     @Volatile
     private var hasSeededDataStore = false
 
+    @Volatile
+    private var firestoreRejectedThisSession = false
+
     enum class AiFeature {
         SUMMARY,
         CHAT,
@@ -175,7 +178,9 @@ object UsageQuotaManager {
                 persistDataStoreAsync(appContext, currentSnap)
             }
 
-            if (!AppPreferences.isFirestoreSyncEnabled(appContext)) return@launch
+            if (firestoreRejectedThisSession || !AppPreferences.isAutoCloudSyncActive(appContext)) {
+                return@launch
+            }
             val userId = resolveQuotaUserId(appContext)
             if (userId.isEmpty()) return@launch
 
@@ -198,6 +203,13 @@ object UsageQuotaManager {
                 val registration = docRef.addSnapshotListener { snapshot, error ->
                     if (error != null) {
                         Log.w(TAG, "Firestore quota listener error: ${error.message}")
+                        val code = error.code
+                        if (code == com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED ||
+                            code == com.google.firebase.firestore.FirebaseFirestoreException.Code.UNAUTHENTICATED
+                        ) {
+                            firestoreRejectedThisSession = true
+                            stopRealtimeSync()
+                        }
                         return@addSnapshotListener
                     }
                     // Handle snapshot merge off the main thread so lock/SharedPrefs never stall VSync
@@ -447,7 +459,7 @@ object UsageQuotaManager {
     private fun syncToFirestoreAsync(context: Context, snapshot: QuotaSnapshot = getSnapshot(context)) {
         val appContext = context.applicationContext
         ledgerScope.launch {
-            if (!AppPreferences.isFirestoreSyncEnabled(appContext)) return@launch
+            if (firestoreRejectedThisSession || !AppPreferences.isAutoCloudSyncActive(appContext)) return@launch
             val userId = resolveQuotaUserId(appContext)
             if (userId.isEmpty()) return@launch
             try {

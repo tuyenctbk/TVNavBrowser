@@ -2,14 +2,9 @@ package com.tdpham.navitvbrowser
 
 import android.os.Bundle
 import android.view.View
-import android.webkit.WebView
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import android.widget.RadioGroup
-import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -20,6 +15,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
+import com.tdpham.navitvbrowser.ui.recreateSafely
 import com.tdpham.navitvbrowser.util.AppPreferences
 import com.tdpham.navitvbrowser.util.EmbeddedAdBlocker
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
@@ -36,12 +35,7 @@ class SettingsActivity : ComponentActivity() {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -52,7 +46,7 @@ class SettingsActivity : ComponentActivity() {
         btnSettingsBack.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
         btnSettingsBack.imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
         FocusAnimationHelper.apply(btnSettingsBack)
-        btnSettingsBack.setOnClickListener { finish() }
+        btnSettingsBack.setOnClickListener { finishSafely() }
 
         listOf(
             R.id.themeSectionContainer,
@@ -114,7 +108,7 @@ class SettingsActivity : ComponentActivity() {
             val themeName = if (theme == AppPreferences.THEME_LIGHT) getString(R.string.settings_theme_light) else getString(R.string.settings_theme_dark)
             Toast.makeText(this, getString(R.string.settings_theme_changed, themeName), Toast.LENGTH_SHORT).show()
             FirebaseInitializer.logEvent("settings_theme_changed", mapOf("theme" to theme))
-            recreate()
+            recreateSafely()
         }
 
         cardThemeDark.setOnClickListener { onThemeSelected(AppPreferences.THEME_DARK) }
@@ -283,8 +277,13 @@ class SettingsActivity : ComponentActivity() {
         btnTriggerCloudSync.setOnClickListener {
             Toast.makeText(this, R.string.sync_bookmarks_syncing, Toast.LENGTH_SHORT).show()
             lifecycleScope.launch {
+                AppPreferences.markSyncOptedIn(this@SettingsActivity)
                 com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(this@SettingsActivity)
-                val result = com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(this@SettingsActivity, bookmarkRepo)
+                val result = com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(
+                    this@SettingsActivity,
+                    bookmarkRepo,
+                    forceManual = true
+                )
                 if (isFinishing || isDestroyed) return@launch
                 result.onSuccess { count ->
                     Toast.makeText(applicationContext, getString(R.string.sync_bookmarks_success, count), Toast.LENGTH_LONG).show()
@@ -411,7 +410,8 @@ class SettingsActivity : ComponentActivity() {
             androidx.appcompat.app.AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
                 .setTitle(R.string.settings_clear_history)
                 .setMessage(R.string.settings_clear_history_confirm)
-                .setPositiveButton(R.string.settings_clear_history) { _, _ ->
+                .setPositiveButton(R.string.settings_clear_history) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) { db.historyDao().clearAll() }
                         FirebaseInitializer.logEvent("settings_history_cleared")
@@ -419,7 +419,9 @@ class SettingsActivity : ComponentActivity() {
                         Toast.makeText(applicationContext, R.string.settings_history_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
+                }
                 .show()
         }
 
@@ -427,7 +429,8 @@ class SettingsActivity : ComponentActivity() {
             androidx.appcompat.app.AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
                 .setTitle(R.string.settings_clear_bookmarks)
                 .setMessage(R.string.settings_clear_bookmarks_confirm)
-                .setPositiveButton(R.string.settings_clear_bookmarks) { _, _ ->
+                .setPositiveButton(R.string.settings_clear_bookmarks) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) {
                             db.bookmarkDao().clearAll()
@@ -439,7 +442,9 @@ class SettingsActivity : ComponentActivity() {
                         Toast.makeText(applicationContext, R.string.settings_bookmarks_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
+                }
                 .show()
         }
 
@@ -490,7 +495,8 @@ class SettingsActivity : ComponentActivity() {
             androidx.appcompat.app.AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
                 .setTitle(R.string.settings_clear_cache)
                 .setMessage(R.string.settings_clear_cache_confirm)
-                .setPositiveButton(R.string.settings_clear_cache) { _, _ ->
+                .setPositiveButton(R.string.settings_clear_cache) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
                     lifecycleScope.launch {
                         try {
                             val cleared = com.tdpham.navitvbrowser.util.WebViewCacheManager.clearEntireCache(applicationContext)
@@ -511,7 +517,9 @@ class SettingsActivity : ComponentActivity() {
                         }
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely()
+                }
                 .show()
         }
     }

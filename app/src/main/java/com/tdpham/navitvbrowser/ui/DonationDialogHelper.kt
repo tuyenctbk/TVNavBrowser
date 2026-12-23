@@ -2,6 +2,7 @@ package com.tdpham.navitvbrowser.ui
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
@@ -9,6 +10,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import com.tdpham.navitvbrowser.R
+import com.tdpham.navitvbrowser.util.FirebaseInitializer
 import com.tdpham.navitvbrowser.util.RatingHelper
 import com.tdpham.navitvbrowser.util.ShareHelper
 
@@ -28,6 +30,7 @@ object DonationDialogHelper {
         dialog.setCancelable(true)
 
         val view = LayoutInflater.from(activity).inflate(R.layout.dialog_donation, null)
+        view.setBackgroundResource(ThemeHelper.getOverlayCardBackground(activity))
         dialog.setContentView(view)
 
         dialog.window?.setLayout(
@@ -36,29 +39,47 @@ object DonationDialogHelper {
         )
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
+        val textPrimary = ThemeHelper.getTextPrimaryColor(activity)
+        val textSecondary = ThemeHelper.getTextSecondaryColor(activity)
+        val btnBg = ThemeHelper.getToolbarButtonBackground(activity)
+
         view.findViewById<TextView>(R.id.tvDonationTitle)
             ?.setTextColor(ThemeHelper.getAccentColor(activity))
+        view.findViewById<TextView>(R.id.tvDonationSubtitle)
+            ?.setTextColor(textSecondary)
 
-        val btnClose = view.findViewById<ImageButton>(R.id.btnCloseDonation)
-        val btnRate = view.findViewById<Button>(R.id.btnSupportRate)
-        val btnShare = view.findViewById<Button>(R.id.btnSupportShare)
+        val btnClose = view.findViewById<ImageButton>(R.id.btnCloseDonation).apply {
+            setBackgroundResource(btnBg)
+            imageTintList = ColorStateList.valueOf(textPrimary)
+        }
+        val btnRate = view.findViewById<Button>(R.id.btnSupportRate).apply {
+            setBackgroundResource(btnBg)
+            setTextColor(textPrimary)
+        }
+        val btnShare = view.findViewById<Button>(R.id.btnSupportShare).apply {
+            setBackgroundResource(btnBg)
+            setTextColor(textPrimary)
+        }
 
         FocusAnimationHelper.applyAll(btnClose, btnRate, btnShare)
 
         btnRate.setOnClickListener {
-            dialog.dismiss()
+            FirebaseInitializer.logEvent("support_action", mapOf("action" to "rate"))
+            dialog.dismissSafely()
             RatingHelper.launchInAppReview(activity)
             onSupporterStateChanged?.invoke()
         }
 
         btnShare.setOnClickListener {
-            dialog.dismiss()
+            FirebaseInitializer.logEvent("support_action", mapOf("action" to "share"))
+            dialog.dismissSafely()
             ShareHelper.showShareDialog(activity)
         }
 
-        btnClose.setOnClickListener { dialog.dismiss() }
+        btnClose.setOnClickListener { dialog.dismissSafely() }
 
         dialog.show()
+        FocusAnimationHelper.animateModalCardIn(view)
         btnRate.requestFocus()
     }
 }

@@ -18,6 +18,9 @@ import com.tdpham.navitvbrowser.data.entity.ReadLaterEntity
 import com.tdpham.navitvbrowser.data.repository.ReadLaterRepository
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -31,17 +34,13 @@ class ReadLaterActivity : ComponentActivity() {
     private lateinit var btnClearAll: Button
     private lateinit var repository: ReadLaterRepository
     private var hasRenderedOnce = false
+    private var renderedSnapshot: List<ReadLaterEntity>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_read_later)
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -54,7 +53,7 @@ class ReadLaterActivity : ComponentActivity() {
         btnReadLaterBack.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
         btnReadLaterBack.imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
         FocusAnimationHelper.apply(btnReadLaterBack)
-        btnReadLaterBack.setOnClickListener { finish() }
+        btnReadLaterBack.setOnClickListener { finishSafely() }
 
         val db = BrowserDatabase.getInstance(applicationContext)
         repository = ReadLaterRepository(db.readLaterDao())
@@ -65,14 +64,17 @@ class ReadLaterActivity : ComponentActivity() {
             AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
                 .setTitle(R.string.read_later_clear_all)
                 .setMessage(R.string.read_later_clear_all_confirm)
-                .setPositiveButton(android.R.string.ok) { _, _ ->
+                .setPositiveButton(android.R.string.ok) { dialog, _ ->
+                    (dialog as? AlertDialog)?.dismissSafely()
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) { repository.clearAll() }
                         if (isFinishing || isDestroyed) return@launch
                         Toast.makeText(applicationContext, R.string.read_later_cleared, Toast.LENGTH_SHORT).show()
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    (dialog as? AlertDialog)?.dismissSafely()
+                }
                 .show()
         }
 
@@ -86,6 +88,10 @@ class ReadLaterActivity : ComponentActivity() {
     }
 
     private fun renderArticles(list: List<ReadLaterEntity>) {
+        if (renderedSnapshot == list && hasRenderedOnce) return
+        val isFirstRender = !hasRenderedOnce
+        renderedSnapshot = list
+
         val focusedIndex = (0 until container.childCount).firstOrNull { i ->
             val child = container.getChildAt(i)
             child.hasFocus() || child.findFocus() != null
@@ -162,6 +168,8 @@ class ReadLaterActivity : ComponentActivity() {
             } else {
                 findViewById<android.view.View>(R.id.btnReadLaterBack)?.requestFocus()
             }
+        } else if (isFirstRender && container.childCount > 0) {
+            container.getChildAt(0)?.findViewById<android.view.View>(R.id.rowContent)?.requestFocus()
         }
     }
 
@@ -169,14 +177,17 @@ class ReadLaterActivity : ComponentActivity() {
         AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
             .setTitle(R.string.read_later_confirm_delete)
             .setMessage(getString(R.string.read_later_delete_msg, article.title))
-            .setPositiveButton(R.string.action_delete) { _, _ ->
+            .setPositiveButton(R.string.action_delete) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) { repository.deleteArticle(article) }
                     if (isFinishing || isDestroyed) return@launch
                     Toast.makeText(applicationContext, R.string.read_later_removed, Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
+            }
             .show()
     }
 }

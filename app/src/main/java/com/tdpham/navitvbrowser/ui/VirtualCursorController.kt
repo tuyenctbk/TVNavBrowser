@@ -631,6 +631,7 @@ class VirtualCursorController(
     fun showIfEnabled() {
         if (isEnabled) {
             cursor.visibility = View.VISIBLE
+            clampIntoBounds()
             wakeCursor()
         }
     }

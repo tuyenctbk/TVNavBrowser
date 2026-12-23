@@ -5,6 +5,7 @@ import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import com.tdpham.navitvbrowser.R
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.dismissSafely
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -22,14 +23,16 @@ object ShareHelper {
 
         val dialogView = activity.layoutInflater.inflate(R.layout.dialog_share_qr, null)
         val ivQr = dialogView.findViewById<ImageView>(R.id.ivQrCode)
+        ivQr.alpha = 0f
 
         val dialog = AlertDialog.Builder(activity, ThemeHelper.getDialogTheme(activity))
             .setTitle(R.string.share_title)
             .setMessage(R.string.share_message)
             .setView(dialogView)
-            .setPositiveButton(android.R.string.ok, null)
+            .setPositiveButton(android.R.string.ok) { d, _ -> (d as? AlertDialog)?.dismissSafely() }
             .create()
 
+        FirebaseInitializer.logEvent("share_dialog_opened")
         dialog.show()
         bindAsyncQr(activity, dialog, ivQr, playStoreUrl)
     }
@@ -44,6 +47,7 @@ object ShareHelper {
 
         val dialogView = activity.layoutInflater.inflate(R.layout.dialog_share_qr, null)
         val ivQr = dialogView.findViewById<ImageView>(R.id.ivQrCode)
+        ivQr.alpha = 0f
 
         val message = if (!pageTitle.isNullOrBlank()) {
             "${activity.getString(R.string.qr_open_on_phone_msg)}\n\n$pageTitle"
@@ -55,9 +59,10 @@ object ShareHelper {
             .setTitle(R.string.qr_open_on_phone_title)
             .setMessage(message)
             .setView(dialogView)
-            .setPositiveButton(android.R.string.ok, null)
+            .setPositiveButton(android.R.string.ok) { d, _ -> (d as? AlertDialog)?.dismissSafely() }
             .create()
 
+        FirebaseInitializer.logEvent("qr_handoff_opened", mapOf("host" to UrlUtils.hostOf(cleanUrl)))
         dialog.show()
         bindAsyncQr(activity, dialog, ivQr, cleanUrl)
     }
@@ -70,6 +75,14 @@ object ShareHelper {
             }
             if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing && bitmap != null) {
                 imageView.setImageBitmap(bitmap)
+                imageView.scaleX = 0.92f
+                imageView.scaleY = 0.92f
+                imageView.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(200L)
+                    .start()
             }
         }
         dialog.setOnDismissListener {

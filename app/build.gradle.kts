@@ -13,8 +13,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 36
-        versionCode = 47
-        versionName = "3.2.8"
+        versionCode = 48
+        versionName = "3.2.9"
 
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -98,9 +98,6 @@ dependencies {
     // Gemini AI via Firebase Vertex AI
     implementation(libs.firebase.vertexai)
     // implementation(libs.okhttp)
-
-    // Android TV Leanback
-    implementation(libs.androidx.leanback)
 
     // Google Play In-App Review
     implementation(libs.play.review)

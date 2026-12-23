@@ -167,14 +167,21 @@
         body {
             margin: 0;
             padding: 18px 40px 28px;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
             color: var(--text-color);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         /* Top Header with Quick Search Engines & Live Clock */
@@ -270,11 +277,17 @@
             box-shadow: 0 3px 12px var(--accent-glow);
         }
 
+        .engine-pill:active,
+        .cat-tab:active,
+        .card:active {
+            transform: scale(0.97);
+        }
+
         .live-clock {
             font-size: 14px;
             font-weight: 600;
             color: var(--text-secondary);
-            background: var(--pill-bg);
+            background: rgba(18, 28, 48, 0.92);
             padding: 7px 16px;
             border-radius: 20px;
             border: 1px solid var(--card-border);
@@ -284,8 +297,7 @@
             white-space: nowrap;
             flex-shrink: 0;
             letter-spacing: 0.2px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
         .clock-icon {
@@ -409,17 +421,16 @@
             }
         }
 
-        /* Shortcut Cards */
+        /* Shortcut Cards — GPU-friendly opaque-layered surface (no backdrop-filter blur stalls on Mali GPUs) */
         .card {
             position: relative;
             height: 98px;
             border-radius: 16px;
             overflow: hidden;
-            background-color: var(--card-bg);
+            background-color: rgba(20, 31, 54, 0.92);
             border: 2px solid var(--card-border);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 10px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -431,10 +442,10 @@
 
         .card:focus,
         .card:hover {
-            transform: scale(1.04);
+            transform: scale(1.04) translateY(-1px);
             border-color: var(--accent-color);
             background-color: var(--card-hover-bg);
-            box-shadow: 0 8px 26px rgba(255, 200, 87, 0.35);
+            box-shadow: 0 8px 24px rgba(255, 200, 87, 0.34);
             z-index: 20;
         }
 
@@ -592,11 +603,24 @@
             groups.forEach(function(g) {
                 if (cat === 'all' || g.getAttribute('data-cat') === cat) {
                     g.style.display = 'block';
+                    g.style.animation = 'none';
+                    void g.offsetWidth;
+                    g.style.animation = 'fadeUpIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both';
                 } else {
                     g.style.display = 'none';
                 }
             });
         }
+
+        // Keep focused TV cards cleanly scrolled into view on D-pad navigation
+        document.addEventListener('focusin', function(e) {
+            var target = e.target;
+            if (target && target.classList && (target.classList.contains('card') || target.classList.contains('cat-tab'))) {
+                try {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                } catch (err) {}
+            }
+        }, { passive: true });
 
         // Dynamic Light/Dark Theme Controller
         function applyTheme(isLight) {
