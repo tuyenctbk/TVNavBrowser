@@ -39,7 +39,7 @@
             android:id="@+id/btnClearAllReadLater"
             style="@style/ToolbarButton"
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
+            android:layout_height="48dp"
             android:drawableStart="@drawable/ic_nav_delete"
             android:drawablePadding="8dp"
             android:text="@string/read_later_clear_all" />

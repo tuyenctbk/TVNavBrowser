@@ -5,6 +5,8 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import java.io.ByteArrayInputStream
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Blocks embedded website ads via network filtering and DOM cleanup.
@@ -91,13 +93,62 @@ object EmbeddedAdBlocker {
     @Volatile
     private var customRulesSet: Set<String> = emptySet()
 
+    @Volatile
+    private var allowedHostsSet: Set<String> = emptySet()
+
+    private val blockedCountsByTab = ConcurrentHashMap<String, AtomicInteger>()
+
     fun updateCustomRules(rules: Set<String>) {
         customRulesSet = rules.map { it.lowercase().trim() }.filter { it.length >= 3 }.toSet()
     }
 
+    fun normalizeHost(rawHost: String?): String {
+        val trimmed = rawHost?.trim()?.lowercase().orEmpty()
+        if (trimmed.isEmpty()) return ""
+        val withoutScheme = if (trimmed.contains("://")) {
+            trimmed.substringAfter("://")
+        } else {
+            trimmed
+        }
+        val authority = withoutScheme.substringBefore('/').substringBefore('?').substringBefore('#')
+        val hostOnly = authority.substringAfterLast('@').substringBefore(':').trim('.')
+        return if (hostOnly.startsWith("www.")) hostOnly.removePrefix("www.") else hostOnly
+    }
+
+    fun updateAllowedHosts(hosts: Set<String>) {
+        allowedHostsSet = hosts.map { normalizeHost(it) }.filter { it.isNotEmpty() }.toSet()
+    }
+
+    fun isHostAllowlisted(pageHost: String?): Boolean {
+        val clean = normalizeHost(pageHost)
+        if (clean.isEmpty()) return false
+        return matchesHostSuffix(clean, allowedHostsSet)
+    }
+
+    fun resetBlockedCount(tabId: String) {
+        blockedCountsByTab[tabId]?.set(0) ?: blockedCountsByTab.put(tabId, AtomicInteger(0))
+    }
+
+    fun incrementBlockedCount(tabId: String): Int {
+        return blockedCountsByTab.computeIfAbsent(tabId) { AtomicInteger(0) }.incrementAndGet()
+    }
+
+    fun getBlockedCount(tabId: String): Int {
+        return blockedCountsByTab[tabId]?.get() ?: 0
+    }
+
+    fun clearTab(tabId: String) {
+        blockedCountsByTab.remove(tabId)
+    }
+
     fun shouldBlockRequest(request: WebResourceRequest): Boolean {
+        return shouldBlockRequestForHost(pageHost = null, request = request)
+    }
+
+    fun shouldBlockRequestForHost(pageHost: String?, request: WebResourceRequest): Boolean {
         val urlStr = request.url.toString()
         if (urlStr.startsWith("file:///android_asset/")) return false
+        if (isHostAllowlisted(pageHost)) return false
         if (!request.isForMainFrame) {
             return shouldBlockUrl(urlStr)
         }

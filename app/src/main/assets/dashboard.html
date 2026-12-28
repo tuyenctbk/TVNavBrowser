@@ -19,6 +19,8 @@
             --pill-bg: rgba(22, 33, 56, 0.65);
             --badge-bg: rgba(255, 255, 255, 0.1);
             --card-icon-bg: rgba(255, 255, 255, 0.06);
+            --hero-bg: linear-gradient(120deg, rgba(20, 42, 76, 0.92) 0%, rgba(16, 28, 52, 0.88) 100%);
+            --hero-border: rgba(255, 200, 87, 0.28);
             --badge-free: #10b981;
             --badge-live: #ef4444;
             --badge-hd: #3b82f6;
@@ -40,12 +42,12 @@
             --pill-bg: rgba(226, 232, 240, 0.85);
             --badge-bg: rgba(15, 23, 42, 0.08);
             --card-icon-bg: rgba(15, 23, 42, 0.05);
+            --hero-bg: linear-gradient(120deg, #ffffff 0%, #fef9ec 100%);
+            --hero-border: rgba(217, 119, 6, 0.32);
         }
 
         html.theme-light .brand h1,
-        body.theme-light .brand h1 {
-            color: #0f172a;
-        }
+        body.theme-light .brand h1 { color: #0f172a; }
 
         html.theme-light .live-clock,
         body.theme-light .live-clock {
@@ -56,9 +58,7 @@
         }
 
         html.theme-light .clock-icon,
-        body.theme-light .clock-icon {
-            color: #d97706;
-        }
+        body.theme-light .clock-icon { color: #d97706; }
 
         html.theme-light .engine-pill,
         body.theme-light .engine-pill {
@@ -101,9 +101,7 @@
         }
 
         html.theme-light .section-title,
-        body.theme-light .section-title {
-            color: #1e293b;
-        }
+        body.theme-light .section-title { color: #1e293b; }
 
         html.theme-light .section-badge,
         body.theme-light .section-badge {
@@ -126,23 +124,25 @@
         }
 
         html.theme-light .card-label,
-        body.theme-light .card-label {
-            color: #0f172a;
-        }
+        body.theme-light .card-label { color: #0f172a; }
 
         html.theme-light .card-desc,
-        body.theme-light .card-desc {
-            color: #475569;
-        }
+        body.theme-light .card-desc { color: #475569; }
 
         html.theme-light .card:focus .card-desc,
-        body.theme-light .card:focus .card-desc {
-            color: #0f172a;
-        }
+        body.theme-light .card:focus .card-desc { color: #0f172a; }
 
         html.theme-light .card-wiki .card-icon-wrap svg,
-        body.theme-light .card-wiki .card-icon-wrap svg {
-            fill: #1e293b;
+        body.theme-light .card-wiki .card-icon-wrap svg { fill: #1e293b; }
+
+        html.theme-light .hero-companion,
+        body.theme-light .hero-companion {
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        html.theme-light .hero-action-pill,
+        body.theme-light .hero-action-pill {
+            color: #ffffff;
         }
 
         *, *:focus, *:focus-visible, *:focus-within {
@@ -154,34 +154,21 @@
         }
 
         @keyframes fadeUpIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         body {
             margin: 0;
-            padding: 18px 40px 28px;
-            background-color: var(--bg-color);
-            background-image: var(--bg-gradient);
+            padding: 18px 40px 32px;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-color);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
         }
 
         /* Top Header with Quick Search Engines & Live Clock */
@@ -222,9 +209,7 @@
             color: var(--text-color);
         }
 
-        .brand h1 span {
-            color: var(--accent-color);
-        }
+        .brand h1 span { color: var(--accent-color); }
 
         .header-right {
             display: flex;
@@ -233,7 +218,7 @@
             flex-wrap: wrap;
         }
 
-        /* Quick Search Engine Launcher Pills (No duplicate text input) */
+        /* Quick Search Engine Launcher Pills */
         .engine-switcher {
             display: flex;
             align-items: center;
@@ -277,17 +262,11 @@
             box-shadow: 0 3px 12px var(--accent-glow);
         }
 
-        .engine-pill:active,
-        .cat-tab:active,
-        .card:active {
-            transform: scale(0.97);
-        }
-
         .live-clock {
             font-size: 14px;
             font-weight: 600;
             color: var(--text-secondary);
-            background: rgba(18, 28, 48, 0.92);
+            background: var(--pill-bg);
             padding: 7px 16px;
             border-radius: 20px;
             border: 1px solid var(--card-border);
@@ -297,7 +276,8 @@
             white-space: nowrap;
             flex-shrink: 0;
             letter-spacing: 0.2px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .clock-icon {
@@ -307,19 +287,243 @@
             color: var(--accent-color);
         }
 
+        /* Hero Phone-to-TV Quick Input Card */
+        .hero-companion-wrap {
+            margin: 2px -4px 16px;
+            padding: 4px;
+        }
+
+        .hero-companion {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            background: var(--hero-bg);
+            border: 2px solid var(--hero-border);
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .hero-companion:focus,
+        .hero-companion:hover {
+            transform: scale(1.015);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 26px var(--accent-glow);
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .hero-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-icon svg { width: 24px; height: 24px; fill: currentColor; }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .hero-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hero-action-pill {
+            background: var(--accent-color);
+            color: #080c16;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-action-pill.is-live {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .private-notice {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(76, 29, 149, 0.20));
+            border: 1.5px solid rgba(167, 139, 250, 0.55);
+        }
+
+        .private-notice-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(167, 139, 250, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ddd6fe;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .private-notice-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .private-notice-sub {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        /* Section Groups */
+        .section-group {
+            margin-bottom: 18px;
+            animation: fadeUpIn 0.26s ease-out both;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-left: 2px;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-badge {
+            font-size: 10px;
+            background: var(--badge-bg);
+            padding: 3px 8px;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .section-action-btn {
+            background: var(--pill-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .section-action-btn:focus,
+        .section-action-btn:hover {
+            background: var(--accent-color);
+            color: #080c16;
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Personal Shortcuts Compact Grid */
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+            margin: -4px -8px 10px;
+            padding: 8px;
+        }
+
+        .personal-card {
+            height: 74px;
+            border-radius: 14px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        .personal-card:focus,
+        .personal-card:hover {
+            transform: scale(1.04);
+            border-color: var(--accent-color);
+            background-color: var(--card-hover-bg);
+            box-shadow: 0 8px 22px var(--accent-glow);
+            z-index: 20;
+        }
+
+        .monogram-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: #080c16;
+            flex-shrink: 0;
+        }
+
         /* Category Tabs */
         .category-nav {
             display: flex;
             gap: 10px;
-            margin: 0 -2px 14px;
+            margin: 4px -2px 12px;
             padding: 8px 6px;
             overflow-x: auto;
             scrollbar-width: none;
         }
 
-        .category-nav::-webkit-scrollbar {
-            display: none;
-        }
+        .category-nav::-webkit-scrollbar { display: none; }
 
         .cat-tab {
             background: var(--pill-bg);
@@ -352,42 +556,7 @@
             background: var(--accent-soft);
         }
 
-        /* Section Groups */
-        .section-group {
-            margin-bottom: 20px;
-            animation: fadeUpIn 0.28s ease-out both;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-left: 2px;
-        }
-
-        .section-title {
-            font-size: 13.5px;
-            font-weight: 800;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-badge {
-            font-size: 10px;
-            background: var(--badge-bg);
-            padding: 3px 8px;
-            border-radius: 10px;
-            color: var(--text-secondary);
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        /* Grid Layout - Padding ensures scaled cards and golden focus glows are never cut off */
+        /* Curated Portal Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -397,40 +566,30 @@
         }
 
         @media (max-width: 900px) {
-            body {
-                padding: 14px 24px 22px;
-            }
-            .grid {
-                grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-                gap: 12px;
-            }
-            .card {
-                height: 90px;
-                padding: 0 14px;
-                gap: 12px;
-            }
+            body { padding: 14px 20px 24px; }
+            .hero-companion { padding: 12px 14px; }
+            .hero-subtitle { white-space: normal; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+            .personal-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+            .card { height: 90px; padding: 0 14px; gap: 12px; }
         }
 
         @media (min-width: 1600px) {
-            .grid {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-                gap: 18px;
-            }
-            .card {
-                height: 108px;
-            }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+            .card { height: 108px; }
         }
 
-        /* Shortcut Cards — GPU-friendly opaque-layered surface (no backdrop-filter blur stalls on Mali GPUs) */
+        /* Shortcut Cards */
         .card {
             position: relative;
             height: 98px;
             border-radius: 16px;
             overflow: hidden;
-            background-color: rgba(20, 31, 54, 0.92);
+            background-color: var(--card-bg);
             border: 2px solid var(--card-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 10px rgba(0, 0, 0, 0.22);
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -442,10 +601,10 @@
 
         .card:focus,
         .card:hover {
-            transform: scale(1.04) translateY(-1px);
+            transform: scale(1.04);
             border-color: var(--accent-color);
             background-color: var(--card-hover-bg);
-            box-shadow: 0 8px 24px rgba(255, 200, 87, 0.34);
+            box-shadow: 0 8px 26px rgba(255, 200, 87, 0.35);
             z-index: 20;
         }
 
@@ -463,14 +622,9 @@
         }
 
         .card:focus .card-icon-wrap,
-        .card:hover .card-icon-wrap {
-            transform: scale(1.08);
-        }
+        .card:hover .card-icon-wrap { transform: scale(1.08); }
 
-        .card-icon-wrap svg {
-            width: 100%;
-            height: 100%;
-        }
+        .card-icon-wrap svg { width: 100%; height: 100%; }
 
         .card-info {
             display: flex;
@@ -488,7 +642,7 @@
 
         .card-label {
             color: var(--text-color);
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
@@ -531,10 +685,10 @@
         <div class="header-right">
             <div class="engine-switcher" aria-label="Quick Search Engines">
                 <span class="engine-label" id="quick-search-label">Quick Search:</span>
-                <a class="engine-pill" href="https://duckduckgo.com">DuckDuckGo</a>
-                <a class="engine-pill" href="https://en.wikipedia.org">Wikipedia</a>
-                <a class="engine-pill" href="https://www.youtube.com">YouTube</a>
                 <a class="engine-pill" href="https://www.google.com">Google</a>
+                <a class="engine-pill" href="https://duckduckgo.com">DuckDuckGo</a>
+                <a class="engine-pill" href="https://www.youtube.com">YouTube</a>
+                <a class="engine-pill" href="https://en.wikipedia.org">Wikipedia</a>
                 <a class="engine-pill" href="https://www.reddit.com">Reddit</a>
             </div>
             <div class="live-clock" id="live-clock">
@@ -547,34 +701,98 @@
         </div>
     </div>
 
-    <!-- Category Tabs (Dynamically Populated) -->
-    <div class="category-nav" id="category-nav">
-        <!-- Rendered from JSON -->
+    <!-- Phone-to-TV Wi-Fi Input Hero Action -->
+    <div class="hero-companion-wrap">
+        <button type="button" class="hero-companion" id="phone-companion-card" onclick="launchPhoneCompanion()">
+            <div class="hero-left">
+                <div class="hero-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17,1.01L7,1c-1.1,0 -2,0.9 -2,2v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3c0,-1.1 -0.9,-1.99 -2,-1.99zM17,19H7V5h10v14zM10,12l4,-3v2h2v2h-2v2l-4,-3z"/>
+                    </svg>
+                </div>
+                <div class="hero-text">
+                    <span class="hero-title" id="hero-phone-title">Type or Send Links from Your Phone</span>
+                    <span class="hero-subtitle" id="hero-phone-subtitle">Scan a local Wi-Fi QR code to paste URLs, search, or type into TV pages faster.</span>
+                </div>
+            </div>
+            <span class="hero-action-pill" id="hero-phone-pill">Scan QR</span>
+        </button>
     </div>
 
+    <!-- Personalized Favorites & Recently Visited Sections -->
+    <div id="personal-sections-container"></div>
+
+    <!-- Category Tabs (Dynamically Populated) -->
+    <div class="category-nav" id="category-nav"></div>
+
     <!-- Portal Sections Container (Dynamically Populated) -->
-    <div id="portal-sections-container">
-        <!-- Rendered from JSON -->
-    </div>
+    <div id="portal-sections-container"></div>
 
     <script>
         var localizedLabels = {
             quickSearch: 'Quick Search:',
-            allPortals: '✨ All Portals'
+            allPortals: 'All Portals',
+            phoneTitle: 'Type or Send Links from Your Phone',
+            phoneSubtitle: 'Scan a local Wi-Fi QR code to paste URLs, search, or type into TV pages faster.',
+            phoneAction: 'Scan QR',
+            phoneLive: 'LIVE',
+            favoritesTitle: 'Your Favorites',
+            favoritesBadge: 'Pinned',
+            favoritesManage: 'All Bookmarks',
+            recentsTitle: 'Recently Visited',
+            recentsBadge: 'Jump Back In',
+            recentsManage: 'History',
+            privateTitle: 'Private Mode Active',
+            privateSubtitle: 'Browsing history is paused and cookies, cache, and site data wipe automatically when you exit.'
         };
 
         try {
             if (window.AndroidApp && typeof window.AndroidApp.getDashboardLabelsJson === 'function') {
                 var parsedLabels = JSON.parse(window.AndroidApp.getDashboardLabelsJson());
                 if (parsedLabels) {
-                    if (parsedLabels.quickSearch) localizedLabels.quickSearch = parsedLabels.quickSearch;
-                    if (parsedLabels.allPortals) localizedLabels.allPortals = parsedLabels.allPortals;
+                    Object.keys(localizedLabels).forEach(function(k) {
+                        if (parsedLabels[k]) localizedLabels[k] = parsedLabels[k];
+                    });
                 }
             }
         } catch (e) {}
 
-        var qsLabelEl = document.getElementById('quick-search-label');
-        if (qsLabelEl) qsLabelEl.textContent = localizedLabels.quickSearch;
+        function applyLocalizedStaticLabels() {
+            var map = {
+                'quick-search-label': localizedLabels.quickSearch,
+                'hero-phone-title': localizedLabels.phoneTitle,
+                'hero-phone-subtitle': localizedLabels.phoneSubtitle
+            };
+            Object.keys(map).forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.textContent = map[id];
+            });
+        }
+        applyLocalizedStaticLabels();
+
+        function launchPhoneCompanion() {
+            try {
+                if (window.AndroidApp && typeof window.AndroidApp.openPhoneCompanion === 'function') {
+                    window.AndroidApp.openPhoneCompanion();
+                }
+            } catch (e) {}
+        }
+
+        function openNativeBookmarks() {
+            try {
+                if (window.AndroidApp && typeof window.AndroidApp.openBookmarks === 'function') {
+                    window.AndroidApp.openBookmarks();
+                }
+            } catch (e) {}
+        }
+
+        function openNativeHistory() {
+            try {
+                if (window.AndroidApp && typeof window.AndroidApp.openHistory === 'function') {
+                    window.AndroidApp.openHistory();
+                }
+            } catch (e) {}
+        }
 
         // Locale-aware Live Clock
         function updateClock() {
@@ -599,28 +817,15 @@
             tabs.forEach(function(t) { t.classList.remove('active'); });
             if (btn) btn.classList.add('active');
 
-            var groups = document.querySelectorAll('.section-group');
+            var groups = document.querySelectorAll('#portal-sections-container .section-group');
             groups.forEach(function(g) {
                 if (cat === 'all' || g.getAttribute('data-cat') === cat) {
                     g.style.display = 'block';
-                    g.style.animation = 'none';
-                    void g.offsetWidth;
-                    g.style.animation = 'fadeUpIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both';
                 } else {
                     g.style.display = 'none';
                 }
             });
         }
-
-        // Keep focused TV cards cleanly scrolled into view on D-pad navigation
-        document.addEventListener('focusin', function(e) {
-            var target = e.target;
-            if (target && target.classList && (target.classList.contains('card') || target.classList.contains('cat-tab'))) {
-                try {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-                } catch (err) {}
-            }
-        }, { passive: true });
 
         // Dynamic Light/Dark Theme Controller
         function applyTheme(isLight) {
@@ -650,7 +855,89 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // Dynamic Portal Suggestions Renderer (filters out any duplicate top-bar native actions)
+        function renderPersonalShortcutGrid(items) {
+            var html = '<div class="personal-grid">';
+            items.forEach(function(item) {
+                var bg = escapeHtml(item.color || '#38bdf8');
+                html += '  <a href="' + escapeHtml(item.url) + '" class="personal-card">';
+                html += '    <div class="monogram-badge" style="background:' + bg + ';">' + escapeHtml(item.monogram || 'W') + '</div>';
+                html += '    <div class="card-info">';
+                html += '      <span class="card-label">' + escapeHtml(item.title) + '</span>';
+                html += '      <span class="card-desc">' + escapeHtml(item.host) + '</span>';
+                html += '    </div>';
+                html += '  </a>';
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function refreshPersonalSection() {
+            var container = document.getElementById('personal-sections-container');
+            var pill = document.getElementById('hero-phone-pill');
+            if (!container) return;
+
+            var data = null;
+            try {
+                if (window.AndroidApp && typeof window.AndroidApp.getPersonalDashboardJson === 'function') {
+                    data = JSON.parse(window.AndroidApp.getPersonalDashboardJson());
+                }
+            } catch (e) {}
+
+            if (pill) {
+                if (data && data.phoneLive) {
+                    pill.textContent = localizedLabels.phoneLive;
+                    pill.classList.add('is-live');
+                } else {
+                    pill.textContent = localizedLabels.phoneAction;
+                    pill.classList.remove('is-live');
+                }
+            }
+
+            if (!data) {
+                container.innerHTML = '';
+                return;
+            }
+
+            var html = '';
+            if (data.privateMode) {
+                html += '<div class="private-notice">';
+                html += '  <div class="private-notice-icon">🛡</div>';
+                html += '  <div>';
+                html += '    <div class="private-notice-title">' + escapeHtml(localizedLabels.privateTitle) + '</div>';
+                html += '    <div class="private-notice-sub">' + escapeHtml(localizedLabels.privateSubtitle) + '</div>';
+                html += '  </div>';
+                html += '</div>';
+            }
+            if (Array.isArray(data.bookmarks) && data.bookmarks.length > 0) {
+                html += '<div class="section-group">';
+                html += '  <div class="section-header">';
+                html += '    <div class="section-title">';
+                html += '      <span>★ ' + escapeHtml(localizedLabels.favoritesTitle) + '</span>';
+                html += '      <span class="section-badge">' + escapeHtml(localizedLabels.favoritesBadge) + '</span>';
+                html += '    </div>';
+                html += '    <button type="button" class="section-action-btn" onclick="openNativeBookmarks()">' + escapeHtml(localizedLabels.favoritesManage) + '</button>';
+                html += '  </div>';
+                html += renderPersonalShortcutGrid(data.bookmarks);
+                html += '</div>';
+            }
+
+            if (Array.isArray(data.recents) && data.recents.length > 0) {
+                html += '<div class="section-group">';
+                html += '  <div class="section-header">';
+                html += '    <div class="section-title">';
+                html += '      <span>↺ ' + escapeHtml(localizedLabels.recentsTitle) + '</span>';
+                html += '      <span class="section-badge">' + escapeHtml(localizedLabels.recentsBadge) + '</span>';
+                html += '    </div>';
+                html += '    <button type="button" class="section-action-btn" onclick="openNativeHistory()">' + escapeHtml(localizedLabels.recentsManage) + '</button>';
+                html += '  </div>';
+                html += renderPersonalShortcutGrid(data.recents);
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Dynamic Portal Suggestions Renderer
         function renderPortals(data) {
             if (!data || !data.categories) return;
             var navContainer = document.getElementById('category-nav');
@@ -674,7 +961,6 @@
                 return cat.items.length > 0;
             });
 
-            // Build Category Tabs
             var tabsHtml = '<button class="cat-tab active" data-cat="all" onclick="filterCategory(\'all\', this)">' + escapeHtml(localizedLabels.allPortals) + '</button>';
             validCategories.forEach(function(cat) {
                 var safeId = escapeHtml(cat.id);
@@ -682,7 +968,6 @@
             });
             navContainer.innerHTML = tabsHtml;
 
-            // Build Category Sections and Cards
             var sectionsHtml = '';
             validCategories.forEach(function(cat, idx) {
                 var delay = (idx * 0.05).toFixed(2);
@@ -715,7 +1000,6 @@
             });
             sectionsContainer.innerHTML = sectionsHtml;
 
-            // Check URL hash for category deep link (e.g. #arcade, #video, #news, #tools)
             function applyHash() {
                 var hash = (window.location.hash || '').replace('#', '');
                 if (hash) {
@@ -744,7 +1028,6 @@
                 } catch (e) {}
             }
 
-            // Fallback: fetch from assets asynchronously
             fetch('portal_suggestions.json')
                 .then(function(res) { return res.json(); })
                 .then(function(data) { renderPortals(data); })
@@ -757,6 +1040,7 @@
                 applyTheme(window.AndroidApp.isLightTheme());
             }
         } catch (e) {}
+        refreshPersonalSection();
         loadSuggestions();
     </script>
 </body>

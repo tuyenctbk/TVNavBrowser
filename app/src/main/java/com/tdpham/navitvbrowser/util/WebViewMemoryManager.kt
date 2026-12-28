@@ -16,13 +16,20 @@ import com.tdpham.navitvbrowser.R
 
 class WebViewMemoryManager(
     private val context: Context,
-    private val webView: WebView
+    private var webView: WebView,
+    private val onEvictBackgroundTabs: (() -> Unit)? = null
 ) : ComponentCallbacks2 {
 
     companion object {
         private const val TAG = "WebViewMemoryManager"
         private const val MAX_HISTORY_STEPS_LOW_RAM = 25
         private const val MAX_HISTORY_STEPS_DEFAULT = 50
+    }
+
+    fun setActiveWebView(target: WebView) {
+        if (isDestroyed || webView === target) return
+        webView = target
+        configureWebViewForMemory()
     }
 
     private val appContext = context.applicationContext
@@ -71,6 +78,10 @@ class WebViewMemoryManager(
             if (activity != null && (activity.isFinishing || activity.isDestroyed)) return@Runnable
             try {
                 Log.w(TAG, "Executing safe memory trim (critical: $isCritical)...")
+                // Evict background warm tabs first on memory pressure before trimming active tab cache
+                if (isCritical) {
+                    onEvictBackgroundTabs?.invoke()
+                }
                 // Only clear in-memory web cache without blocking disk I/O or triggering Stop-The-World GC
                 webView.clearCache(false)
                 if (isCritical) {
@@ -123,13 +134,14 @@ class WebViewMemoryManager(
         if (!isDestroyed) webView.onResume()
     }
 
-    fun destroy() {
+    fun destroy(destroyWebView: Boolean = true) {
         if (isDestroyed) return
         isDestroyed = true
         mainHandler.removeCallbacksAndMessages(null)
         try {
             appContext.unregisterComponentCallbacks(this)
         } catch (_: Exception) {}
+        if (!destroyWebView) return
         try {
             (webView.parent as? android.view.ViewGroup)?.removeView(webView)
             webView.stopLoading()

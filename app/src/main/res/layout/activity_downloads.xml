@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/screenBackground"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnDownloadsBack"
+            style="@style/ToolbarIconButton"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/nav_back"
+            android:src="@drawable/ic_nav_back" />
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/downloads_title"
+            android:src="@drawable/ic_nav_download"
+            app:tint="@color/accent" />
+
+        <TextView
+            style="@style/ScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/downloads_title" />
+
+        <Button
+            android:id="@+id/btnClearDownloads"
+            style="@style/ToolbarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:drawableStart="@drawable/ic_nav_delete"
+            android:drawablePadding="8dp"
+            android:text="@string/downloads_clear_all" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/ScreenSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/downloads_hint" />
+
+    <TextView
+        android:id="@+id/tvDownloadsEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="@string/downloads_empty"
+        android:textColor="@color/text_secondary"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <LinearLayout
+            android:id="@+id/downloadsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingTop="6dp"
+            android:paddingBottom="16dp" />
+    </ScrollView>
+</LinearLayout>

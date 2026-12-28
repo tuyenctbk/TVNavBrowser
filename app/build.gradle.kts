@@ -13,8 +13,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 36
-        versionCode = 48
-        versionName = "3.2.9"
+        versionCode = 52
+        versionName = "3.10.0"
 
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -92,12 +92,18 @@ dependencies {
     implementation(libs.firebase.remoteconfig)
     implementation(libs.firebase.firestore)
 
+    // Google Mobile Ads (AdMob) — disabled to keep browser 100% ad-free & lightweight
+    // implementation(libs.google.admob)
+
     // WebView AndroidX support
     implementation(libs.androidx.webkit)
 
     // Gemini AI via Firebase Vertex AI
     implementation(libs.firebase.vertexai)
     // implementation(libs.okhttp)
+
+    // Android TV Leanback
+    implementation(libs.androidx.leanback)
 
     // Google Play In-App Review
     implementation(libs.play.review)

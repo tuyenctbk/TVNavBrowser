@@ -27,6 +27,10 @@
         <item name="webviewFrameBackground">@drawable/bg_webview_frame</item>
     </style>
 
+    <style name="Theme.TVNavBrowser.Splash" parent="Theme.TVNavBrowser">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+
     <style name="Theme.TVNavBrowser.Dialog" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:windowBackground">@color/bg_toolbar</item>
         <item name="colorAccent">@color/accent</item>

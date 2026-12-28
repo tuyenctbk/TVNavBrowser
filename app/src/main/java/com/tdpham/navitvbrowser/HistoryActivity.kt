@@ -14,13 +14,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
-import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
-import com.tdpham.navitvbrowser.ui.dismissSafely
-import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
 import com.tdpham.navitvbrowser.data.entity.HistoryEntity
 import com.tdpham.navitvbrowser.data.repository.HistoryRepository
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.widget.EditText
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
+import com.tdpham.navitvbrowser.util.ListFilterHelper
 import com.tdpham.navitvbrowser.util.UrlUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -31,15 +33,23 @@ class HistoryActivity : ComponentActivity() {
 
     private lateinit var container: LinearLayout
     private lateinit var emptyView: TextView
+    private lateinit var etSearch: EditText
+    private lateinit var btnClearSearch: ImageButton
     private lateinit var repository: HistoryRepository
+    private var allHistory: List<HistoryEntity> = emptyList()
+    private var currentQuery: String = ""
     private var hasRenderedOnce = false
-    private var renderedSnapshot: List<HistoryEntity>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
-        applySmoothOpenTransition()
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
+        }
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -47,29 +57,60 @@ class HistoryActivity : ComponentActivity() {
 
         container = findViewById(R.id.historyContainer)
         emptyView = findViewById(R.id.tvEmpty)
+        etSearch = findViewById(R.id.etHistorySearch)
+        btnClearSearch = findViewById(R.id.btnClearHistorySearch)
         val btnHistoryBack: ImageButton = findViewById(R.id.btnHistoryBack)
+
+        val textPrimary = ThemeHelper.getTextPrimaryColor(this)
+        val textSecondary = ThemeHelper.getTextSecondaryColor(this)
         btnHistoryBack.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
-        btnHistoryBack.imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
-        FocusAnimationHelper.apply(btnHistoryBack)
-        btnHistoryBack.setOnClickListener { finishSafely() }
+        btnHistoryBack.imageTintList = android.content.res.ColorStateList.valueOf(textPrimary)
+        etSearch.setBackgroundResource(ThemeHelper.getUrlBarBackground(this))
+        etSearch.setTextColor(textPrimary)
+        etSearch.setHintTextColor(textSecondary)
+        btnClearSearch.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
+        btnClearSearch.imageTintList = android.content.res.ColorStateList.valueOf(textPrimary)
+        FocusAnimationHelper.applyAll(btnHistoryBack, btnClearSearch)
+        btnHistoryBack.setOnClickListener { finish() }
+
+        btnClearSearch.setOnClickListener {
+            etSearch.setText("")
+            etSearch.requestFocus()
+        }
+        etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                currentQuery = s?.toString().orEmpty()
+                btnClearSearch.visibility = if (currentQuery.isNotEmpty()) View.VISIBLE else View.GONE
+                applyFilterAndRender()
+            }
+        })
 
         val db = BrowserDatabase.getInstance(applicationContext)
         repository = HistoryRepository(db.historyDao())
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                repository.getRecentHistory(100).collectLatest { list ->
-                    renderHistory(list)
+                repository.getRecentHistory(150).collectLatest { list ->
+                    allHistory = list
+                    applyFilterAndRender()
                 }
             }
         }
     }
 
-    private fun renderHistory(list: List<HistoryEntity>) {
-        if (renderedSnapshot == list && hasRenderedOnce) return
-        val isFirstRender = !hasRenderedOnce
-        renderedSnapshot = list
+    private fun applyFilterAndRender() {
+        val filtered = ListFilterHelper.filterItems(
+            items = allHistory,
+            rawQuery = currentQuery,
+            titleSelector = { it.title },
+            urlSelector = { it.url }
+        )
+        renderHistory(filtered)
+    }
 
+    private fun renderHistory(list: List<HistoryEntity>) {
         val focusedIndex = (0 until container.childCount).firstOrNull { i ->
             val child = container.getChildAt(i)
             child.hasFocus() || child.findFocus() != null
@@ -78,6 +119,13 @@ class HistoryActivity : ComponentActivity() {
 
         container.removeAllViews()
         emptyView.visibility = if (list.isEmpty()) TextView.VISIBLE else TextView.GONE
+        emptyView.setText(
+            if (currentQuery.isNotBlank() && allHistory.isNotEmpty()) {
+                R.string.search_no_matches
+            } else {
+                R.string.history_empty
+            }
+        )
 
         val inflater = LayoutInflater.from(this)
         val accentTint = android.content.res.ColorStateList.valueOf(ThemeHelper.getAccentColor(this))
@@ -132,8 +180,6 @@ class HistoryActivity : ComponentActivity() {
             } else {
                 findViewById<android.view.View>(R.id.btnHistoryBack)?.requestFocus()
             }
-        } else if (isFirstRender && container.childCount > 0) {
-            container.getChildAt(0)?.findViewById<android.view.View>(R.id.rowContent)?.requestFocus()
         }
     }
 
@@ -141,16 +187,13 @@ class HistoryActivity : ComponentActivity() {
         AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
             .setTitle(R.string.history)
             .setMessage(getString(R.string.url_row_format, history.title, history.url))
-            .setPositiveButton(R.string.action_delete) { dialog, _ ->
-                (dialog as? AlertDialog)?.dismissSafely()
+            .setPositiveButton(R.string.action_delete) { _, _ ->
                 FirebaseInitializer.logEvent("history_deleted", mapOf("host" to UrlUtils.hostOf(history.url)))
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) { repository.removeFromHistory(history) }
                 }
             }
-            .setNegativeButton(android.R.string.cancel) { dialog, _ ->
-                (dialog as? AlertDialog)?.dismissSafely()
-            }
+            .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
 
@@ -161,6 +204,6 @@ class HistoryActivity : ComponentActivity() {
                 putExtra(MainActivity.EXTRA_URL, url)
             }
         )
-        finishSafely()
+        finish()
     }
 }

@@ -51,6 +51,7 @@ class SettingsActivity : ComponentActivity() {
         listOf(
             R.id.themeSectionContainer,
             R.id.mouseSpeedSectionContainer,
+            R.id.searchEngineSectionContainer,
             R.id.homepageSectionContainer,
             R.id.adblockSectionContainer,
             R.id.cloudSyncSectionContainer,
@@ -69,7 +70,12 @@ class SettingsActivity : ComponentActivity() {
             R.id.cardThemeLight,
             R.id.cardMouseSpeedSlow,
             R.id.cardMouseSpeedNormal,
-            R.id.cardMouseSpeedFast
+            R.id.cardMouseSpeedFast,
+            R.id.cardEngineGoogle,
+            R.id.cardEngineDuckDuckGo,
+            R.id.cardEngineBing,
+            R.id.cardEngineBrave,
+            R.id.cardEngineYouTube
         ).forEach { findViewById<View>(it)?.setBackgroundResource(itemBg) }
 
         val btnSupportDevelopment = findViewById<Button>(R.id.btnSupportDevelopment)
@@ -82,7 +88,12 @@ class SettingsActivity : ComponentActivity() {
             R.id.tvThemeLightBadge,
             R.id.tvMouseSpeedSlowBadge,
             R.id.tvMouseSpeedNormalBadge,
-            R.id.tvMouseSpeedFastBadge
+            R.id.tvMouseSpeedFastBadge,
+            R.id.tvEngineGoogleBadge,
+            R.id.tvEngineDuckDuckGoBadge,
+            R.id.tvEngineBingBadge,
+            R.id.tvEngineBraveBadge,
+            R.id.tvEngineYouTubeBadge
         ).forEach { findViewById<View>(it)?.setBackgroundResource(badgeBg) }
 
         FirebaseInitializer.logEvent("settings_screen_opened")
@@ -151,12 +162,49 @@ class SettingsActivity : ComponentActivity() {
         cardMouseSpeedFast.setOnClickListener { onMouseSpeedSelected(AppPreferences.MOUSE_SPEED_FAST) }
         updateMouseSpeedUi()
 
+        // Default Search Engine Selection
+        val searchEngineCards = listOf(
+            Triple(com.tdpham.navitvbrowser.util.SearchEngine.GOOGLE, findViewById<View>(R.id.cardEngineGoogle), findViewById<TextView>(R.id.tvEngineGoogleBadge)),
+            Triple(com.tdpham.navitvbrowser.util.SearchEngine.DUCKDUCKGO, findViewById<View>(R.id.cardEngineDuckDuckGo), findViewById<TextView>(R.id.tvEngineDuckDuckGoBadge)),
+            Triple(com.tdpham.navitvbrowser.util.SearchEngine.BING, findViewById<View>(R.id.cardEngineBing), findViewById<TextView>(R.id.tvEngineBingBadge)),
+            Triple(com.tdpham.navitvbrowser.util.SearchEngine.BRAVE, findViewById<View>(R.id.cardEngineBrave), findViewById<TextView>(R.id.tvEngineBraveBadge)),
+            Triple(com.tdpham.navitvbrowser.util.SearchEngine.YOUTUBE, findViewById<View>(R.id.cardEngineYouTube), findViewById<TextView>(R.id.tvEngineYouTubeBadge))
+        )
+
+        fun updateSearchEngineUi() {
+            val active = AppPreferences.getSearchEngine(this)
+            searchEngineCards.forEach { (engine, card, badge) ->
+                val isSelected = engine == active
+                badge?.visibility = if (isSelected) View.VISIBLE else View.GONE
+                card?.alpha = if (isSelected) 1.0f else 0.75f
+            }
+        }
+
+        searchEngineCards.forEach { (engine, card, _) ->
+            card?.let {
+                FocusAnimationHelper.apply(it)
+                it.setOnClickListener {
+                    if (AppPreferences.getSearchEngine(this) == engine) return@setOnClickListener
+                    AppPreferences.setSearchEngine(this, engine)
+                    updateSearchEngineUi()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.settings_search_engine_changed, engine.displayName),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    FirebaseInitializer.logEvent("settings_search_engine_changed", mapOf("engine" to engine.id))
+                }
+            }
+        }
+        updateSearchEngineUi()
+
         val etHomepage: EditText = findViewById(R.id.etHomepage)
         val btnSaveHomepage: Button = findViewById(R.id.btnSaveHomepage)
         val btnClearHistory: Button = findViewById(R.id.btnClearHistory)
         val btnClearBookmarks: Button = findViewById(R.id.btnClearBookmarks)
         val btnClearCache: Button = findViewById(R.id.btnClearCache)
         val switchBlockEmbeddedAds: Switch = findViewById(R.id.switchBlockEmbeddedAds)
+        val switchRestoreTabs: Switch? = findViewById(R.id.switchRestoreTabs)
         val switchForceDarkMode: Switch = findViewById(R.id.switchForceDarkMode)
         val switchAutoFullscreen: Switch = findViewById(R.id.switchAutoFullscreen)
 
@@ -208,7 +256,11 @@ class SettingsActivity : ComponentActivity() {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                 }
 
+                val minTouchPx = (48 * resources.displayMetrics.density).toInt()
                 val btnRemove = android.widget.ImageButton(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(minTouchPx, minTouchPx)
+                    minimumWidth = minTouchPx
+                    minimumHeight = minTouchPx
                     setImageResource(R.drawable.ic_nav_delete)
                     setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this@SettingsActivity))
                     imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextSecondaryColor(this@SettingsActivity))
@@ -249,6 +301,109 @@ class SettingsActivity : ComponentActivity() {
         etCustomAdRule.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
                 addRuleAction()
+                true
+            } else false
+        }
+
+        // Per-site AdBlock Whitelist (Paused Sites)
+        val etAllowedHost: EditText = findViewById(R.id.etAllowedHost)
+        val btnAddAllowedHost: Button = findViewById(R.id.btnAddAllowedHost)
+        val allowedHostsContainer: LinearLayout = findViewById(R.id.allowedHostsContainer)
+        val minTouchPx = (48 * resources.displayMetrics.density).toInt()
+
+        fun refreshAllowedHosts(restoreFocusIndex: Int = -1) {
+            allowedHostsContainer.removeAllViews()
+            val hosts = AppPreferences.getAdBlockAllowedHosts(this).sorted()
+            EmbeddedAdBlocker.updateAllowedHosts(hosts.toSet())
+
+            if (hosts.isEmpty()) {
+                val tvEmpty = android.widget.TextView(this).apply {
+                    text = getString(R.string.settings_adblock_whitelist_empty)
+                    setTextColor(ThemeHelper.getTextSecondaryColor(this@SettingsActivity))
+                    textSize = 13f
+                    setPadding(0, 8, 0, 8)
+                }
+                allowedHostsContainer.addView(tvEmpty)
+                if (restoreFocusIndex >= 0) {
+                    etAllowedHost.requestFocus()
+                }
+                return
+            }
+
+            hosts.forEachIndexed { idx, host ->
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { setMargins(0, 4, 0, 4) }
+                    setBackgroundResource(ThemeHelper.getUrlBarBackground(this@SettingsActivity))
+                    setPadding(12, 4, 4, 4)
+                    gravity = android.view.Gravity.CENTER_VERTICAL
+                }
+
+                val tvHost = android.widget.TextView(this).apply {
+                    text = host
+                    setTextColor(ThemeHelper.getTextPrimaryColor(this@SettingsActivity))
+                    textSize = 14f
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                }
+
+                val btnRemove = android.widget.ImageButton(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(minTouchPx, minTouchPx)
+                    minimumWidth = minTouchPx
+                    minimumHeight = minTouchPx
+                    setImageResource(R.drawable.ic_nav_delete)
+                    setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this@SettingsActivity))
+                    imageTintList = android.content.res.ColorStateList.valueOf(ThemeHelper.getTextSecondaryColor(this@SettingsActivity))
+                    contentDescription = getString(R.string.settings_remove_rule)
+                    setOnClickListener {
+                        AppPreferences.removeAdBlockAllowedHost(this@SettingsActivity, host)
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            getString(R.string.settings_adblock_whitelist_removed, host),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        refreshAllowedHosts(restoreFocusIndex = idx)
+                    }
+                }
+                FocusAnimationHelper.apply(btnRemove)
+
+                row.addView(tvHost)
+                row.addView(btnRemove)
+                allowedHostsContainer.addView(row)
+            }
+
+            if (restoreFocusIndex >= 0 && allowedHostsContainer.childCount > 0) {
+                val targetRow = allowedHostsContainer.getChildAt(
+                    restoreFocusIndex.coerceIn(0, allowedHostsContainer.childCount - 1)
+                ) as? LinearLayout
+                targetRow?.getChildAt(1)?.requestFocus()
+            }
+        }
+
+        refreshAllowedHosts()
+
+        val addAllowedHostAction = {
+            val raw = etAllowedHost.text.toString().trim()
+            val normalized = EmbeddedAdBlocker.normalizeHost(raw)
+            if (AppPreferences.addAdBlockAllowedHost(this, raw)) {
+                etAllowedHost.setText("")
+                hideKeyboard(etAllowedHost)
+                Toast.makeText(
+                    this,
+                    getString(R.string.settings_adblock_whitelist_added, normalized),
+                    Toast.LENGTH_SHORT
+                ).show()
+                refreshAllowedHosts()
+            } else {
+                Toast.makeText(this, R.string.settings_adblock_whitelist_invalid, Toast.LENGTH_SHORT).show()
+            }
+        }
+        btnAddAllowedHost.setOnClickListener { addAllowedHostAction() }
+        etAllowedHost.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                addAllowedHostAction()
                 true
             } else false
         }
@@ -309,6 +464,20 @@ class SettingsActivity : ComponentActivity() {
             ).show()
         }
 
+        switchRestoreTabs?.isChecked = AppPreferences.isRestoreTabsOnStartupEnabled(this)
+        switchRestoreTabs?.setOnCheckedChangeListener { _, isChecked ->
+            AppPreferences.setRestoreTabsOnStartupEnabled(this, isChecked)
+            if (!isChecked) {
+                com.tdpham.navitvbrowser.browser.TabSessionStore.clear(applicationContext)
+            }
+            FirebaseInitializer.logEvent("settings_restore_tabs_changed", mapOf("enabled" to isChecked))
+            Toast.makeText(
+                this,
+                if (isChecked) R.string.settings_restore_tabs_enabled else R.string.settings_restore_tabs_disabled,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
         switchForceDarkMode.isChecked = AppPreferences.isForceDarkModeEnabled(this)
         switchForceDarkMode.setOnCheckedChangeListener { _, isChecked ->
             AppPreferences.setForceDarkModeEnabled(this, isChecked)
@@ -362,8 +531,9 @@ class SettingsActivity : ComponentActivity() {
             cardMouseSpeedSlow, cardMouseSpeedNormal, cardMouseSpeedFast,
             btnSaveHomepage, btnClearHistory, btnClearBookmarks, btnClearCache, etHomepage,
             switchBlockEmbeddedAds, switchForceDarkMode, switchAutoFullscreen, switchEcoLiteAi,
-            btnAddAdRule, etCustomAdRule, etSyncUserId, btnSaveSyncId, btnTriggerCloudSync
+            btnAddAdRule, etCustomAdRule, btnAddAllowedHost, etAllowedHost, etSyncUserId, btnSaveSyncId, btnTriggerCloudSync
         )
+        switchRestoreTabs?.let { FocusAnimationHelper.apply(it) }
         btnSupportDevelopment?.let { FocusAnimationHelper.apply(it) }
 
         val saveHomepageAction = {

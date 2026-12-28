@@ -4,32 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>NaviTV Browser - Privacy Policy</title>
-  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;margin:24px;line-height:1.55;color:#0f172a;background:#f8fafc}h1,h2{color:#0b3a66}</style>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.55;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    h1 { color: #0f172a; margin-bottom: 4px; }
+    h2 { color: #1e293b; margin-top: 22px; }
+    .meta { color: #475569; font-size: 0.95rem; margin-top: 0; }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; }
+  </style>
 </head>
 <body>
   <h1>NaviTV Browser - Privacy Policy</h1>
-  <p>Last updated: December 3, 2026</p>
+  <p class="meta">Effective date: December 27, 2026</p>
 
-  <h2>Introduction</h2>
-  <p>NaviTV Browser (the “App”) is an ad-free web browser developed by SoloProno. This Privacy Policy explains what information the App handles, how it is used, and the choices you have.</p>
+  <h2>Overview</h2>
+  <p>NaviTV Browser is designed for private, ad-free web browsing on Android TV and touch devices. This policy explains what data is processed on your device and through optional app services.</p>
 
-  <h2>No In-App Advertising</h2>
-  <p>NaviTV Browser does not display in-app advertisements, does not include advertising SDKs, and does not collect or use the Android Advertising ID.</p>
-
-  <h2>Information Handled</h2>
+  <h2>Information Processed</h2>
   <ul>
-    <li><strong>Local data:</strong> Bookmarks, Read Later articles, browsing history, and preferences are stored locally on your device.</li>
-    <li><strong>Optional cloud sync &amp; AI features:</strong> If you use Cloud Bookmark Sync or AI Page Summary, only the bookmarks you sync or the visible text of the page you explicitly choose to summarize are transmitted for that feature.</li>
-    <li><strong>Diagnostics:</strong> We use Firebase Crashlytics and privacy-hardened Firebase Analytics (with Advertising ID, SSAID, and ad personalization disabled) to diagnose crashes and improve app stability.</li>
+    <li><strong>Local browsing data:</strong> Bookmarks, browsing history, saved offline articles, open tabs, preferences, and download entries are stored locally on your device.</li>
+    <li><strong>Private Mode:</strong> While Private Mode is active, browsing history is paused and session browsing data, cookies, and cache are cleared when you exit Private Mode.</li>
+    <li><strong>Diagnostics &amp; analytics:</strong> The app uses Firebase services for crash reporting, stability diagnostics, and aggregate usage metrics. Advertising ID collection and ad personalization signals are disabled.</li>
+    <li><strong>Optional cloud sync:</strong> Bookmark sync is performed only when you choose to sync in Settings using your sync identifier.</li>
+    <li><strong>Local Phone Companion:</strong> When started, the Phone Companion server runs strictly on your local Wi-Fi network with a per-session token so you can send links and text from your phone to your TV.</li>
   </ul>
 
-  <h2>Third-Party Services</h2>
-  <p>The App uses Firebase (Crashlytics, Analytics, Remote Config, Cloud Firestore, and Vertex AI) solely for stability diagnostics, optional bookmark sync, and optional AI summaries. Websites you visit inside the browser are governed by their own privacy policies.</p>
+  <h2>Advertising</h2>
+  <p>NaviTV Browser does not display third-party advertisements and removes Advertising ID permissions from its app manifest.</p>
 
   <h2>Permissions</h2>
-  <p>The App requests <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> for browsing, and optional <code>RECORD_AUDIO</code> only when you trigger Voice Search.</p>
+  <ul>
+    <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Required to load web pages and check connectivity.</li>
+    <li><code>RECORD_AUDIO</code>: Requested only when you use Voice Search or voice commands.</li>
+  </ul>
 
-  <h2>Your Choices</h2>
-  <p>You can clear browsing history, bookmarks, Read Later articles, and WebView cache at any time in App Settings, or disable automatic 30-day inactive-site cache cleanup.</p>
+  <h2>Your Controls</h2>
+  <p>You can clear browsing history, bookmarks, downloads, and WebView cache at any time from Settings, enable automatic 30-day inactive site cache cleanup, or pause AdBlock per site.</p>
 </body>
 </html>

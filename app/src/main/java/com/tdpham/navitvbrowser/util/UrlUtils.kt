@@ -43,9 +43,9 @@ object UrlUtils {
     /**
      * Turns raw user input from the URL bar into a loadable URL: explicit http(s) URLs and
      * bundled assets are kept, host-like input gets https://, everything else (including
-     * `javascript:` pseudo-URLs) becomes a web search.
+     * `javascript:` pseudo-URLs) becomes a web search using [searchEngine].
      */
-    fun resolveInput(input: String): String {
+    fun resolveInput(input: String, searchEngine: SearchEngine = SearchEngine.DEFAULT): String {
         val text = input.trim()
         val lower = text.lowercase()
         return when {
@@ -53,7 +53,7 @@ object UrlUtils {
             lower.startsWith(ASSET_PREFIX) -> text
             text.isNotEmpty() && text.none { it.isWhitespace() } &&
                 (HOSTNAME_REGEX.matches(text) || IPV4_REGEX.matches(text)) -> "https://$text"
-            else -> SEARCH_URL + URLEncoder.encode(text, "UTF-8")
+            else -> searchEngine.buildSearchUrl(text)
         }
     }
 }
