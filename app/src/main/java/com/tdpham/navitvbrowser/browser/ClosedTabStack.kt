@@ -7,6 +7,10 @@ package com.tdpham.navitvbrowser.browser
 class ClosedTabStack(
     val maxSize: Int = DEFAULT_MAX_SIZE
 ) {
+    init {
+        require(maxSize >= 1) { "maxSize must be >= 1" }
+    }
+
     companion object {
         const val DEFAULT_MAX_SIZE = 10
         private const val DASHBOARD_ASSET_PREFIX = "file:///android_asset/"

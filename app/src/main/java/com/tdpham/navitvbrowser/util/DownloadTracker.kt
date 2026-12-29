@@ -58,6 +58,7 @@ object DownloadTracker {
     private const val KEY_ENTRIES = "tracked_entries"
     private const val MAX_ENTRIES = 50
 
+    @Synchronized
     fun recordDownload(
         context: Context,
         id: Long,
@@ -80,6 +81,7 @@ object DownloadTracker {
         save(context, existing.take(MAX_ENTRIES))
     }
 
+    @Synchronized
     fun getTrackedDownloads(context: Context): List<TrackedDownload> {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_ENTRIES, null)
@@ -105,11 +107,13 @@ object DownloadTracker {
         }.getOrDefault(emptyList())
     }
 
+    @Synchronized
     fun removeDownloadId(context: Context, id: Long) {
         val remaining = getTrackedDownloads(context).filterNot { it.id == id }
         save(context, remaining)
     }
 
+    @Synchronized
     fun clearAll(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()

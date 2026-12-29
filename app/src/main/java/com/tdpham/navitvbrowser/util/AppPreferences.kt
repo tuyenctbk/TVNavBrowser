@@ -93,8 +93,17 @@ object AppPreferences {
 
     fun removeAdBlockAllowedHost(context: Context, rawHost: String): Boolean {
         val clean = EmbeddedAdBlocker.normalizeHost(rawHost)
+        if (clean.isEmpty()) return false
         val current = getAdBlockAllowedHosts(context).toMutableSet()
-        val removed = current.remove(clean)
+        var removed = current.remove(clean)
+        var idx = clean.indexOf('.')
+        while (idx != -1) {
+            val parent = clean.substring(idx + 1)
+            if (current.remove(parent)) {
+                removed = true
+            }
+            idx = clean.indexOf('.', idx + 1)
+        }
         if (removed) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()

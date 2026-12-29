@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Brauzerda oching</string>
     <string name="read_later_reading_mode">Oflayn o\'qish rejimi</string>
     <string name="read_later_confirm_delete">Maqolani o\'chirish</string>
-    <string name="read_later_delete_msg">Haqiqatan ham "%1$s" maqolasini Keyinroq o\'qish ro\'yxatidan olib tashlamoqchimisiz?</string>
+    <string name="read_later_delete_msg">Haqiqatan ham \"%1$s\" maqolasini Keyinroq o\'qish ro\'yxatidan olib tashlamoqchimisiz?</string>
     <string name="nav_home">Uy</string>
     <string name="memory_warning_low_ram">Kam xotira optimallashtirish: WebView keshi kesildi</string>
     <string name="chip_icon">Xatcho‘p chipi</string>

@@ -37,6 +37,7 @@ class TabSwitcherController(
     private var latestTabs: List<BrowserTabSummary> = emptyList()
     private var maxTabs: Int = 6
     private var latestClosedTabCount: Int = 0
+    var onVisibilityChanged: (() -> Unit)? = null
 
     val isVisible: Boolean
         get() = overlay.visibility == View.VISIBLE
@@ -70,6 +71,7 @@ class TabSwitcherController(
         applyTheme()
 
         overlay.visibility = View.VISIBLE
+        onVisibilityChanged?.invoke()
         card.animate().cancel()
         card.alpha = 0f
         card.scaleX = 0.94f
@@ -85,11 +87,66 @@ class TabSwitcherController(
     }
 
     fun updateIfVisible(tabs: List<BrowserTabSummary>, maxTabLimit: Int, closedTabCount: Int = latestClosedTabCount) {
+        val hadFocus = overlay.hasFocus()
+        val focusedTabId = (tabCardsContainer.focusedChild?.tag as? String)
+            ?: run {
+                var id: String? = null
+                for (i in 0 until tabCardsContainer.childCount) {
+                    val child = tabCardsContainer.getChildAt(i)
+                    if (child.hasFocus()) {
+                        id = child.tag as? String
+                        break
+                    }
+                }
+                id
+            }
+        val focusedChildIdx = if (focusedTabId != null) {
+            latestTabs.indexOfFirst { it.id == focusedTabId }
+        } else -1
+        val focusedHeaderId = overlay.findFocus()?.id ?: View.NO_ID
+        val focusedCloseOnCard = focusedHeaderId == R.id.btnCloseTabCard
+
         latestTabs = tabs
         maxTabs = maxTabLimit
         latestClosedTabCount = closedTabCount
         if (!isVisible) return
         renderTabs(tabs, maxTabLimit)
+        if (!hadFocus) return
+
+        when {
+            focusedTabId != null -> {
+                var restored = false
+                for (i in 0 until tabCardsContainer.childCount) {
+                    val child = tabCardsContainer.getChildAt(i)
+                    if (child.tag == focusedTabId) {
+                        if (focusedCloseOnCard) {
+                            child.findViewById<View>(R.id.btnCloseTabCard)?.requestFocus()
+                        } else {
+                            child.requestFocus()
+                        }
+                        restored = true
+                        break
+                    }
+                }
+                if (!restored) {
+                    if (tabCardsContainer.childCount > 0 && focusedChildIdx >= 0) {
+                        val neighbor = tabCardsContainer.getChildAt(
+                            focusedChildIdx.coerceIn(0, tabCardsContainer.childCount - 1)
+                        )
+                        neighbor.requestFocus()
+                    } else {
+                        focusActiveCardOrNewTab()
+                    }
+                }
+            }
+            focusedHeaderId == R.id.btnNewTab && btnNewTab.isEnabled -> btnNewTab.requestFocus()
+            focusedHeaderId == R.id.btnReopenClosedTab && btnReopenClosed.visibility == View.VISIBLE ->
+                btnReopenClosed.requestFocus()
+            focusedHeaderId == R.id.btnCloseOtherTabs && btnCloseOthers.visibility == View.VISIBLE ->
+                btnCloseOthers.requestFocus()
+            focusedHeaderId == R.id.btnCloseTabSwitcher -> btnCloseOverlay.requestFocus()
+            else -> focusActiveCardOrNewTab()
+        }
     }
 
     fun hide(invokeDismissCallback: Boolean = true) {
@@ -105,6 +162,7 @@ class TabSwitcherController(
                 card.alpha = 1f
                 card.scaleX = 1f
                 card.scaleY = 1f
+                onVisibilityChanged?.invoke()
                 if (invokeDismissCallback) onDismissed()
             }
             .start()
@@ -126,7 +184,7 @@ class TabSwitcherController(
             btn.setBackgroundResource(btnBg)
             btn.setTextColor(textPrimary)
             btn.compoundDrawablesRelative.filterNotNull().forEach { d ->
-                d.setTint(accent)
+                d.mutate().setTint(accent)
             }
         }
         btnCloseOverlay.setBackgroundResource(btnBg)

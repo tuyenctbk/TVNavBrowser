@@ -45,18 +45,20 @@ class FindInPageController(
 
     private var boundWebView: WebView? = null
     private var currentQuery: String = ""
+    private var suppressTextWatcher: Boolean = false
 
     val isVisible: Boolean
         get() = container.visibility == View.VISIBLE
 
     init {
         FocusAnimationHelper.applyAll(btnPrev, btnNext, btnClose)
+        updateNavButtons(enabled = false)
 
         etQuery.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
-                if (isVisible) {
+                if (isVisible && !suppressTextWatcher) {
                     runSearch(s?.toString().orEmpty())
                 }
             }
@@ -97,13 +99,22 @@ class FindInPageController(
             .setDuration(170L)
             .start()
         if (initialQuery.isNotBlank()) {
+            suppressTextWatcher = true
             etQuery.setText(initialQuery)
             etQuery.setSelection(initialQuery.length)
+            suppressTextWatcher = false
             runSearch(initialQuery)
+        } else if (etQuery.text?.isNotBlank() == true) {
+            suppressTextWatcher = true
+            etQuery.text?.clear()
+            suppressTextWatcher = false
+            tvCount.text = ""
+            updateNavButtons(enabled = false)
         } else if (currentQuery.isNotBlank()) {
             runSearch(currentQuery)
         } else {
             tvCount.text = ""
+            updateNavButtons(enabled = false)
         }
         etQuery.requestFocus()
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
@@ -200,6 +211,9 @@ class FindInPageController(
         runCatching { boundWebView?.setFindListener(null) }
         boundWebView = null
         currentQuery = ""
+        suppressTextWatcher = true
+        etQuery.text?.clear()
+        suppressTextWatcher = false
         tvCount.text = ""
         updateNavButtons(enabled = false)
     }

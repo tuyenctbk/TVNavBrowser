@@ -66,22 +66,30 @@ object PrivateBrowsingCleaner {
 
     fun wipePrivateSessionData(
         context: Context,
-        activeWebViews: List<WebView> = emptyList()
+        activeWebViews: List<WebView> = emptyList(),
+        onComplete: (() -> Unit)? = null
     ) {
+        var clearedCache = false
         activeWebViews.forEach { wv ->
             runCatching {
                 wv.stopLoading()
                 wv.clearHistory()
                 wv.clearFormData()
-                wv.clearCache(true)
+                if (!clearedCache) {
+                    wv.clearCache(true)
+                    clearedCache = true
+                }
             }
         }
 
         runCatching {
             val cookieManager = CookieManager.getInstance()
-            cookieManager.removeSessionCookies(null)
-            cookieManager.removeAllCookies(null)
-            cookieManager.flush()
+            cookieManager.removeAllCookies {
+                runCatching { cookieManager.flush() }
+                onComplete?.invoke()
+            }
+        }.onFailure {
+            onComplete?.invoke()
         }
 
         runCatching {

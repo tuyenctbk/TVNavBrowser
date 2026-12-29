@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 /**
  * Pure-Kotlin HTTP/protocol utilities for the local Wi-Fi Phone-to-TV Companion.
@@ -77,10 +78,23 @@ object PhoneCompanionProtocol {
      * Reads and parses a single HTTP/1.x request with strict header and body size caps.
      * Returns null when the stream is closed, malformed, or exceeds safety limits.
      */
-    fun readHttpRequest(input: BufferedInputStream): HttpRequest? {
+    fun readHttpRequest(
+        input: BufferedInputStream,
+        timeoutMs: Long = 5000L,
+        onUpdateSocketTimeout: ((Int) -> Unit)? = null
+    ): HttpRequest? {
+        val deadlineNs = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs.coerceAtLeast(1L))
+        fun checkRemainingBudget(): Boolean {
+            val remainingMs = TimeUnit.NANOSECONDS.toMillis(deadlineNs - System.nanoTime())
+            if (remainingMs <= 0L) return false
+            onUpdateSocketTimeout?.invoke(remainingMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
+            return true
+        }
+
         val headerBuffer = ByteArrayOutputStream()
         var matched = 0
         while (headerBuffer.size() < MAX_HEADER_BYTES) {
+            if (!checkRemainingBudget()) return null
             val b = input.read()
             if (b == -1) return null
             headerBuffer.write(b)
@@ -121,17 +135,26 @@ object PhoneCompanionProtocol {
             }
         }
 
-        val contentLength = headers["content-length"]?.toIntOrNull() ?: 0
+        if (headers.containsKey("transfer-encoding")) return null
+
+        val rawContentLength = headers["content-length"]
+        val contentLength = if (rawContentLength == null) {
+            0
+        } else {
+            rawContentLength.toIntOrNull() ?: return null
+        }
         if (contentLength < 0 || contentLength > MAX_BODY_BYTES) return null
 
         val body = if (contentLength > 0) {
             val buf = ByteArray(contentLength)
             var totalRead = 0
             while (totalRead < contentLength) {
+                if (!checkRemainingBudget()) return null
                 val count = input.read(buf, totalRead, contentLength - totalRead)
                 if (count == -1) break
                 totalRead += count
             }
+            if (totalRead < contentLength) return null
             String(buf, 0, totalRead, StandardCharsets.UTF_8)
         } else {
             ""
@@ -233,6 +256,11 @@ object PhoneCompanionProtocol {
                 '\n' -> sb.append("\\n")
                 '\r' -> sb.append("\\r")
                 '\t' -> sb.append("\\t")
+                '<' -> sb.append("\\u003c")
+                '>' -> sb.append("\\u003e")
+                '&' -> sb.append("\\u0026")
+                '\u2028' -> sb.append("\\u2028")
+                '\u2029' -> sb.append("\\u2029")
                 else -> if (c.code < 0x20) {
                     sb.append(String.format("\\u%04x", c.code))
                 } else {
@@ -346,7 +374,6 @@ object PhoneCompanionProtocol {
         currentUrl: String,
         strings: CompanionStrings = CompanionStrings()
     ): String {
-        val safeToken = escapeHtml(token)
         val safeTitle = escapeHtml(currentTitle.ifBlank { strings.defaultTitle })
         val safeUrl = escapeHtml(currentUrl)
         val safeLang = escapeHtml(strings.htmlLang)
@@ -508,6 +535,9 @@ object PhoneCompanionProtocol {
 
 <script>
   const TOKEN = "${escapeJson(token)}";
+  if (window.history && history.replaceState) {
+    try { history.replaceState(null, '', '/'); } catch (e) {}
+  }
   const MSG_REJECTED = "${escapeJson(strings.toastRejected)}";
   const MSG_SENT = "${escapeJson(strings.toastSent)}";
   const MSG_DISCONNECTED = "${escapeJson(strings.toastDisconnected)}";
@@ -587,7 +617,9 @@ object PhoneCompanionProtocol {
 
   async function refreshStatus() {
     try {
-      const res = await fetch('/status?t=' + encodeURIComponent(TOKEN));
+      const res = await fetch('/status', {
+        headers: { 'X-Companion-Token': TOKEN }
+      });
       if (!res.ok) return;
       const data = await res.json();
       if (data.title) document.getElementById('tvTitle').textContent = data.title;

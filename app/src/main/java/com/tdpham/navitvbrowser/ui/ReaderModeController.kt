@@ -1,5 +1,6 @@
 package com.tdpham.navitvbrowser.ui
 
+import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.TypedValue
@@ -74,6 +75,8 @@ class ReaderModeController(
 
     private var currentFontSp: Float = ReaderTextFormatter.DEFAULT_FONT_SP
     private var currentArticleText: String = ""
+    private var extractionToken: Long = 0L
+    var onVisibilityChanged: (() -> Unit)? = null
 
     val isVisible: Boolean
         get() = overlay.visibility == View.VISIBLE
@@ -120,6 +123,7 @@ class ReaderModeController(
         card.scaleX = 0.96f
         card.scaleY = 0.96f
         overlay.visibility = View.VISIBLE
+        onVisibilityChanged?.invoke()
         overlay.animate().alpha(1f).setDuration(180L).start()
         card.animate().scaleX(1f).scaleY(1f).setDuration(200L).start()
         btnClose.requestFocus()
@@ -157,8 +161,13 @@ class ReaderModeController(
             })();
         """.trimIndent()
 
+        val requestToken = ++extractionToken
         webView.evaluateJavascript(js) { raw ->
-            if (!isVisible) return@evaluateJavascript
+            val hostActivity = context as? Activity
+            if (hostActivity != null && (hostActivity.isFinishing || hostActivity.isDestroyed)) {
+                return@evaluateJavascript
+            }
+            if (requestToken != extractionToken || !isVisible) return@evaluateJavascript
             val parsed = parseExtractionResult(raw)
             val title = parsed.first.ifBlank { fallbackTitle }.ifBlank { context.getString(R.string.reader_mode_title) }
             val cleanedBody = ReaderTextFormatter.normalizeParagraphs(parsed.second)
@@ -188,6 +197,7 @@ class ReaderModeController(
 
     fun hide(invokeDismissCallback: Boolean = true) {
         if (!isVisible) return
+        extractionToken++
         card.animate().cancel()
         overlay.animate().cancel()
         card.animate().scaleX(0.96f).scaleY(0.96f).setDuration(140L).start()
@@ -196,6 +206,7 @@ class ReaderModeController(
             overlay.alpha = 1f
             card.scaleX = 1f
             card.scaleY = 1f
+            onVisibilityChanged?.invoke()
             if (invokeDismissCallback) {
                 onDismissed()
             }
@@ -203,6 +214,7 @@ class ReaderModeController(
     }
 
     fun cancelAnimations() {
+        extractionToken++
         overlay.animate().cancel()
         card.animate().cancel()
     }

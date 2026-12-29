@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Відкрити в браузері</string>
     <string name="read_later_reading_mode">Режим офлайн читання</string>
     <string name="read_later_confirm_delete">Видалити статтю</string>
-    <string name="read_later_delete_msg">Ви впевнені, що бажаєте видалити \"%1$s\" із "Читати пізніше"?</string>
+    <string name="read_later_delete_msg">Ви впевнені, що бажаєте видалити \"%1$s\" із \"Читати пізніше\"?</string>
     <string name="nav_home">додому</string>
     <string name="memory_warning_low_ram">Низька оптимізація пам’яті: кеш WebView обрізаний</string>
     <string name="chip_icon">Фішка закладки</string>

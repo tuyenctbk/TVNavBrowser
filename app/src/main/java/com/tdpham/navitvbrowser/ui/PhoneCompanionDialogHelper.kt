@@ -40,11 +40,19 @@ class PhoneCompanionDialogHelper(
         dismiss()
 
         if (session == null) {
-            AlertDialog.Builder(activity, ThemeHelper.getDialogTheme(activity))
+            val errorDialog = AlertDialog.Builder(activity, ThemeHelper.getDialogTheme(activity))
                 .setTitle(R.string.companion_title)
                 .setMessage(R.string.companion_no_wifi_error)
                 .setPositiveButton(android.R.string.ok, null)
-                .show()
+                .create()
+            errorDialog.setOnDismissListener {
+                if (activeDialog === errorDialog) {
+                    activeDialog = null
+                    statusView = null
+                }
+            }
+            activeDialog = errorDialog
+            errorDialog.show()
             return
         }
 
@@ -76,18 +84,10 @@ class PhoneCompanionDialogHelper(
             .create()
 
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        val qrJob: Job = scope.launch {
-            val bitmap = withContext(Dispatchers.Default) {
-                QrCodeGenerator.generateQrCode(session.qrUrl, 480, 480)
-            }
-            if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing && bitmap != null) {
-                ivQr.visibility = View.VISIBLE
-                ivQr.setImageBitmap(bitmap)
-            }
-        }
+        var qrJob: Job? = null
 
         dialog.setOnDismissListener {
-            qrJob.cancel()
+            qrJob?.cancel()
             scope.cancel()
             if (activeDialog === dialog) {
                 activeDialog = null
@@ -97,6 +97,20 @@ class PhoneCompanionDialogHelper(
 
         activeDialog = dialog
         dialog.show()
+
+        qrJob = scope.launch {
+            val bitmap = withContext(Dispatchers.Default) {
+                QrCodeGenerator.generateQrCode(session.qrUrl, 480, 480)
+            }
+            if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing) {
+                if (bitmap != null) {
+                    ivQr.visibility = View.VISIBLE
+                    ivQr.setImageBitmap(bitmap)
+                } else {
+                    ivQr.visibility = View.GONE
+                }
+            }
+        }
     }
 
     fun markPhoneConnected() {
@@ -104,10 +118,7 @@ class PhoneCompanionDialogHelper(
     }
 
     fun dismiss() {
-        try {
-            activeDialog?.dismiss()
-        } catch (_: Exception) {
-        }
+        activeDialog?.dismissSafely()
         activeDialog = null
         statusView = null
     }

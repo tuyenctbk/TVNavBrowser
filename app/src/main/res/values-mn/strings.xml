@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Хөтөч дээр нээх</string>
     <string name="read_later_reading_mode">Офлайн унших горим</string>
     <string name="read_later_confirm_delete">Нийтлэлийг устгах</string>
-    <string name="read_later_delete_msg">Та "%1$s"-г Дараа унших хэсгээс устгахдаа итгэлтэй байна уу?</string>
+    <string name="read_later_delete_msg">Та \"%1$s\"-г Дараа унших хэсгээс устгахдаа итгэлтэй байна уу?</string>
     <string name="nav_home">Гэр</string>
     <string name="memory_warning_low_ram">Бага санах ойн оновчлол: WebView кэш тайрагдсан</string>
     <string name="chip_icon">Хавчуурга чип</string>

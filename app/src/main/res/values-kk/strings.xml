@@ -128,7 +128,7 @@
     <string name="read_later_title">Кейінірек оқу</string>
     <string name="read_later_empty">Офлайн оқу үшін сақталған мақалалар жоқ.</string>
     <string name="read_later_saved">Офлайн оқу үшін сақталған мақала</string>
-    <string name="read_later_removed">Мақала "Кейінірек оқу" бөлімінен жойылды</string>
+    <string name="read_later_removed">Мақала \"Кейінірек оқу\" бөлімінен жойылды</string>
     <string name="read_later_btn">Кейінірек оқу</string>
     <string name="read_later_save_btn">Офлайн сақтаңыз</string>
     <string name="read_later_clear_all">Барлық мақалаларды өшіру</string>
@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Браузерде ашыңыз</string>
     <string name="read_later_reading_mode">Офлайн оқу режимі</string>
     <string name="read_later_confirm_delete">Мақаланы жою</string>
-    <string name="read_later_delete_msg">\"%1$s\" файлын "Кейінірек оқу" тізімінен шынымен жойғыңыз келе ме?</string>
+    <string name="read_later_delete_msg">\"%1$s\" файлын \"Кейінірек оқу\" тізімінен шынымен жойғыңыз келе ме?</string>
     <string name="nav_home">Үй</string>
     <string name="memory_warning_low_ram">Жадты оңтайландыру: WebView кэші тазартылды</string>
     <string name="chip_icon">Бетбелгі чипі</string>

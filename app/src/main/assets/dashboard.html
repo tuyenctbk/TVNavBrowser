@@ -964,7 +964,7 @@
             var tabsHtml = '<button class="cat-tab active" data-cat="all" onclick="filterCategory(\'all\', this)">' + escapeHtml(localizedLabels.allPortals) + '</button>';
             validCategories.forEach(function(cat) {
                 var safeId = escapeHtml(cat.id);
-                tabsHtml += '<button class="cat-tab" data-cat="' + safeId + '" onclick="filterCategory(\'' + safeId + '\', this)">' + escapeHtml(cat.tabIcon) + ' ' + escapeHtml(cat.tabTitle) + '</button>';
+                tabsHtml += '<button class="cat-tab" data-cat="' + safeId + '" onclick="filterCategory(this.getAttribute(\'data-cat\'), this)">' + escapeHtml(cat.tabIcon) + ' ' + escapeHtml(cat.tabTitle) + '</button>';
             });
             navContainer.innerHTML = tabsHtml;
 
@@ -1003,9 +1003,12 @@
             function applyHash() {
                 var hash = (window.location.hash || '').replace('#', '');
                 if (hash) {
-                    var targetBtn = document.querySelector('.cat-tab[data-cat="' + hash + '"]');
-                    if (targetBtn) {
-                        filterCategory(hash, targetBtn);
+                    var tabs = document.querySelectorAll('.cat-tab');
+                    for (var i = 0; i < tabs.length; i++) {
+                        if (tabs[i].getAttribute('data-cat') === hash) {
+                            filterCategory(hash, tabs[i]);
+                            break;
+                        }
                     }
                 }
             }

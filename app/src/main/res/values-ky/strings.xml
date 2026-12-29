@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Браузерде ачуу</string>
     <string name="read_later_reading_mode">Оффлайн окуу режими</string>
     <string name="read_later_confirm_delete">Макаланы жок кылуу</string>
-    <string name="read_later_delete_msg">\"%1$s\" дегенди "Кийинчерээк окуудан" чын эле алып салгыңыз келеби?</string>
+    <string name="read_later_delete_msg">\"%1$s\" дегенди \"Кийинчерээк окуудан\" чын эле алып салгыңыз келеби?</string>
     <string name="nav_home">Үй</string>
     <string name="memory_warning_low_ram">Төмөн эстутум оптималдаштыруу: WebView кэши кесилди</string>
     <string name="chip_icon">Чөпчөк белгиси</string>

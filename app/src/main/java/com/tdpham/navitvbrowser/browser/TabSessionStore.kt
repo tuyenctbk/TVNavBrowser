@@ -39,18 +39,32 @@ object TabSessionSerializer {
         maxTabs: Int = TabListModel.DEFAULT_MAX_TABS,
         savedAtMs: Long = System.currentTimeMillis()
     ): String {
-        val sanitized = tabs
-            .mapNotNull { entry ->
-                val cleanUrl = entry.url.trim()
-                if (!isPersistableTabUrl(cleanUrl)) return@mapNotNull null
-                val cleanTitle = entry.title.trim().take(MAX_TITLE_LENGTH)
-                SavedTabEntry(url = cleanUrl, title = cleanTitle)
+        val limit = maxTabs.coerceAtLeast(1)
+        val sanitized = mutableListOf<SavedTabEntry>()
+        var remappedActive = -1
+        for (idx in tabs.indices) {
+            if (sanitized.size >= limit) break
+            val entry = tabs[idx]
+            val cleanUrl = entry.url.trim()
+            if (!isPersistableTabUrl(cleanUrl)) continue
+            if (idx == activeIndex) {
+                remappedActive = sanitized.size
             }
-            .take(maxTabs.coerceAtLeast(1))
+            val cleanTitle = entry.title.trim().take(MAX_TITLE_LENGTH)
+            sanitized.add(SavedTabEntry(url = cleanUrl, title = cleanTitle))
+        }
 
         if (sanitized.isEmpty()) return ""
 
-        val clampedIndex = activeIndex.coerceIn(0, sanitized.lastIndex)
+        val clampedIndex = if (remappedActive >= 0) {
+            remappedActive
+        } else {
+            var retainedBefore = 0
+            for (idx in 0 until activeIndex.coerceAtMost(tabs.size)) {
+                if (isPersistableTabUrl(tabs[idx].url.trim())) retainedBefore++
+            }
+            retainedBefore.coerceIn(0, sanitized.lastIndex)
+        }
         val sb = StringBuilder()
         sb.append(FORMAT_VERSION).append('|').append(clampedIndex).append('|').append(savedAtMs)
         sanitized.forEach { tab ->
@@ -76,24 +90,40 @@ object TabSessionSerializer {
         val parsedActive = headerParts[1].toIntOrNull() ?: 0
         val parsedSavedAt = headerParts[2].toLongOrNull() ?: 0L
 
+        val limit = maxTabs.coerceAtLeast(1)
         val restored = mutableListOf<SavedTabEntry>()
+        var nonBlankEntryIdx = 0
+        var remappedActive = -1
+        var retainedBefore = 0
         for (i in 1 until lines.size) {
-            if (restored.size >= maxTabs.coerceAtLeast(1)) break
+            if (restored.size >= limit) break
             val line = lines[i]
             if (line.isBlank()) continue
+            val currentIdx = nonBlankEntryIdx
+            nonBlankEntryIdx++
             val tabIdx = line.indexOf('\t')
             val rawUrl = if (tabIdx >= 0) line.substring(0, tabIdx) else line
             val rawTitle = if (tabIdx >= 0) line.substring(tabIdx + 1) else ""
             val decodedUrl = decodeField(rawUrl).trim()
             if (!isPersistableTabUrl(decodedUrl)) continue
+            if (currentIdx == parsedActive) {
+                remappedActive = restored.size
+            } else if (currentIdx < parsedActive) {
+                retainedBefore++
+            }
             val decodedTitle = decodeField(rawTitle).trim().take(MAX_TITLE_LENGTH)
             restored.add(SavedTabEntry(url = decodedUrl, title = decodedTitle))
         }
 
         if (restored.isEmpty()) return null
+        val finalActive = if (remappedActive >= 0) {
+            remappedActive
+        } else {
+            retainedBefore.coerceIn(0, restored.lastIndex)
+        }
         return SavedTabSession(
             tabs = restored,
-            activeIndex = parsedActive.coerceIn(0, restored.lastIndex),
+            activeIndex = finalActive,
             savedAtMs = parsedSavedAt
         )
     }

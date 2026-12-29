@@ -1,9 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
 }
+
+val localProperties = Properties().apply {
+    val propsFile = rootProject.file("local.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
+}
+
+fun localSecret(key: String): String? =
+    localProperties.getProperty(key)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(key)?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.tdpham.navitvbrowser"
@@ -29,10 +42,14 @@ android {
             keyPassword = "android"
         }
         create("release") {
-            storeFile = rootProject.file("common_release_key.jks")
-            storePassword = "dpadhero123"
-            keyAlias = "dpad_hero_alias"
-            keyPassword = "dpadhero123"
+            val storeFilePath = localSecret("RELEASE_STORE_FILE") ?: "common_release_key.jks"
+            val candidateStore = rootProject.file(storeFilePath)
+            if (candidateStore.exists()) {
+                storeFile = candidateStore
+            }
+            storePassword = localSecret("RELEASE_STORE_PASSWORD")
+            keyAlias = localSecret("RELEASE_KEY_ALIAS")
+            keyPassword = localSecret("RELEASE_KEY_PASSWORD")
         }
     }
 

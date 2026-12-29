@@ -140,7 +140,7 @@
     <string name="read_later_open_online">ब्राउज़र में खोलें</string>
     <string name="read_later_reading_mode">ऑफ़लाइन पढ़ने का तरीका</string>
     <string name="read_later_confirm_delete">आलेख हटाएँ</string>
-    <string name="read_later_delete_msg">क्या आप वाकई "%1$s\" को बाद में पढ़ें से हटाना चाहते हैं?</string>
+    <string name="read_later_delete_msg">क्या आप वाकई \"%1$s\" को बाद में पढ़ें से हटाना चाहते हैं?</string>
     <string name="nav_home">घर</string>
     <string name="memory_warning_low_ram">कम मेमोरी अनुकूलन: वेबव्यू कैश ट्रिम किया गया</string>
     <string name="chip_icon">बुकमार्क चिप</string>

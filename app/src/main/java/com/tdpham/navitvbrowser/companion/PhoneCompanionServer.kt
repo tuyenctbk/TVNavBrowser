@@ -5,12 +5,18 @@ import android.os.Looper
 import java.io.BufferedInputStream
 import java.io.OutputStream
 import java.net.Inet4Address
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.nio.charset.StandardCharsets
+import java.util.Collections
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -45,6 +51,8 @@ class PhoneCompanionServer(
     private val mainHandler = Handler(Looper.getMainLooper())
     private val running = AtomicBoolean(false)
     private val activityCount = AtomicInteger(0)
+    private val activeClients: MutableSet<Socket> =
+        Collections.newSetFromMap(ConcurrentHashMap<Socket, Boolean>())
 
     @Volatile
     private var serverSocket: ServerSocket? = null
@@ -69,7 +77,7 @@ class PhoneCompanionServer(
         if (isRunning) return currentSession
 
         val localIp = findLocalIpv4Address() ?: return null
-        val socket = openServerSocket() ?: return null
+        val socket = openServerSocket(localIp) ?: return null
         val token = PhoneCompanionProtocol.generateSessionToken()
         val info = SessionInfo(ipAddress = localIp, port = socket.localPort, token = token)
 
@@ -78,16 +86,33 @@ class PhoneCompanionServer(
         activityCount.set(0)
         running.set(true)
 
-        val pool = Executors.newFixedThreadPool(4)
+        val pool = ThreadPoolExecutor(
+            4,
+            4,
+            0L,
+            TimeUnit.MILLISECONDS,
+            ArrayBlockingQueue(16),
+            ThreadPoolExecutor.AbortPolicy()
+        )
         workerPool = pool
 
         acceptThread = Thread({
-            while (running.get()) {
+            while (running.get() && !socket.isClosed && serverSocket === socket) {
+                var client: Socket? = null
                 try {
-                    val client = socket.accept()
-                    pool.execute { handleClient(client, info.token) }
+                    client = socket.accept()
+                    val accepted = client
+                    activeClients.add(accepted)
+                    pool.execute { handleClient(accepted, info.token) }
                 } catch (_: Exception) {
-                    if (!running.get()) break
+                    if (client != null) {
+                        activeClients.remove(client)
+                        try {
+                            client.close()
+                        } catch (_: Exception) {
+                        }
+                    }
+                    if (!running.get() || socket.isClosed || serverSocket !== socket) break
                 }
             }
         }, "PhoneCompanionAccept").apply {
@@ -102,11 +127,20 @@ class PhoneCompanionServer(
     fun stop() {
         running.set(false)
         currentSession = null
+        mainHandler.removeCallbacksAndMessages(null)
         try {
             serverSocket?.close()
         } catch (_: Exception) {
         }
         serverSocket = null
+        val clientsSnapshot = activeClients.toList()
+        activeClients.clear()
+        clientsSnapshot.forEach { socket ->
+            try {
+                socket.close()
+            } catch (_: Exception) {
+            }
+        }
         try {
             workerPool?.shutdownNow()
         } catch (_: Exception) {
@@ -115,29 +149,53 @@ class PhoneCompanionServer(
         acceptThread = null
     }
 
-    private fun openServerSocket(): ServerSocket? {
+    private fun openServerSocket(localIp: String): ServerSocket? {
+        val bindAddr = try {
+            InetAddress.getByName(localIp)
+        } catch (_: Exception) {
+            return null
+        }
         return try {
-            ServerSocket(PREFERRED_PORT).apply { reuseAddress = true }
+            ServerSocket().apply {
+                reuseAddress = true
+                bind(InetSocketAddress(bindAddr, PREFERRED_PORT))
+            }
         } catch (_: Exception) {
             try {
-                ServerSocket(0).apply { reuseAddress = true }
+                ServerSocket().apply {
+                    reuseAddress = true
+                    bind(InetSocketAddress(bindAddr, 0))
+                }
             } catch (_: Exception) {
                 null
             }
         }
     }
 
+    private fun isSessionActive(expectedToken: String): Boolean {
+        return running.get() && currentSession?.token == expectedToken
+    }
+
     private fun handleClient(client: Socket, expectedToken: String) {
         try {
+            if (!isSessionActive(expectedToken)) return
             client.soTimeout = SOCKET_TIMEOUT_MS
             val input = BufferedInputStream(client.getInputStream())
             val output = client.getOutputStream()
 
-            val request = PhoneCompanionProtocol.readHttpRequest(input)
+            val request = PhoneCompanionProtocol.readHttpRequest(
+                input = input,
+                timeoutMs = SOCKET_TIMEOUT_MS.toLong(),
+                onUpdateSocketTimeout = { remainingMs ->
+                    client.soTimeout = remainingMs.coerceIn(1, SOCKET_TIMEOUT_MS)
+                }
+            )
             if (request == null) {
                 writeResponse(output, 400, "Bad Request", "text/plain; charset=utf-8", "Bad Request")
                 return
             }
+
+            if (!isSessionActive(expectedToken)) return
 
             when {
                 request.method == "GET" && (request.path == "/" || request.path == "/index.html") -> {
@@ -148,7 +206,7 @@ class PhoneCompanionServer(
                     }
                     val (title, url) = pageInfoProvider()
                     val html = PhoneCompanionProtocol.buildCompanionHtml(expectedToken, title, url, strings)
-                    notifyClientActivity()
+                    notifyClientActivity(expectedToken)
                     writeResponse(output, 200, "OK", "text/html; charset=utf-8", html)
                 }
 
@@ -197,8 +255,13 @@ class PhoneCompanionServer(
                         )
                         return
                     }
-                    notifyClientActivity()
-                    mainHandler.post { onCommandReceived(command) }
+                    if (!isSessionActive(expectedToken)) return
+                    notifyClientActivity(expectedToken)
+                    mainHandler.post {
+                        if (isSessionActive(expectedToken)) {
+                            onCommandReceived(command)
+                        }
+                    }
                     val replyMessage = when (command) {
                         is PhoneCompanionProtocol.CompanionCommand.OpenUrl ->
                             if (command.openInNewTab) strings.srvOpenedNewTab else strings.srvOpenedOnTv
@@ -220,6 +283,7 @@ class PhoneCompanionServer(
             }
         } catch (_: Exception) {
         } finally {
+            activeClients.remove(client)
             try {
                 client.close()
             } catch (_: Exception) {
@@ -227,9 +291,14 @@ class PhoneCompanionServer(
         }
     }
 
-    private fun notifyClientActivity() {
+    private fun notifyClientActivity(expectedToken: String) {
+        if (!isSessionActive(expectedToken)) return
         val count = activityCount.incrementAndGet()
-        mainHandler.post { onClientActivity(count) }
+        mainHandler.post {
+            if (isSessionActive(expectedToken)) {
+                onClientActivity(count)
+            }
+        }
     }
 
     private fun writeResponse(
@@ -246,6 +315,9 @@ class PhoneCompanionServer(
             append("Content-Length: ").append(bodyBytes.size).append("\r\n")
             append("Cache-Control: no-store\r\n")
             append("X-Content-Type-Options: nosniff\r\n")
+            append("X-Frame-Options: DENY\r\n")
+            append("Referrer-Policy: no-referrer\r\n")
+            append("Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'\r\n")
             append("Connection: close\r\n")
             append("\r\n")
         }

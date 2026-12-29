@@ -87,16 +87,6 @@ class ReadLaterActivity : ComponentActivity() {
         }
     }
 
-    override fun finish() {
-        super.finish()
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.fade_in, android.R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-        }
-    }
-
     private fun renderArticles(list: List<ReadLaterEntity>) {
         if (renderedSnapshot == list && hasRenderedOnce) return
         val isFirstRender = !hasRenderedOnce

@@ -1,7 +1,6 @@
 package com.tdpham.navitvbrowser
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -10,6 +9,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.webkit.WebViewCompat
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.util.AppPreferences
 
 class LauncherActivity : ComponentActivity() {
@@ -23,7 +23,7 @@ class LauncherActivity : ComponentActivity() {
         // Check if WebView is available before proceeding
         if (!isWebViewAvailable()) {
             Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
-            finish()
+            finishSafely()
             return
         }
 
@@ -71,13 +71,7 @@ class LauncherActivity : ComponentActivity() {
         val runnable = Runnable {
             if (isFinishing || isDestroyed) return@Runnable
             startActivity(Intent(this, MainActivity::class.java))
-            if (Build.VERSION.SDK_INT >= 34) {
-                overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.fade_in, android.R.anim.fade_out)
-            } else {
-                @Suppress("DEPRECATION")
-                overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-            }
-            finish()
+            finishSafely()
         }
         launchRunnable = runnable
         handler.postDelayed(runnable, 340L)

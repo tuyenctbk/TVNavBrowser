@@ -14,6 +14,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.data.db.BrowserDatabase
 import com.tdpham.navitvbrowser.data.entity.BookmarkEntity
 import com.tdpham.navitvbrowser.data.repository.BookmarkRepository
@@ -44,12 +47,7 @@ class BookmarksActivity : ComponentActivity() {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bookmarks)
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
 
@@ -74,7 +72,7 @@ class BookmarksActivity : ComponentActivity() {
         btnClearSearch.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
         btnClearSearch.imageTintList = android.content.res.ColorStateList.valueOf(textPrimary)
         FocusAnimationHelper.applyAll(btnBookmarksBack, btnClearSearch, btnSyncBookmarks)
-        btnBookmarksBack.setOnClickListener { finish() }
+        btnBookmarksBack.setOnClickListener { finishSafely() }
 
         btnClearSearch.setOnClickListener {
             etSearch.setText("")
@@ -92,7 +90,11 @@ class BookmarksActivity : ComponentActivity() {
         btnSyncBookmarks.setOnClickListener {
             android.widget.Toast.makeText(this, R.string.sync_bookmarks_syncing, android.widget.Toast.LENGTH_SHORT).show()
             lifecycleScope.launch {
-                val result = com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(this@BookmarksActivity, repository)
+                val result = com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(
+                    applicationContext,
+                    repository,
+                    forceManual = true
+                )
                 if (isFinishing || isDestroyed) return@launch
                 result.onSuccess { count ->
                     android.widget.Toast.makeText(applicationContext, getString(R.string.sync_bookmarks_success, count), android.widget.Toast.LENGTH_LONG).show()
@@ -104,7 +106,7 @@ class BookmarksActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             // Auto-sync from cloud on launch if enabled
-            com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(this@BookmarksActivity, repository)
+            com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.syncBookmarks(applicationContext, repository)
         }
 
         lifecycleScope.launch {
@@ -204,16 +206,19 @@ class BookmarksActivity : ComponentActivity() {
         AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
             .setTitle(R.string.bookmarks)
             .setMessage(getString(R.string.url_row_format, bookmark.title, bookmark.url))
-            .setPositiveButton(R.string.action_delete) { _, _ ->
+            .setPositiveButton(R.string.action_delete) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
                 FirebaseInitializer.logEvent("bookmark_deleted", mapOf("host" to UrlUtils.hostOf(bookmark.url)))
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
                         repository.removeBookmark(bookmark)
-                        com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.deleteBookmark(this@BookmarksActivity, bookmark)
+                        com.tdpham.navitvbrowser.data.sync.BookmarkSyncManager.deleteBookmark(applicationContext, bookmark)
                     }
                 }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
+            }
             .show()
     }
 
@@ -224,6 +229,6 @@ class BookmarksActivity : ComponentActivity() {
                 putExtra(MainActivity.EXTRA_URL, url)
             }
         )
-        finish()
+        finishSafely()
     }
 }

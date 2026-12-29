@@ -181,4 +181,52 @@ class PhoneCompanionAndSessionTest {
         assertNull(TabSessionSerializer.deserialize("invalid-header"))
         assertNull(TabSessionSerializer.deserialize("v99|0|123\nhttps://example.com\tTest"))
     }
+
+    @Test
+    fun `TabSessionSerializer remaps activeIndex when preceding tabs are dropped`() {
+        val tabs = listOf(
+            TabSessionSerializer.SavedTabEntry("about:blank", "Blank"),
+            TabSessionSerializer.SavedTabEntry("https://a.example", "A"),
+            TabSessionSerializer.SavedTabEntry("https://b.example", "B")
+        )
+        val encoded = TabSessionSerializer.serialize(tabs, activeIndex = 1, maxTabs = 6)
+        val decoded = TabSessionSerializer.deserialize(encoded, maxTabs = 6)
+        assertNotNull(decoded)
+        assertEquals(2, decoded!!.tabs.size)
+        assertEquals(0, decoded.activeIndex)
+        assertEquals("https://a.example", decoded.tabs[decoded.activeIndex].url)
+
+        val rawWithInvalidPrefix = "v1|1|1234\njavascript:alert(1)\tBad\nhttps://a.example\tA\nhttps://b.example\tB"
+        val decodedRaw = TabSessionSerializer.deserialize(rawWithInvalidPrefix, maxTabs = 6)
+        assertNotNull(decodedRaw)
+        assertEquals(2, decodedRaw!!.tabs.size)
+        assertEquals(0, decodedRaw.activeIndex)
+        assertEquals("https://a.example", decodedRaw.tabs[decodedRaw.activeIndex].url)
+    }
+
+    @Test
+    fun `readHttpRequest rejects malformed content-length, transfer-encoding, and truncated body`() {
+        val badLen = "POST /api/command HTTP/1.1\r\nContent-Length: abc\r\n\r\nhello"
+        assertNull(PhoneCompanionProtocol.readHttpRequest(BufferedInputStream(ByteArrayInputStream(badLen.toByteArray(StandardCharsets.UTF_8)))))
+
+        val overflowLen = "POST /api/command HTTP/1.1\r\nContent-Length: 999999999999\r\n\r\nhello"
+        assertNull(PhoneCompanionProtocol.readHttpRequest(BufferedInputStream(ByteArrayInputStream(overflowLen.toByteArray(StandardCharsets.UTF_8)))))
+
+        val chunked = "POST /api/command HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\n\r\n"
+        assertNull(PhoneCompanionProtocol.readHttpRequest(BufferedInputStream(ByteArrayInputStream(chunked.toByteArray(StandardCharsets.UTF_8)))))
+
+        val truncated = "POST /api/command HTTP/1.1\r\nContent-Length: 20\r\n\r\nshort"
+        assertNull(PhoneCompanionProtocol.readHttpRequest(BufferedInputStream(ByteArrayInputStream(truncated.toByteArray(StandardCharsets.UTF_8)))))
+    }
+
+    @Test
+    fun `escapeJson escapes script breakout and line separator characters`() {
+        val escaped = PhoneCompanionProtocol.escapeJson("</script>&\u2028\u2029")
+        assertFalse(escaped.contains("<"))
+        assertFalse(escaped.contains(">"))
+        assertFalse(escaped.contains("&"))
+        assertFalse(escaped.contains("\u2028"))
+        assertFalse(escaped.contains("\u2029"))
+        assertEquals("\\u003c/script\\u003e\\u0026\\u2028\\u2029", escaped)
+    }
 }

@@ -5,6 +5,8 @@
 *.dex
 *.dm
 *.class
+*.prof
+*.profm
 
 # Gradle build cache and outputs
 .gradle/
@@ -30,9 +32,16 @@ kotlin*
 .cxx/
 .externalNativeBuild/
 
-# Local SDK & environment configurations
+# Local SDK, secrets & environment configurations
 local.properties
 /local.properties
+keystore.properties
+signing.properties
+google-services.json
+app/google-services.json
+.env
+.env.*
+!.env.example
 captures/
 *.hprof
 
@@ -42,7 +51,12 @@ captures/
 *.jks
 common_release_key.jks
 *.p12
+*.pfx
 *.pem
+*.key
+*.cer
+*.crt
+*.der
 
 # OS-generated files & metadata
 .DS_Store
@@ -57,11 +71,19 @@ ehthumbs.db
 .artifacts
 scratch/
 
+# Python caches & virtualenvs
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
 # Logs, crash dumps, and temporary files
 *.log
 *.tmp
 *.bak
 *.swp
+*.swo
+*.orig
 *~
 *.zip.*
 *.sh

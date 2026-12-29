@@ -50,7 +50,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import androidx.webkit.WebViewRenderProcess
+import androidx.webkit.WebViewRenderProcessClient
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import org.json.JSONObject
@@ -72,6 +75,7 @@ import com.tdpham.navitvbrowser.browser.BrowserTabSummary
 import com.tdpham.navitvbrowser.browser.DashboardPersonalizer
 import com.tdpham.navitvbrowser.browser.PrivateBrowsingCleaner
 import com.tdpham.navitvbrowser.browser.PrivateSessionPolicy
+import com.tdpham.navitvbrowser.browser.TabSessionSerializer
 import com.tdpham.navitvbrowser.browser.TabSessionStore
 import com.tdpham.navitvbrowser.browser.ClosedTabStack
 import com.tdpham.navitvbrowser.browser.WebMediaKeyController
@@ -85,6 +89,10 @@ import com.tdpham.navitvbrowser.ui.QuickMenuController
 import com.tdpham.navitvbrowser.ui.ReaderModeController
 import com.tdpham.navitvbrowser.ui.TabSwitcherController
 import com.tdpham.navitvbrowser.ui.VirtualCursorController
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
+import com.tdpham.navitvbrowser.ui.recreateSafely
 import com.tdpham.navitvbrowser.util.WebViewMemoryManager
 import com.tdpham.navitvbrowser.util.AiHelper
 import com.tdpham.navitvbrowser.util.AppPreferences
@@ -116,6 +124,7 @@ class MainActivity : ComponentActivity() {
         private const val VOICE_SEARCH_REQUEST_CODE = 999
         private const val RECORD_AUDIO_PERMISSION_CODE = 1001
         private const val MAX_OFFLINE_TEXT_CHARS = 100_000
+        private const val MAX_POPUP_WEBVIEWS = 2
         private const val TRUSTED_ASSET_PREFIX = "file:///android_asset/"
 
         /**
@@ -146,6 +155,18 @@ class MainActivity : ComponentActivity() {
 
     @Volatile
     private var isTrustedDashboardActive: Boolean = true
+
+    private val trustedDashboardByTab = ConcurrentHashMap<String, Boolean>()
+    private val appliedProgressAdBlockTabs = ConcurrentHashMap.newKeySet<String>()
+    private var normalSessionBackup: Pair<List<TabSessionSerializer.SavedTabEntry>, Int>? = null
+
+    @Volatile
+    private var cachedActiveDownloadsCount: Int = 0
+
+    @Volatile
+    private var isRefreshingDownloadsCount: Boolean = false
+
+    private var hasStartedDeferredInit = false
 
     @Volatile
     private var cachedPersonalDashboardJson: String = "{}"
@@ -222,14 +243,12 @@ class MainActivity : ComponentActivity() {
 
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
-    private var mainWebChromeClient: WebChromeClient? = null
 
     private var realBookmarks: List<BookmarkEntity> = emptyList()
     private var renderedBookmarkSnapshot: List<BookmarkEntity>? = null
     private var isShowingSuggestions = false
     private var globalFocusChangeListener: android.view.ViewTreeObserver.OnGlobalFocusChangeListener? = null
     private val activePopupWebViews = mutableSetOf<WebView>()
-    private var hasAppliedProgressAdBlock = false
     private var lastNavBackState: Boolean? = null
     private var lastInactivityResetMs = 0L
     private lateinit var virtualCursor: VirtualCursorController
@@ -262,11 +281,26 @@ class MainActivity : ComponentActivity() {
         modeToast?.show()
     }
 
+    private fun isWebViewPackageAvailable(): Boolean {
+        return try {
+            WebViewCompat.getCurrentWebViewPackage(this) != null
+        } catch (_: Exception) {
+            true
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         currentAppliedTheme = AppPreferences.getAppTheme(this)
         super.onCreate(savedInstanceState)
+
+        if (!isWebViewPackageAvailable()) {
+            Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
+            finishSafely()
+            return
+        }
+
         try {
             setContentView(R.layout.activity_main)
         } catch (e: Exception) {
@@ -274,21 +308,16 @@ class MainActivity : ComponentActivity() {
             val msg = e.message ?: ""
             if (msg.contains("WebView", ignoreCase = true) || msg.contains("Browser", ignoreCase = true)) {
                 Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
-                finish()
+                finishSafely()
                 return
             } else {
                 // If it's not a clear WebView error, show a general error
                 Toast.makeText(this, getString(R.string.error_generic_app, msg.ifBlank { getString(R.string.error_unknown) }), Toast.LENGTH_LONG).show()
-                finish()
+                finishSafely()
                 return
             }
         }
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         val db = BrowserDatabase.getInstance(applicationContext)
         historyRepo = HistoryRepository(db.historyDao())
@@ -433,12 +462,9 @@ class MainActivity : ComponentActivity() {
         voiceOverlay = findViewById(R.id.voiceOverlay)
         tvVoiceStatus = findViewById(R.id.tvVoiceStatus)
 
-        // Initial setup for custom ad rules, allowlist, and background bookmark sync
+        // Initial setup for custom ad rules and allowlist
         EmbeddedAdBlocker.updateCustomRules(AppPreferences.getCustomAdRules(this))
         EmbeddedAdBlocker.updateAllowedHosts(AppPreferences.getAdBlockAllowedHosts(this))
-        lifecycleScope.launch(Dispatchers.IO) {
-            BookmarkSyncManager.syncBookmarks(this@MainActivity, bookmarkRepo)
-        }
 
         // Initialize modular Tab Switcher & Slide-Out Quick Menu controllers
         tabSwitcherController = TabSwitcherController(
@@ -470,6 +496,8 @@ class MainActivity : ComponentActivity() {
                 closed.forEach { summary ->
                     closedTabStack.push(summary.url, summary.title, isPrivate = isPrivateModeActive)
                     pageHostByTab.remove(summary.id)
+                    trustedDashboardByTab.remove(summary.id)
+                    appliedProgressAdBlockTabs.remove(summary.id)
                     EmbeddedAdBlocker.clearTab(summary.id)
                 }
                 val closedCount = tabManager.closeOtherTabs()
@@ -483,9 +511,10 @@ class MainActivity : ComponentActivity() {
                 )
             },
             onDismissed = {
+                updateOverlayFocusContainment()
                 if (hasActiveWebView()) webView.requestFocus()
             }
-        )
+        ).also { it.onVisibilityChanged = { updateOverlayFocusContainment() } }
 
         phoneCompanionDialogHelper = PhoneCompanionDialogHelper(this)
 
@@ -508,10 +537,11 @@ class MainActivity : ComponentActivity() {
                 saveCurrentPageForOfflineReading()
             },
             onDismissed = {
+                updateOverlayFocusContainment()
                 ttsHelper?.stop()
                 if (hasActiveWebView()) webView.requestFocus()
             }
-        )
+        ).also { it.onVisibilityChanged = { updateOverlayFocusContainment() } }
 
         sleepTimerController = SleepTimerController(
             context = this,
@@ -572,10 +602,11 @@ class MainActivity : ComponentActivity() {
                 override fun onOpenHistory() = startActivity(Intent(this@MainActivity, HistoryActivity::class.java))
                 override fun onOpenSettings() = startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
                 override fun onDismissed() {
+                    updateOverlayFocusContainment()
                     if (hasActiveWebView()) webView.requestFocus()
                 }
             }
-        )
+        ).also { it.onVisibilityChanged = { updateOverlayFocusContainment() } }
 
         // Initialize multi-tab session manager with memory-bounded warm WebView pool
         tabManager = BrowserTabManager(
@@ -610,45 +641,56 @@ class MainActivity : ComponentActivity() {
             null
         }
 
-        when {
-            recovering -> {
-                TabSessionStore.clear(applicationContext)
-                tabManager.openNewTab(resolveHomepage(), activate = true)
-            }
-            !savedTabUrls.isNullOrEmpty() -> {
-                tabManager.restoreTabs(savedTabUrls, savedActiveIdx)
-            }
-            !restoreUrl.isNullOrBlank() -> {
-                tabManager.openNewTab(restoreUrl, activate = true)
-            }
-            UrlUtils.isBrowsableUrl(intentUrl) -> {
-                if (persistedSession != null && persistedSession.tabs.isNotEmpty()) {
-                    val onlyDashboard = persistedSession.tabs.size == 1 &&
-                        isDashboardOrAssetUrl(persistedSession.tabs.first().url)
-                    if (onlyDashboard) {
-                        tabManager.openNewTab(intentUrl, activate = true)
+        val initialTabError = try {
+            when {
+                recovering -> {
+                    TabSessionStore.clear(applicationContext)
+                    tabManager.openNewTab(resolveHomepage(), activate = true)
+                }
+                !savedTabUrls.isNullOrEmpty() -> {
+                    tabManager.restoreTabs(savedTabUrls, savedActiveIdx)
+                }
+                !restoreUrl.isNullOrBlank() -> {
+                    tabManager.openNewTab(restoreUrl, activate = true)
+                }
+                UrlUtils.isBrowsableUrl(intentUrl) -> {
+                    if (persistedSession != null && persistedSession.tabs.isNotEmpty()) {
+                        val onlyDashboard = persistedSession.tabs.size == 1 &&
+                            isDashboardOrAssetUrl(persistedSession.tabs.first().url)
+                        if (onlyDashboard) {
+                            tabManager.openNewTab(intentUrl, activate = true)
+                        } else {
+                            tabManager.restoreTabEntries(persistedSession.tabs, persistedSession.activeIndex)
+                            openUrlInNewTab(intentUrl)
+                        }
                     } else {
-                        tabManager.restoreTabEntries(persistedSession.tabs, persistedSession.activeIndex)
-                        openUrlInNewTab(intentUrl)
+                        tabManager.openNewTab(intentUrl, activate = true)
                     }
-                } else {
-                    tabManager.openNewTab(intentUrl, activate = true)
+                }
+                persistedSession != null && persistedSession.tabs.isNotEmpty() -> {
+                    tabManager.restoreTabEntries(persistedSession.tabs, persistedSession.activeIndex)
+                    if (persistedSession.tabs.size > 1) {
+                        Toast.makeText(
+                            this,
+                            getString(R.string.tabs_restored_toast, persistedSession.tabs.size),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    FirebaseInitializer.logEvent("tabs_session_restored", mapOf("count" to persistedSession.tabs.size))
+                }
+                else -> {
+                    tabManager.openNewTab(resolveHomepage(), activate = true)
                 }
             }
-            persistedSession != null && persistedSession.tabs.isNotEmpty() -> {
-                tabManager.restoreTabEntries(persistedSession.tabs, persistedSession.activeIndex)
-                if (persistedSession.tabs.size > 1) {
-                    Toast.makeText(
-                        this,
-                        getString(R.string.tabs_restored_toast, persistedSession.tabs.size),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-                FirebaseInitializer.logEvent("tabs_session_restored", mapOf("count" to persistedSession.tabs.size))
-            }
-            else -> {
-                tabManager.openNewTab(resolveHomepage(), activate = true)
-            }
+            null
+        } catch (e: Exception) {
+            e
+        }
+        if (initialTabError != null) {
+            FirebaseInitializer.recordException(initialTabError)
+            Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
+            finishSafely()
+            return
         }
 
         webViewMemoryManager = WebViewMemoryManager(
@@ -656,6 +698,7 @@ class MainActivity : ComponentActivity() {
             webView = webView,
             onEvictBackgroundTabs = { tabManager.evictAllBackgroundWebViews() }
         )
+        webView.settings.mediaPlaybackRequiresUserGesture = webViewMemoryManager.isLowRamDevice
 
         virtualCursor = VirtualCursorController(rootLayout, ivCursor, webView, cursorRipple)
         virtualCursor.speedMultiplier = AppPreferences.getMouseSpeedMultiplier(this)
@@ -681,7 +724,7 @@ class MainActivity : ComponentActivity() {
         setupBookmarkBarFlow()
         setupQuotaLedgerFlow()
         setupBookmarkBarAutoHide()
-        com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(this)
+        updateGameModeAvailability(webView.url)
 
         applyDarkMode(isDarkModeActive, showToast = false)
 
@@ -698,14 +741,60 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        com.tdpham.navitvbrowser.util.DonationManager.initOrRecordLaunch(this)
-
-        if (AppPreferences.isOnboardingComplete(this)) {
-            EngagementHelper.recordLaunch(this)
-            SmartPromptHelper.maybeShowNextPrompt(this)
-        }
-
         applyInterfaceTheme()
+        scheduleDeferredStartupWork()
+    }
+
+    /**
+     * Defers non-critical launch bookkeeping, Crashlytics metadata, and optional cloud sync
+     * until after the first frame settles so low-end 32-bit TV boxes do not experience
+     * cold-start CPU / eMMC fsync / SQLite contention during Chromium & Mali initialization.
+     */
+    private fun scheduleDeferredStartupWork() {
+        window.decorView.post {
+            if (isFinishing || isDestroyed) return@post
+            lifecycleScope.launch {
+                delay(1_500L)
+                if (isFinishing || isDestroyed) return@launch
+                withContext(Dispatchers.IO) {
+                    val appCtx = applicationContext
+                    if (!AppPreferences.isOnboardingComplete(appCtx)) {
+                        AppPreferences.setOnboardingComplete(appCtx, true)
+                    }
+                    com.tdpham.navitvbrowser.util.DonationManager.initOrRecordLaunch(appCtx)
+                    EngagementHelper.recordLaunch(appCtx)
+                    recordCrashlyticsRuntimeMetadata(appCtx)
+                }
+
+                delay(2_000L)
+                if (isFinishing || isDestroyed) return@launch
+                hasStartedDeferredInit = true
+                com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(applicationContext)
+                launch(Dispatchers.IO) {
+                    BookmarkSyncManager.syncBookmarks(applicationContext, bookmarkRepo)
+                }
+                refreshActiveDownloadsCountAsync()
+
+                delay(1_000L)
+                if (!isFinishing && !isDestroyed &&
+                    customView == null &&
+                    summaryOverlayContainer.visibility != View.VISIBLE &&
+                    voiceOverlay.visibility != View.VISIBLE
+                ) {
+                    SmartPromptHelper.maybeShowNextPrompt(this@MainActivity)
+                }
+            }
+        }
+    }
+
+    private fun recordCrashlyticsRuntimeMetadata(appCtx: Context) {
+        runCatching {
+            val crashlytics = FirebaseCrashlytics.getInstance()
+            val wvPkg = WebViewCompat.getCurrentWebViewPackage(appCtx)
+            crashlytics.setCustomKey("webview_version", wvPkg?.versionName ?: "unknown")
+            crashlytics.setCustomKey("is_low_ram", webViewMemoryManager.isLowRamDevice)
+            crashlytics.setCustomKey("force_dark", isDarkModeActive)
+        }
     }
 
     private fun applyInterfaceTheme() {
@@ -824,7 +913,7 @@ class MainActivity : ComponentActivity() {
         val latestTheme = AppPreferences.getAppTheme(this)
         if (currentAppliedTheme.isNotEmpty() && latestTheme != currentAppliedTheme) {
             currentAppliedTheme = latestTheme
-            recreate()
+            recreateSafely()
             return
         }
         if (::virtualCursor.isInitialized) {
@@ -843,8 +932,11 @@ class MainActivity : ComponentActivity() {
         }
         resetInactivityTimer(force = true)
         updateUrlInputHint()
+        refreshActiveDownloadsCountAsync()
         refreshQuickMenuIfVisible()
-        com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(this)
+        if (hasStartedDeferredInit) {
+            com.tdpham.navitvbrowser.util.UsageQuotaManager.startRealtimeSync(applicationContext)
+        }
     }
 
     override fun onPause() {
@@ -860,28 +952,35 @@ class MainActivity : ComponentActivity() {
         super.onPause()
     }
 
+    private fun exitFullscreenCustomView() {
+        val activeCustomView = customView ?: return
+        try {
+            if (::customViewContainer.isInitialized) {
+                customViewContainer.removeView(activeCustomView)
+                customViewContainer.visibility = View.GONE
+            }
+            if (::webViewContainer.isInitialized) {
+                webViewContainer.visibility = View.VISIBLE
+            }
+            if (::toolbarScroll.isInitialized) {
+                toolbarScroll.visibility = if (isFullscreenMode) View.GONE else View.VISIBLE
+            }
+            customView = null
+            customViewCallback?.onCustomViewHidden()
+            customViewCallback = null
+            if (::virtualCursor.isInitialized) {
+                virtualCursor.showIfEnabled()
+            }
+        } catch (_: Exception) {
+            customView = null
+            customViewCallback = null
+        }
+    }
+
     override fun onStop() {
         ttsHelper?.stop()
         if (customView != null) {
-            try {
-                mainWebChromeClient?.onHideCustomView()
-            } catch (_: Exception) {
-                try {
-                    customViewCallback?.onCustomViewHidden()
-                    if (::customViewContainer.isInitialized) {
-                        customViewContainer.removeView(customView)
-                        customViewContainer.visibility = View.GONE
-                    }
-                    if (::webViewContainer.isInitialized) {
-                        webViewContainer.visibility = View.VISIBLE
-                    }
-                    if (::toolbarScroll.isInitialized) {
-                        toolbarScroll.visibility = if (isFullscreenMode) View.GONE else View.VISIBLE
-                    }
-                    customView = null
-                    customViewCallback = null
-                } catch (_: Exception) {}
-            }
+            exitFullscreenCustomView()
         }
         persistTabSession()
         if (hasActiveWebView() &&
@@ -995,12 +1094,14 @@ class MainActivity : ComponentActivity() {
             } catch (_: Exception) {}
         }
 
-        if (privateSessionPolicy.shouldAutoWipeOnTerminate()) {
+        if (!isChangingConfigurations && privateSessionPolicy.shouldAutoWipeOnTerminate()) {
             val liveViews = if (::tabManager.isInitialized) tabManager.getLiveWebViews() else emptyList()
             PrivateBrowsingCleaner.wipePrivateSessionData(applicationContext, liveViews)
             privateSessionPolicy.exitPrivateMode()
             isPrivateModeActive = false
         }
+        trustedDashboardByTab.clear()
+        appliedProgressAdBlockTabs.clear()
         if (::webViewMemoryManager.isInitialized) {
             webViewMemoryManager.destroy(destroyWebView = false)
         }
@@ -1013,6 +1114,9 @@ class MainActivity : ComponentActivity() {
     @Suppress("RestrictedApi")
     @SuppressLint("GestureBackNavigation")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (!::virtualCursor.isInitialized || !hasActiveWebView()) {
+            return super.dispatchKeyEvent(event)
+        }
         resetInactivityTimer()
 
         // 1. Dedicated Game Mode handling for TV gamers
@@ -1211,7 +1315,45 @@ class MainActivity : ComponentActivity() {
         return summaryOpen || voiceOpen || tabsOpen || menuOpen || findOpen || readerOpen
     }
 
+    private fun updateOverlayFocusContainment() {
+        val mainContent = if (::toolbarScroll.isInitialized) toolbarScroll.parent as? ViewGroup else null
+        if (mainContent == null) return
+        val modalOpen =
+            (::tabSwitcherController.isInitialized && tabSwitcherController.isVisible) ||
+            (::quickMenuController.isInitialized && quickMenuController.isVisible) ||
+            (::readerModeController.isInitialized && readerModeController.isVisible)
+        mainContent.descendantFocusability = if (modalOpen) {
+            ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        } else {
+            ViewGroup.FOCUS_AFTER_DESCENDANTS
+        }
+        mainContent.importantForAccessibility = if (modalOpen) {
+            View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        } else {
+            View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+        }
+    }
+
+    private fun refreshActiveDownloadsCountAsync() {
+        if (isRefreshingDownloadsCount) return
+        isRefreshingDownloadsCount = true
+        lifecycleScope.launch {
+            val count = withContext(Dispatchers.IO) {
+                DownloadTracker.countActiveDownloads(applicationContext)
+            }
+            isRefreshingDownloadsCount = false
+            if (isFinishing || isDestroyed) return@launch
+            if (cachedActiveDownloadsCount != count) {
+                cachedActiveDownloadsCount = count
+                refreshQuickMenuIfVisible()
+            }
+        }
+    }
+
     private fun handleActiveTabChanged(activeWv: WebView, fallbackUrl: String) {
+        if (customView != null) {
+            exitFullscreenCustomView()
+        }
         if (::virtualCursor.isInitialized) {
             virtualCursor.setTargetWebView(activeWv)
         }
@@ -1225,10 +1367,13 @@ class MainActivity : ComponentActivity() {
         }
         if (::readerModeController.isInitialized && readerModeController.isVisible) {
             readerModeController.hide(invokeDismissCallback = false)
+            updateOverlayFocusContainment()
         }
 
         val currentUrl = activeWv.url?.takeIf { it.isNotBlank() } ?: fallbackUrl
-        isTrustedDashboardActive = isDashboardOrAssetUrl(currentUrl)
+        val isTrusted = isDashboardOrAssetUrl(currentUrl)
+        isTrustedDashboardActive = isTrusted
+        tabManager.activeTabId?.let { trustedDashboardByTab[it] = isTrusted }
         latestActivePageUrl = if (isTrustedDashboardActive) "" else currentUrl
         latestActivePageTitle = if (isTrustedDashboardActive) {
             getString(R.string.tabs_default_title)
@@ -1307,6 +1452,8 @@ class MainActivity : ComponentActivity() {
             closedTabStack.push(summary.url, summary.title, isPrivate = isPrivateModeActive)
         }
         pageHostByTab.remove(tabId)
+        trustedDashboardByTab.remove(tabId)
+        appliedProgressAdBlockTabs.remove(tabId)
         EmbeddedAdBlocker.clearTab(tabId)
         tabManager.closeTab(tabId)
     }
@@ -1341,6 +1488,7 @@ class MainActivity : ComponentActivity() {
             toggleFullscreen(false)
         }
         tabSwitcherController.show(tabManager.getTabSummaries(), tabManager.maxTabs, closedTabStack.size())
+        updateOverlayFocusContainment()
     }
 
     private fun toggleQuickMenu() {
@@ -1352,7 +1500,9 @@ class MainActivity : ComponentActivity() {
         if (::tabSwitcherController.isInitialized && tabSwitcherController.isVisible) {
             tabSwitcherController.hide(invokeDismissCallback = false)
         }
+        refreshActiveDownloadsCountAsync()
         quickMenuController.show(buildQuickMenuState())
+        updateOverlayFocusContainment()
     }
 
     private fun refreshQuickMenuIfVisible() {
@@ -1388,7 +1538,7 @@ class MainActivity : ComponentActivity() {
             isAdBlockPausedForSite = isAdBlockPausedForSite,
             blockedAdsCount = blockedCount,
             closedTabCount = closedTabStack.size(),
-            activeDownloadsCount = DownloadTracker.countActiveDownloads(this),
+            activeDownloadsCount = cachedActiveDownloadsCount,
             sleepTimerBadge = if (::sleepTimerController.isInitialized) sleepTimerController.getBadgeText() else null,
             isSiteDesktopSaved = isBrowsable && pageHost.isNotEmpty() && AppPreferences.hasSiteDesktopModeOverride(this, pageHost),
             isSiteZoomSaved = isBrowsable && pageHost.isNotEmpty() && AppPreferences.hasSiteTextZoomOverride(this, pageHost),
@@ -1410,6 +1560,7 @@ class MainActivity : ComponentActivity() {
             findInPageController.hide(invokeDismissCallback = false)
         }
         readerModeController.showFromWebView(webView, currentUrl, webView.title.orEmpty())
+        updateOverlayFocusContainment()
         FirebaseInitializer.logEvent("reader_mode_opened", mapOf("host" to UrlUtils.hostOf(currentUrl)))
     }
 
@@ -1465,16 +1616,21 @@ class MainActivity : ComponentActivity() {
 
     private fun enterPrivateMode() {
         if (!privateSessionPolicy.enterPrivateMode()) return
-        // Snapshot the user's normal tabs before switching into the isolated private session
+        // Snapshot the user's normal tabs in memory (works even if startup restore is disabled)
         if (::tabManager.isInitialized && tabManager.tabCount() > 0) {
+            val entries = tabManager.exportSessionEntries()
+            val activeIdx = tabManager.activeIndex()
+            normalSessionBackup = entries to activeIdx
             TabSessionStore.save(
                 context = applicationContext,
-                tabs = tabManager.exportSessionEntries(),
-                activeIndex = tabManager.activeIndex(),
+                tabs = entries,
+                activeIndex = activeIdx,
                 maxTabs = tabManager.maxTabs
             )
         }
         isPrivateModeActive = true
+        trustedDashboardByTab.clear()
+        appliedProgressAdBlockTabs.clear()
         privateModeBanner.animate().cancel()
         privateModeBanner.alpha = 0f
         privateModeBanner.visibility = View.VISIBLE
@@ -1494,6 +1650,8 @@ class MainActivity : ComponentActivity() {
     private fun exitPrivateMode(restoreNormalSession: Boolean) {
         val shouldWipe = privateSessionPolicy.exitPrivateMode()
         isPrivateModeActive = false
+        trustedDashboardByTab.clear()
+        appliedProgressAdBlockTabs.clear()
         privateModeBanner.animate().cancel()
         if (privateModeBanner.visibility == View.VISIBLE) {
             privateModeBanner.animate().alpha(0f).setDuration(140L).withEndAction {
@@ -1505,6 +1663,9 @@ class MainActivity : ComponentActivity() {
         }
         updateUrlInputHint()
 
+        val savedNormalBackup = normalSessionBackup
+        normalSessionBackup = null
+
         val liveViews = if (::tabManager.isInitialized) tabManager.getLiveWebViews() else emptyList()
         if (shouldWipe) {
             PrivateBrowsingCleaner.wipePrivateSessionData(applicationContext, liveViews)
@@ -1513,11 +1674,16 @@ class MainActivity : ComponentActivity() {
         if (::tabManager.isInitialized) {
             tabManager.resetAllTabs()
             if (restoreNormalSession) {
-                val savedNormal = TabSessionStore.load(applicationContext, maxTabs = tabManager.maxTabs)
-                if (savedNormal != null && savedNormal.tabs.isNotEmpty()) {
-                    tabManager.restoreTabEntries(savedNormal.tabs, savedNormal.activeIndex)
+                val backupTabs = savedNormalBackup?.first
+                if (!backupTabs.isNullOrEmpty()) {
+                    tabManager.restoreTabEntries(backupTabs, savedNormalBackup.second)
                 } else {
-                    tabManager.openNewTab(resolveHomepage(), activate = true)
+                    val savedNormal = TabSessionStore.load(applicationContext, maxTabs = tabManager.maxTabs)
+                    if (savedNormal != null && savedNormal.tabs.isNotEmpty()) {
+                        tabManager.restoreTabEntries(savedNormal.tabs, savedNormal.activeIndex)
+                    } else {
+                        tabManager.openNewTab(resolveHomepage(), activate = true)
+                    }
                 }
             }
         }
@@ -1544,7 +1710,7 @@ class MainActivity : ComponentActivity() {
                 refreshQuickMenuIfVisible()
                 showModeNotice(getString(R.string.settings_search_engine_changed, chosen.displayName))
                 FirebaseInitializer.logEvent("quick_menu_search_engine_changed", mapOf("engine" to chosen.id))
-                dialog.dismiss()
+                (dialog as? androidx.appcompat.app.AlertDialog)?.dismissSafely() ?: dialog.dismiss()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
@@ -1566,30 +1732,35 @@ class MainActivity : ComponentActivity() {
             strings = com.tdpham.navitvbrowser.companion.PhoneCompanionProtocol.CompanionStrings.fromContext(applicationContext)
         ).also { phoneCompanionServer = it }
 
-        val session = if (server.isRunning) server.sessionInfo else server.start()
-        refreshQuickMenuIfVisible()
-        rebuildPersonalDashboardCache(notifyWebViews = true)
-        if (session != null) {
-            FirebaseInitializer.logEvent("phone_companion_started")
-        }
-
-        phoneCompanionDialogHelper.show(
-            session = session,
-            alreadyConnected = server.clientRequestCount > 0,
-            onKeepActiveAndHide = {
-                Toast.makeText(this, R.string.companion_active_toast, Toast.LENGTH_SHORT).show()
-                refreshQuickMenuIfVisible()
-                rebuildPersonalDashboardCache(notifyWebViews = true)
-                if (hasActiveWebView()) webView.requestFocus()
-            },
-            onStopSession = {
-                phoneCompanionServer?.stop()
-                refreshQuickMenuIfVisible()
-                rebuildPersonalDashboardCache(notifyWebViews = true)
-                Toast.makeText(this, R.string.companion_stopped_toast, Toast.LENGTH_SHORT).show()
-                if (hasActiveWebView()) webView.requestFocus()
+        lifecycleScope.launch {
+            val session = withContext(Dispatchers.IO) {
+                if (server.isRunning) server.sessionInfo else server.start()
             }
-        )
+            if (isFinishing || isDestroyed) return@launch
+            refreshQuickMenuIfVisible()
+            rebuildPersonalDashboardCache(notifyWebViews = true)
+            if (session != null) {
+                FirebaseInitializer.logEvent("phone_companion_started")
+            }
+
+            phoneCompanionDialogHelper.show(
+                session = session,
+                alreadyConnected = server.clientRequestCount > 0,
+                onKeepActiveAndHide = {
+                    Toast.makeText(this@MainActivity, R.string.companion_active_toast, Toast.LENGTH_SHORT).show()
+                    refreshQuickMenuIfVisible()
+                    rebuildPersonalDashboardCache(notifyWebViews = true)
+                    if (hasActiveWebView()) webView.requestFocus()
+                },
+                onStopSession = {
+                    phoneCompanionServer?.stop()
+                    refreshQuickMenuIfVisible()
+                    rebuildPersonalDashboardCache(notifyWebViews = true)
+                    Toast.makeText(this@MainActivity, R.string.companion_stopped_toast, Toast.LENGTH_SHORT).show()
+                    if (hasActiveWebView()) webView.requestFocus()
+                }
+            )
+        }
     }
 
     private fun dispatchWebMediaCommand(command: WebMediaKeyController.MediaCommand) {
@@ -1749,7 +1920,7 @@ class MainActivity : ComponentActivity() {
 
         val settings: WebSettings = targetWebView.settings
         settings.javaScriptEnabled = true
-        targetWebView.addJavascriptInterface(WebAppInterface(), "AndroidApp")
+        targetWebView.addJavascriptInterface(WebAppInterface(targetWebView, tabId), "AndroidApp")
         settings.domStorageEnabled = true
         @Suppress("DEPRECATION")
         settings.databaseEnabled = true
@@ -1760,7 +1931,7 @@ class MainActivity : ComponentActivity() {
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
-        settings.mediaPlaybackRequiresUserGesture = false
+        settings.mediaPlaybackRequiresUserGesture = ::webViewMemoryManager.isInitialized && webViewMemoryManager.isLowRamDevice
         settings.builtInZoomControls = true
         settings.displayZoomControls = false
         settings.setSupportZoom(true)
@@ -1777,6 +1948,36 @@ class MainActivity : ComponentActivity() {
         }
         settings.userAgentString =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE)) {
+            runCatching {
+                WebViewCompat.setWebViewRenderProcessClient(
+                    targetWebView,
+                    object : WebViewRenderProcessClient() {
+                        override fun onRenderProcessUnresponsive(
+                            view: WebView,
+                            renderer: WebViewRenderProcess?
+                        ) {
+                            val host = UrlUtils.hostOf(view.url.orEmpty())
+                            runCatching {
+                                FirebaseCrashlytics.getInstance().log("WebView renderer unresponsive on host=$host")
+                                FirebaseInitializer.logEvent("webview_renderer_unresponsive", mapOf("host" to host))
+                            }
+                            if (!isFinishing && !isDestroyed) {
+                                runCatching { renderer?.terminate() }
+                            }
+                        }
+
+                        override fun onRenderProcessResponsive(
+                            view: WebView,
+                            renderer: WebViewRenderProcess?
+                        ) {
+                            // Renderer recovered on its own.
+                        }
+                    }
+                )
+            }
+        }
 
         targetWebView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -1846,7 +2047,7 @@ class MainActivity : ComponentActivity() {
                 }
                 recoverToHomepage = true
                 runOnUiThread {
-                    if (!isFinishing && !isDestroyed) recreate()
+                    if (!isFinishing && !isDestroyed) recreateSafely()
                 }
                 return true
             }
@@ -1857,6 +2058,8 @@ class MainActivity : ComponentActivity() {
                     com.tdpham.navitvbrowser.util.SiteActivityTracker.recordVisit(applicationContext, url)
                 }
                 val urlStr = url.orEmpty()
+                trustedDashboardByTab[tabId] = isDashboardOrAssetUrl(urlStr)
+                appliedProgressAdBlockTabs.remove(tabId)
                 if (::tabManager.isInitialized) {
                     tabManager.updateTabMetadata(tabId, url = urlStr)
                 }
@@ -1901,7 +2104,6 @@ class MainActivity : ComponentActivity() {
                         toggleGameMode(false)
                     }
                     setGameModeButtonVisible(false)
-                    hasAppliedProgressAdBlock = false
                     updateNavButtonsState()
                 }
 
@@ -1931,7 +2133,10 @@ class MainActivity : ComponentActivity() {
 
                 injectFocusStyle(view)
                 injectGameModeBridge(view)
-                if (AppPreferences.isForceDarkModeEnabled(this@MainActivity) && !isDashboardOrAssetUrl(pageUrlStr)) {
+                if (AppPreferences.isForceDarkModeEnabled(this@MainActivity) &&
+                    !isDashboardOrAssetUrl(pageUrlStr) &&
+                    !WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)
+                ) {
                     injectDarkMode(view)
                 } else {
                     view?.evaluateJavascript(darkModeScript(false), null)
@@ -1954,8 +2159,10 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val isActive = !::tabManager.isInitialized || tabManager.isTabActive(tabId)
+                val isTrustedFinished = isDashboardOrAssetUrl(pageUrlStr)
+                trustedDashboardByTab[tabId] = isTrustedFinished
                 if (isActive) {
-                    isTrustedDashboardActive = isDashboardOrAssetUrl(pageUrlStr)
+                    isTrustedDashboardActive = isTrustedFinished
                     latestActivePageUrl = if (isTrustedDashboardActive) "" else pageUrlStr
                     latestActivePageTitle = if (isTrustedDashboardActive) {
                         getString(R.string.tabs_default_title)
@@ -2030,12 +2237,26 @@ class MainActivity : ComponentActivity() {
                     return false
                 }
                 val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
-                val tempWebView = WebView(this@MainActivity)
+                while (activePopupWebViews.size >= MAX_POPUP_WEBVIEWS) {
+                    val oldest = activePopupWebViews.firstOrNull() ?: break
+                    activePopupWebViews.remove(oldest)
+                    try {
+                        oldest.stopLoading()
+                        oldest.webViewClient = WebViewClient()
+                        oldest.destroy()
+                    } catch (_: Exception) {}
+                }
+                val tempWebView = WebView(this@MainActivity).apply {
+                    settings.mediaPlaybackRequiresUserGesture = true
+                }
                 activePopupWebViews.add(tempWebView)
                 var destroyed = false
+                var timeoutRunnable: Runnable? = null
                 fun cleanupTempWebView() {
                     if (destroyed) return
                     destroyed = true
+                    timeoutRunnable?.let { handler.removeCallbacks(it) }
+                    timeoutRunnable = null
                     activePopupWebViews.remove(tempWebView)
                     try {
                         tempWebView.stopLoading()
@@ -2044,7 +2265,9 @@ class MainActivity : ComponentActivity() {
                     } catch (_: Exception) {}
                 }
                 // Guarantee cleanup even if the popup fails to trigger a top-level redirect
-                handler.postDelayed({ cleanupTempWebView() }, 5000L)
+                val cleanupTask = Runnable { cleanupTempWebView() }
+                timeoutRunnable = cleanupTask
+                handler.postDelayed(cleanupTask, 5000L)
 
                 tempWebView.webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(popupView: WebView?, request: WebResourceRequest?): Boolean {
@@ -2109,17 +2332,7 @@ class MainActivity : ComponentActivity() {
             }
 
             override fun onHideCustomView() {
-                if (customView == null) return
-                customViewContainer.removeView(customView)
-                customView = null
-                customViewContainer.visibility = View.GONE
-                toolbarScroll.visibility = if (isFullscreenMode) View.GONE else View.VISIBLE
-                webViewContainer.visibility = View.VISIBLE
-                customViewCallback?.onCustomViewHidden()
-                customViewCallback = null
-                if (::virtualCursor.isInitialized) {
-                    virtualCursor.showIfEnabled()
-                }
+                exitFullscreenCustomView()
             }
 
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
@@ -2130,16 +2343,15 @@ class MainActivity : ComponentActivity() {
                     updateNavButtonsState()
                 }
 
-                if (!hasAppliedProgressAdBlock && newProgress >= 30 &&
+                if (newProgress >= 30 &&
+                    appliedProgressAdBlockTabs.add(tabId) &&
                     AppPreferences.isBlockEmbeddedAdsEnabled(this@MainActivity) &&
                     !EmbeddedAdBlocker.isHostAllowlisted(pageHostByTab[tabId])
                 ) {
-                    if (isActive) hasAppliedProgressAdBlock = true
                     view?.let { EmbeddedAdBlocker.applyDomCleanup(it) }
                 }
             }
         }
-        mainWebChromeClient = chromeClient
         targetWebView.webChromeClient = chromeClient
 
         targetWebView.setDownloadListener { url, userAgent, contentDisposition, mimetype, _ ->
@@ -2160,17 +2372,24 @@ class MainActivity : ComponentActivity() {
                     setDescription(getString(R.string.app_name))
                     setTitle(fileName)
                     setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                    setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, fileName)
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                        setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, fileName)
+                    } else {
+                        setDestinationInExternalFilesDir(this@MainActivity, android.os.Environment.DIRECTORY_DOWNLOADS, fileName)
+                    }
                 }
                 val dm = getSystemService(Context.DOWNLOAD_SERVICE) as android.app.DownloadManager
                 val downloadId = dm.enqueue(request)
-                DownloadTracker.recordDownload(
-                    context = applicationContext,
-                    id = downloadId,
-                    title = fileName,
-                    url = url,
-                    mimeType = mimetype
-                )
+                if (!isPrivateModeActive) {
+                    DownloadTracker.recordDownload(
+                        context = applicationContext,
+                        id = downloadId,
+                        title = fileName,
+                        url = url,
+                        mimeType = mimetype
+                    )
+                    refreshActiveDownloadsCountAsync()
+                }
                 Toast.makeText(this@MainActivity, getString(R.string.downloads_started_toast, fileName), Toast.LENGTH_SHORT).show()
                 FirebaseInitializer.logEvent("download_started", mapOf("mime" to (mimetype ?: "unknown")))
             } catch (_: Exception) {
@@ -2248,8 +2467,10 @@ class MainActivity : ComponentActivity() {
             Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
             if (added) {
                 refreshQuickMenuIfVisible()
-                BookmarkSyncManager.pushBookmark(this@MainActivity, BookmarkEntity(title = title, url = url))
-                EngagementHelper.recordBookmarkAdded(this@MainActivity)
+                launch(Dispatchers.IO) {
+                    BookmarkSyncManager.pushBookmark(applicationContext, BookmarkEntity(title = title, url = url))
+                }
+                EngagementHelper.recordBookmarkAdded(applicationContext)
                 handleCoreOperationCompleted()
                 FirebaseInitializer.logEvent("bookmark_added", mapOf("host" to UrlUtils.hostOf(url)))
             }
@@ -2554,7 +2775,7 @@ class MainActivity : ComponentActivity() {
         ttsHelper?.stop()
         FirebaseInitializer.logEvent("sleep_timer_expired")
         Toast.makeText(applicationContext, R.string.sleep_timer_expired_toast, Toast.LENGTH_LONG).show()
-        finish()
+        finishSafely()
     }
 
     private fun updateMouseModeButtonUi(enabled: Boolean) {
@@ -2651,6 +2872,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun toggleGameMode(enabled: Boolean? = null) {
+        if (!::virtualCursor.isInitialized) return
         val target = enabled ?: !isGameModeActive
         if (isGameModeActive == target) return
         isGameModeActive = target
@@ -2815,7 +3037,7 @@ class MainActivity : ComponentActivity() {
                     return
                 }
                 if (customView != null) {
-                    mainWebChromeClient?.onHideCustomView()
+                    exitFullscreenCustomView()
                     return
                 }
                 if (isFullscreenMode) {
@@ -2850,7 +3072,7 @@ class MainActivity : ComponentActivity() {
                     Toast.makeText(this@MainActivity, getString(R.string.nav_returning_home), Toast.LENGTH_SHORT).show()
                     return
                 }
-                finish()
+                finishSafely()
             }
         })
     }
@@ -2953,7 +3175,7 @@ class MainActivity : ComponentActivity() {
             if (!style) {
                 style = document.createElement('style');
                 style.id = '__tvnav_dark_style__';
-                style.innerHTML = 'html, body { background-color: #121212 !important; color: #e6e6e6 !important; } * { border-color: #2e2e2e !important; } p, span, h1, h2, h3, h4, h5, h6, li, td, th { color: #e6e6e6 !important; } a { color: #82b1ff !important; } input, textarea, select { background: #242424 !important; color: #ffffff !important; } img, video { filter: brightness(0.88) contrast(1.05) !important; }';
+                style.innerHTML = 'html, body { background-color: #121212 !important; color: #e6e6e6 !important; } p, span, h1, h2, h3, h4, h5, h6, li, td, th { color: #e6e6e6 !important; } a { color: #82b1ff !important; } input, textarea, select { background: #242424 !important; color: #ffffff !important; }';
                 (document.head || document.documentElement).appendChild(style);
             }
         })();
@@ -3216,7 +3438,9 @@ class MainActivity : ComponentActivity() {
         }
 
         val currentUrl = targetWebView.url.orEmpty()
-        if (!isDashboardOrAssetUrl(currentUrl)) {
+        if (!isDashboardOrAssetUrl(currentUrl) &&
+            !WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)
+        ) {
             targetWebView.evaluateJavascript(darkModeScript(enabled), null)
         } else {
             targetWebView.evaluateJavascript(darkModeScript(false), null)
@@ -3492,22 +3716,24 @@ class MainActivity : ComponentActivity() {
     private fun injectInputFocusListeners(view: WebView?) {
         val js = """
             (function() {
-                function addFocusListeners() {
-                    var inputs = document.querySelectorAll('input, textarea, [contenteditable]');
-                    for (var i = 0; i < inputs.length; i++) {
-                        var input = inputs[i];
-                        if (!input.dataset.hasTvnavListeners) {
-                            input.dataset.hasTvnavListeners = 'true';
-                            input.addEventListener('focus', function() {
-                                if (window.AndroidApp) window.AndroidApp.onInputFocused();
-                            });
-                            input.addEventListener('blur', function() {
-                                if (window.AndroidApp) window.AndroidApp.onInputBlurred();
-                            });
-                        }
+                if (!window.__tvnavFocusDelegated) {
+                    window.__tvnavFocusDelegated = true;
+                    function isEditable(el) {
+                        if (!el || !el.tagName) return false;
+                        var tag = el.tagName.toUpperCase();
+                        return tag === 'INPUT' || tag === 'TEXTAREA' || !!el.isContentEditable;
                     }
+                    document.addEventListener('focusin', function(e) {
+                        if (isEditable(e.target) && window.AndroidApp) {
+                            window.AndroidApp.onInputFocused();
+                        }
+                    }, true);
+                    document.addEventListener('focusout', function(e) {
+                        if (isEditable(e.target) && window.AndroidApp) {
+                            window.AndroidApp.onInputBlurred();
+                        }
+                    }, true);
                 }
-                addFocusListeners();
                 if (!window.__tvnavMagnetBound) {
                     window.__tvnavMagnetBound = true;
                     window.__tvnavLastHover = null;
@@ -3521,21 +3747,6 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }, { passive: true });
-                }
-                if (window.MutationObserver && !window.__tvnavFocusObserverAttached) {
-                    var root = document.body || document.documentElement;
-                    if (root) {
-                        window.__tvnavFocusObserverAttached = true;
-                        var pendingFocusTimer = null;
-                        var observer = new MutationObserver(function() {
-                            if (pendingFocusTimer) return;
-                            pendingFocusTimer = setTimeout(function() {
-                                pendingFocusTimer = null;
-                                addFocusListeners();
-                            }, 400);
-                        });
-                        observer.observe(root, { childList: true, subtree: true });
-                    }
                 }
             })();
         """.trimIndent()
@@ -3574,11 +3785,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    inner class WebAppInterface {
+    inner class WebAppInterface(
+        private val ownerWebView: WebView,
+        private val ownerTabId: String
+    ) {
+        private fun isOwnerTrusted(): Boolean = trustedDashboardByTab[ownerTabId] == true
+
         @android.webkit.JavascriptInterface
         fun onInputFocused() {
             runOnUiThread {
-                if (!isFinishing && !isDestroyed) {
+                if (!isFinishing && !isDestroyed && hasActiveWebView() && ownerWebView === webView) {
                     isWebViewInputFocused = true
                 }
             }
@@ -3587,7 +3803,7 @@ class MainActivity : ComponentActivity() {
         @android.webkit.JavascriptInterface
         fun onInputBlurred() {
             runOnUiThread {
-                if (!isFinishing && !isDestroyed) {
+                if (!isFinishing && !isDestroyed && hasActiveWebView() && ownerWebView === webView) {
                     isWebViewInputFocused = false
                 }
             }
@@ -3600,16 +3816,24 @@ class MainActivity : ComponentActivity() {
 
         @android.webkit.JavascriptInterface
         fun getSuggestionsJson(): String {
-            return com.tdpham.navitvbrowser.data.PortalSuggestionsManager.getSuggestionsJson(this@MainActivity)
+            return if (isOwnerTrusted()) {
+                com.tdpham.navitvbrowser.data.PortalSuggestionsManager.getSuggestionsJson(this@MainActivity)
+            } else {
+                "[]"
+            }
         }
 
         /**
          * The bridge is registered for every page, so any website could call the navigation methods.
-         * Only the bundled dashboard (loaded from app assets) is allowed to trigger them.
+         * Only the bundled dashboard (loaded from app assets) in the owning active WebView is allowed to trigger them.
          */
         private fun runIfTrustedPage(action: () -> Unit) {
             runOnUiThread {
-                if (!isFinishing && !isDestroyed && webView.url.orEmpty().startsWith(TRUSTED_ASSET_PREFIX)) {
+                if (!isFinishing && !isDestroyed &&
+                    hasActiveWebView() &&
+                    ownerWebView === webView &&
+                    ownerWebView.url.orEmpty().startsWith(TRUSTED_ASSET_PREFIX)
+                ) {
                     action()
                 }
             }
@@ -3646,7 +3870,7 @@ class MainActivity : ComponentActivity() {
         @android.webkit.JavascriptInterface
         fun onInteractiveHover(hovering: Boolean) {
             runOnUiThread {
-                if (!isFinishing && !isDestroyed && ::virtualCursor.isInitialized) {
+                if (!isFinishing && !isDestroyed && hasActiveWebView() && ownerWebView === webView && ::virtualCursor.isInitialized) {
                     virtualCursor.setHoveringInteractive(hovering)
                 }
             }
@@ -3661,11 +3885,12 @@ class MainActivity : ComponentActivity() {
 
         @android.webkit.JavascriptInterface
         fun getPersonalDashboardJson(): String {
-            return if (isTrustedDashboardActive) cachedPersonalDashboardJson else "{}"
+            return if (isOwnerTrusted()) cachedPersonalDashboardJson else "{}"
         }
 
         @android.webkit.JavascriptInterface
         fun getDashboardLabelsJson(): String {
+            if (!isOwnerTrusted()) return "{}"
             return DashboardPersonalizer.buildLabelsJson(
                 mapOf(
                     "quickSearch" to getString(R.string.dashboard_quick_search_label),

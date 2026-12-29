@@ -221,6 +221,15 @@ class BrowserTabManager(
             val activeId = model.activeTabId
             val existing = activeId?.let { liveWebViews[it] }
             if (existing != null) return existing
+            val activeRecord = model.getActiveTab()
+            if (activeRecord != null) {
+                val webView = getOrCreateWebView(activeRecord)
+                showOnlyWebView(activeRecord.id)
+                webView.onResume()
+                evictExcessWarmTabs()
+                onActiveWebViewChanged(webView, activeRecord)
+                return webView
+            }
             // Guarantee an active tab always exists
             val fallback = openNewTab(defaultHomepageProvider(), activate = true)
             return liveWebViews[fallback?.id] ?: liveWebViews.values.first()
@@ -265,7 +274,8 @@ class BrowserTabManager(
             activate = activate
         ) ?: return null
 
-        if (activate) {
+        val becameActive = activate || previousActiveId == null
+        if (becameActive) {
             pauseBackgroundTab(previousActiveId)
             val webView = getOrCreateWebView(record)
             showOnlyWebView(record.id)
@@ -325,9 +335,15 @@ class BrowserTabManager(
         val currentActiveId = model.activeTabId
         if (currentActiveId == tabId) {
             val active = model.getActiveTab() ?: return false
+            val wasWarm = liveWebViews.containsKey(active.id)
             val wv = getOrCreateWebView(active)
             showOnlyWebView(active.id)
             wv.onResume()
+            if (!wasWarm) {
+                evictExcessWarmTabs()
+                onActiveWebViewChanged(wv, active)
+                notifyTabsChanged()
+            }
             return true
         }
 
@@ -369,10 +385,20 @@ class BrowserTabManager(
 
     fun closeOtherTabs(keepId: String = model.activeTabId.orEmpty()): Int {
         if (keepId.isBlank()) return 0
+        val previousActiveId = model.activeTabId
         val removedIds = model.closeOtherTabs(keepId)
         removedIds.forEach { id ->
             destroyTabWebView(id)
             savedStates.remove(id)
+        }
+        val needsHydration = removedIds.isNotEmpty() || liveWebViews[keepId] == null || previousActiveId != keepId
+        if (needsHydration && (previousActiveId != keepId || liveWebViews[keepId] == null)) {
+            model.getActiveTab()?.let { kept ->
+                val webView = getOrCreateWebView(kept)
+                showOnlyWebView(kept.id)
+                webView.onResume()
+                onActiveWebViewChanged(webView, kept)
+            }
         }
         if (removedIds.isNotEmpty()) {
             notifyTabsChanged()
@@ -459,7 +485,7 @@ class BrowserTabManager(
 
         val saved = savedStates.remove(record.id)
         val restored = if (saved != null) {
-            runCatching { webView.restoreState(saved) != null }.getOrDefault(false)
+            runCatching { (webView.restoreState(saved)?.size ?: 0) > 0 }.getOrDefault(false)
         } else {
             false
         }
@@ -493,8 +519,8 @@ class BrowserTabManager(
     private fun hibernateTab(tabId: String) {
         val webView = liveWebViews[tabId] ?: return
         val bundle = Bundle()
-        runCatching { webView.saveState(bundle) }
-        if (!bundle.isEmpty) {
+        val savedList = runCatching { webView.saveState(bundle) }.getOrNull()
+        if (savedList != null && savedList.size > 0 && !bundle.isEmpty) {
             savedStates[tabId] = bundle
         }
         destroyTabWebView(tabId)

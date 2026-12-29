@@ -140,7 +140,7 @@
     <string name="read_later_open_online">فتح في المتصفح</string>
     <string name="read_later_reading_mode">وضع القراءة دون اتصال</string>
     <string name="read_later_confirm_delete">حذف المادة</string>
-    <string name="read_later_delete_msg">هل أنت متأكد أنك تريد إزالة \"%1$s\" من "القراءة لاحقًا"؟</string>
+    <string name="read_later_delete_msg">هل أنت متأكد أنك تريد إزالة \"%1$s\" من \"القراءة لاحقًا\"؟</string>
     <string name="nav_home">بيت</string>
     <string name="memory_warning_low_ram">تحسين الذاكرة المنخفضة: تم قطع ذاكرة التخزين المؤقت لـ WebView</string>
     <string name="chip_icon">شريحة المرجعية</string>

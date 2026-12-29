@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import com.tdpham.navitvbrowser.R
@@ -91,9 +92,11 @@ class QuickMenuController(
     private val drawer: View = overlay.findViewById(R.id.quickMenuDrawer)
     private val tvTitle: TextView = overlay.findViewById(R.id.tvQuickMenuTitle)
     private val btnClose: ImageButton = overlay.findViewById(R.id.btnCloseQuickMenu)
+    private val scrollView: ScrollView = overlay.findViewById(R.id.quickMenuScroll)
     private val itemsContainer: LinearLayout = overlay.findViewById(R.id.quickMenuItemsContainer)
 
     private var lastState: MenuState? = null
+    var onVisibilityChanged: (() -> Unit)? = null
 
     val isVisible: Boolean
         get() = overlay.visibility == View.VISIBLE
@@ -111,6 +114,7 @@ class QuickMenuController(
         applyTheme()
 
         overlay.visibility = View.VISIBLE
+        onVisibilityChanged?.invoke()
         drawer.animate().cancel()
         val slideDistance = 360f * context.resources.displayMetrics.density
         drawer.translationX = slideDistance
@@ -125,9 +129,67 @@ class QuickMenuController(
     }
 
     fun refreshState(state: MenuState) {
+        if (state == lastState) return
         lastState = state
         if (isVisible) {
+            val hadFocus = overlay.hasFocus()
+            val closeHadFocus = btnClose.hasFocus()
+            val focusedIndex = if (hadFocus && !closeHadFocus) {
+                var idx = -1
+                for (i in 0 until itemsContainer.childCount) {
+                    if (itemsContainer.getChildAt(i).hasFocus()) {
+                        idx = i
+                        break
+                    }
+                }
+                idx
+            } else -1
+            val savedScrollY = scrollView.scrollY
+
             renderItems(state)
+
+            scrollView.post {
+                scrollView.scrollTo(0, savedScrollY)
+            }
+            if (hadFocus) {
+                if (closeHadFocus) {
+                    btnClose.requestFocus()
+                } else if (focusedIndex >= 0 && itemsContainer.childCount > 0) {
+                    val targetIdx = focusedIndex.coerceIn(0, itemsContainer.childCount - 1)
+                    val target = itemsContainer.getChildAt(targetIdx)
+                    if (target.isFocusable && target.isEnabled) {
+                        target.requestFocus()
+                    } else {
+                        // Search outward for nearest focusable enabled row
+                        var restored = false
+                        var offset = 1
+                        while (targetIdx - offset >= 0 || targetIdx + offset < itemsContainer.childCount) {
+                            val down = targetIdx + offset
+                            if (down < itemsContainer.childCount) {
+                                val v = itemsContainer.getChildAt(down)
+                                if (v.isFocusable && v.isEnabled) {
+                                    v.requestFocus()
+                                    restored = true
+                                    break
+                                }
+                            }
+                            val up = targetIdx - offset
+                            if (up >= 0) {
+                                val v = itemsContainer.getChildAt(up)
+                                if (v.isFocusable && v.isEnabled) {
+                                    v.requestFocus()
+                                    restored = true
+                                    break
+                                }
+                            }
+                            offset++
+                        }
+                        if (!restored) focusFirstEnabledRow()
+                    }
+                } else {
+                    focusFirstEnabledRow()
+                }
+            }
         }
     }
 
@@ -143,6 +205,7 @@ class QuickMenuController(
                 overlay.visibility = View.GONE
                 drawer.translationX = 0f
                 drawer.alpha = 1f
+                onVisibilityChanged?.invoke()
                 if (invokeDismissCallback) callbacks.onDismissed()
             }
             .start()

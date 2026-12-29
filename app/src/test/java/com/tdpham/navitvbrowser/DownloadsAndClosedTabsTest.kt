@@ -60,4 +60,9 @@ class DownloadsAndClosedTabsTest {
         assertEquals("*/*", DownloadFormatHelper.normalizeMimeType(null))
         assertEquals("application/pdf", DownloadFormatHelper.normalizeMimeType(" application/pdf "))
     }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun closedTabStack_rejectsNonPositiveMaxSize() {
+        ClosedTabStack(maxSize = 0)
+    }
 }

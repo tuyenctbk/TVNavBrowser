@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -23,6 +22,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.tdpham.navitvbrowser.ui.FocusAnimationHelper
 import com.tdpham.navitvbrowser.ui.ThemeHelper
+import com.tdpham.navitvbrowser.ui.applySmoothOpenTransition
+import com.tdpham.navitvbrowser.ui.dismissSafely
+import com.tdpham.navitvbrowser.ui.finishSafely
 import com.tdpham.navitvbrowser.util.DownloadFormatHelper
 import com.tdpham.navitvbrowser.util.DownloadTracker
 import com.tdpham.navitvbrowser.util.FirebaseInitializer
@@ -63,12 +65,7 @@ class DownloadsActivity : ComponentActivity() {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_downloads)
-        if (Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.fade_in, android.R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-        }
+        applySmoothOpenTransition()
 
         ThemeHelper.applyActivityThemeView(this, findViewById(android.R.id.content))
         FirebaseInitializer.logEvent("downloads_screen_opened")
@@ -82,13 +79,14 @@ class DownloadsActivity : ComponentActivity() {
         btnBack.setBackgroundResource(ThemeHelper.getToolbarButtonBackground(this))
         btnBack.imageTintList = ColorStateList.valueOf(ThemeHelper.getTextPrimaryColor(this))
         FocusAnimationHelper.applyAll(btnBack, btnClearAll)
-        btnBack.setOnClickListener { finish() }
+        btnBack.setOnClickListener { finishSafely() }
 
         btnClearAll.setOnClickListener {
             AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
                 .setTitle(R.string.downloads_clear_all)
                 .setMessage(R.string.downloads_clear_all_confirm)
-                .setPositiveButton(android.R.string.ok) { _, _ ->
+                .setPositiveButton(android.R.string.ok) { dialog, _ ->
+                    (dialog as? AlertDialog)?.dismissSafely()
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) {
                             val tracked = DownloadTracker.getTrackedDownloads(applicationContext)
@@ -99,11 +97,14 @@ class DownloadsActivity : ComponentActivity() {
                             }
                             DownloadTracker.clearAll(applicationContext)
                         }
-                        Toast.makeText(this@DownloadsActivity, R.string.downloads_cleared, Toast.LENGTH_SHORT).show()
+                        if (isFinishing || isDestroyed) return@launch
+                        Toast.makeText(applicationContext, R.string.downloads_cleared, Toast.LENGTH_SHORT).show()
                         refreshList()
                     }
                 }
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    (dialog as? AlertDialog)?.dismissSafely()
+                }
                 .show()
         }
 
@@ -120,16 +121,6 @@ class DownloadsActivity : ComponentActivity() {
         }
     }
 
-    override fun finish() {
-        super.finish()
-        if (Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.fade_in, android.R.anim.fade_out)
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
-        }
-    }
-
     private suspend fun refreshList(): List<DownloadRowState> {
         val rows = withContext(Dispatchers.IO) { loadDownloadStates() }
         renderRows(rows)
@@ -143,8 +134,10 @@ class DownloadsActivity : ComponentActivity() {
         val ids = tracked.map { it.id }.toLongArray()
         val liveById = HashMap<Long, DownloadRowState>()
 
+        var querySucceeded = false
         runCatching {
             downloadManager.query(DownloadManager.Query().setFilterById(*ids))?.use { cursor ->
+                querySucceeded = true
                 val idCol = cursor.getColumnIndex(DownloadManager.COLUMN_ID)
                 val statusCol = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
                 val downCol = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
@@ -174,11 +167,26 @@ class DownloadsActivity : ComponentActivity() {
             }
         }
 
-        // Prune IDs removed externally from the system DownloadManager
-        val staleIds = tracked.map { it.id }.filterNot { liveById.containsKey(it) }
-        staleIds.forEach { DownloadTracker.removeDownloadId(applicationContext, it) }
+        // Prune IDs removed externally from the system DownloadManager only after a valid query
+        if (querySucceeded) {
+            val staleIds = tracked.map { it.id }.filterNot { liveById.containsKey(it) }
+            staleIds.forEach { DownloadTracker.removeDownloadId(applicationContext, it) }
+        }
 
-        return tracked.mapNotNull { liveById[it.id] }
+        return if (querySucceeded) {
+            tracked.mapNotNull { liveById[it.id] }
+        } else {
+            tracked.map { entry ->
+                DownloadRowState(
+                    entry = entry,
+                    status = DownloadManager.STATUS_PAUSED,
+                    downloadedBytes = 0L,
+                    totalBytes = -1L,
+                    displayTitle = entry.title,
+                    mimeType = entry.mimeType
+                )
+            }
+        }
     }
 
     private fun renderRows(rows: List<DownloadRowState>) {
@@ -187,6 +195,11 @@ class DownloadsActivity : ComponentActivity() {
             child.hasFocus() || child.findFocus() != null
         } ?: -1
         val hadRowFocus = focusedIndex >= 0
+        val focusedChildId = if (hadRowFocus) {
+            container.getChildAt(focusedIndex)?.findFocus()?.id ?: R.id.downloadRowContent
+        } else {
+            R.id.downloadRowContent
+        }
 
         container.removeAllViews()
         emptyView.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
@@ -277,7 +290,10 @@ class DownloadsActivity : ComponentActivity() {
 
         if (rows.isNotEmpty() && (!hasRenderedOnce || hadRowFocus)) {
             val targetIdx = if (focusedIndex >= 0) focusedIndex.coerceIn(0, container.childCount - 1) else 0
-            container.getChildAt(targetIdx)?.findViewById<View>(R.id.downloadRowContent)?.requestFocus()
+            val targetChild = container.getChildAt(targetIdx)
+            val restoreId = if (focusedChildId == R.id.btnDeleteDownload) R.id.btnDeleteDownload else R.id.downloadRowContent
+            targetChild?.findViewById<View>(restoreId)?.requestFocus()
+                ?: targetChild?.findViewById<View>(R.id.downloadRowContent)?.requestFocus()
         }
         hasRenderedOnce = true
     }
@@ -309,17 +325,21 @@ class DownloadsActivity : ComponentActivity() {
         AlertDialog.Builder(this, ThemeHelper.getDialogTheme(this))
             .setTitle(R.string.downloads_delete_action)
             .setMessage(getString(R.string.downloads_delete_confirm, rowState.displayTitle))
-            .setPositiveButton(android.R.string.ok) { _, _ ->
+            .setPositiveButton(android.R.string.ok) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
                         runCatching { downloadManager.remove(rowState.entry.id) }
                         DownloadTracker.removeDownloadId(applicationContext, rowState.entry.id)
                     }
-                    Toast.makeText(this@DownloadsActivity, R.string.downloads_deleted, Toast.LENGTH_SHORT).show()
+                    if (isFinishing || isDestroyed) return@launch
+                    Toast.makeText(applicationContext, R.string.downloads_deleted, Toast.LENGTH_SHORT).show()
                     refreshList()
                 }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                (dialog as? AlertDialog)?.dismissSafely()
+            }
             .show()
     }
 }

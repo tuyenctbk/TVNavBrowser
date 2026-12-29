@@ -38,6 +38,7 @@ class VirtualCursorController(
 
     fun setTargetWebView(target: WebView) {
         if (webView === target) return
+        cancelPendingClick()
         webView = target
         setHoveringInteractive(false)
     }

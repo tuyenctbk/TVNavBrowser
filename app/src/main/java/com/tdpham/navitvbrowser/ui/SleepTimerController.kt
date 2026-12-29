@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import com.tdpham.navitvbrowser.R
+import java.util.Locale
 import kotlin.math.ceil
 
 /**
@@ -33,9 +34,9 @@ object SleepTimerMath {
         val minutes = (totalSeconds % 3600L) / 60L
         val seconds = totalSeconds % 60L
         return if (hours > 0L) {
-            String.format("%d:%02d:%02d", hours, minutes, seconds)
+            String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
         } else {
-            String.format("%02d:%02d", minutes, seconds)
+            String.format(Locale.US, "%02d:%02d", minutes, seconds)
         }
     }
 
@@ -70,6 +71,7 @@ class SleepTimerController(
     private val handler = Handler(Looper.getMainLooper())
     private var deadlineElapsedMs: Long = 0L
     private var isRunning: Boolean = false
+    private var lastBadgeText: String? = null
 
     val isActive: Boolean
         get() = isRunning && getRemainingMs() > 0L
@@ -81,13 +83,18 @@ class SleepTimerController(
             if (remaining <= 0L) {
                 isRunning = false
                 deadlineElapsedMs = 0L
+                lastBadgeText = null
                 banner.visibility = View.GONE
                 onStateChanged()
                 onTimerExpired()
                 return
             }
             updateBannerUi(remaining)
-            onStateChanged()
+            val currentBadge = getBadgeText()
+            if (currentBadge != lastBadgeText) {
+                lastBadgeText = currentBadge
+                onStateChanged()
+            }
             handler.postDelayed(this, 1000L)
         }
     }
@@ -132,12 +139,13 @@ class SleepTimerController(
         val clampedMs = SleepTimerMath.addMinutes(0L, minutes)
         deadlineElapsedMs = SystemClock.elapsedRealtime() + clampedMs
         isRunning = true
+        lastBadgeText = getBadgeText()
         banner.animate().cancel()
         if (banner.visibility != View.VISIBLE) {
             banner.alpha = 0f
             banner.visibility = View.VISIBLE
-            banner.animate().alpha(1f).setDuration(180L).start()
         }
+        banner.animate().alpha(1f).setDuration(180L).start()
         updateBannerUi(clampedMs)
         handler.removeCallbacks(tickRunnable)
         handler.postDelayed(tickRunnable, 1000L)
@@ -151,6 +159,7 @@ class SleepTimerController(
         }
         val nextRemaining = SleepTimerMath.addMinutes(getRemainingMs(), extraMinutes)
         deadlineElapsedMs = SystemClock.elapsedRealtime() + nextRemaining
+        lastBadgeText = getBadgeText()
         updateBannerUi(nextRemaining)
         onStateChanged()
     }
@@ -159,6 +168,7 @@ class SleepTimerController(
         val wasRunning = isRunning
         isRunning = false
         deadlineElapsedMs = 0L
+        lastBadgeText = null
         handler.removeCallbacks(tickRunnable)
         banner.animate().cancel()
         if (banner.visibility == View.VISIBLE) {
@@ -168,6 +178,7 @@ class SleepTimerController(
             }.start()
         } else {
             banner.visibility = View.GONE
+            banner.alpha = 1f
         }
         if (wasRunning && notify) {
             onStateChanged()
@@ -177,6 +188,7 @@ class SleepTimerController(
     fun destroy() {
         isRunning = false
         deadlineElapsedMs = 0L
+        lastBadgeText = null
         handler.removeCallbacks(tickRunnable)
         banner.animate().cancel()
     }

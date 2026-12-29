@@ -144,15 +144,19 @@ object WebMediaKeyController {
                 }
                 if (cmd === 'next_track') {
                     var nextBtn = document.querySelector('.ytp-next-button, button[aria-label*="Next" i], [data-testid*="next" i]');
-                    if (nextBtn) { nextBtn.click(); return 'next'; }
-                    var d2 = isFinite(target.duration) && target.duration > 0 ? target.duration : ((target.currentTime || 0) + 30);
-                    try { target.currentTime = Math.min(d2, (target.currentTime || 0) + 30); } catch (e) {}
+                    if (nextBtn && typeof nextBtn.click === 'function') {
+                        try { nextBtn.click(); return 'next'; } catch (e) {}
+                    }
+                    var d2 = isFinite(target.duration) && target.duration > 0 ? target.duration : ((target.currentTime || 0) + step);
+                    try { target.currentTime = Math.min(d2, (target.currentTime || 0) + step); } catch (e) {}
                     return 'forwarded';
                 }
                 if (cmd === 'previous_track') {
                     var prevBtn = document.querySelector('.ytp-prev-button, button[aria-label*="Previous" i], [data-testid*="prev" i]');
-                    if (prevBtn) { prevBtn.click(); return 'previous'; }
-                    try { target.currentTime = Math.max(0, (target.currentTime || 0) - 30); } catch (e) {}
+                    if (prevBtn && typeof prevBtn.click === 'function') {
+                        try { prevBtn.click(); return 'previous'; } catch (e) {}
+                    }
+                    try { target.currentTime = Math.max(0, (target.currentTime || 0) - step); } catch (e) {}
                     return 'rewound';
                 }
                 return 'no_media';

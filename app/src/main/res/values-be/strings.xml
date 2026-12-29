@@ -128,11 +128,11 @@
     <string name="read_later_title">Чытаць пазней</string>
     <string name="read_later_empty">Няма захаваных артыкулаў для чытання ў аўтаномным рэжыме.</string>
     <string name="read_later_saved">Артыкул захаваны для чытання ў аўтаномным рэжыме</string>
-    <string name="read_later_removed">Артыкул выдалены з "Чытаць пазней".</string>
+    <string name="read_later_removed">Артыкул выдалены з \"Чытаць пазней\".</string>
     <string name="read_later_btn">Чытаць пазней</string>
     <string name="read_later_save_btn">Захаваць па-за сеткай</string>
     <string name="read_later_clear_all">Ачысціць усе артыкулы</string>
-    <string name="read_later_cleared">Чарга "Чытаць пазней" ачышчана</string>
+    <string name="read_later_cleared">Чарга \"Чытаць пазней\" ачышчана</string>
     <string name="read_later_unread">Непрачытанае</string>
     <string name="read_later_read">Прачытайце</string>
     <string name="read_later_mark_read">Пазначыць як прачытанае</string>
@@ -140,7 +140,7 @@
     <string name="read_later_open_online">Адкрыць у браўзеры</string>
     <string name="read_later_reading_mode">Аўтаномны рэжым чытання</string>
     <string name="read_later_confirm_delete">Выдаліць артыкул</string>
-    <string name="read_later_delete_msg">Вы ўпэўнены, што хочаце выдаліць \"%1$s\" з "Чытаць пазней"?</string>
+    <string name="read_later_delete_msg">Вы ўпэўнены, што хочаце выдаліць \"%1$s\" з \"Чытаць пазней\"?</string>
     <string name="nav_home">дадому</string>
     <string name="memory_warning_low_ram">Нізкая аптымізацыя памяці: кэш WebView абрэзаны</string>
     <string name="chip_icon">Фішка закладкі</string>
