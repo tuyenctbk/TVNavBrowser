@@ -26,8 +26,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 36
-        versionCode = 54
-        versionName = "3.10.2"
+        versionCode = 55
+        versionName = "3.10.3"
 
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
