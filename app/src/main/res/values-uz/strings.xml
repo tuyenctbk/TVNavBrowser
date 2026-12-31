@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV da ochildi</string>
     <string name="companion_srv_sent_text">Matn TV sahifasiga yuborildi</string>
     <string name="companion_srv_remote_sent">Masofaviy amal yuborildi</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Yangilanish mavjud</string>
+    <string name="in_app_update_available_desc">Google Play\'da yangiroq versiya tayyor.</string>
+    <string name="in_app_update_btn_update">Hozir yangilash</string>
+    <string name="in_app_update_downloading">Yangilanish yuklab olinmoqda…</string>
+    <string name="in_app_update_downloading_progress">Yangilanish yuklab olinmoqda (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Yangilanish o\'rnatishga tayyor</string>
+    <string name="in_app_update_ready_desc">Yangilanishni yakunlash uchun ilovani qayta ishga tushiring.</string>
+    <string name="in_app_update_btn_restart">Qayta ishga tushirish</string>
+    <string name="in_app_update_btn_dismiss">Yopish</string>
+    <string name="in_app_update_installing">Yangilanish o\'rnatilmoqda…</string>
 </resources>

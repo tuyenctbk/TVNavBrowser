@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV-də açıldı</string>
     <string name="companion_srv_sent_text">Mətn TV səhifəsinə göndərildi</string>
     <string name="companion_srv_remote_sent">Uzaqdan əmr göndərildi</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Yeniləmə mövcuddur</string>
+    <string name="in_app_update_available_desc">Google Play-də daha yeni versiya hazırdır.</string>
+    <string name="in_app_update_btn_update">İndi yenilə</string>
+    <string name="in_app_update_downloading">Yeniləmə endirilir…</string>
+    <string name="in_app_update_downloading_progress">Yeniləmə endirilir (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Yeniləmə quraşdırılmağa hazırdır</string>
+    <string name="in_app_update_ready_desc">Yeniləməni tamamlamaq üçün tətbiqi yenidən başladın.</string>
+    <string name="in_app_update_btn_restart">Yenidən başlat</string>
+    <string name="in_app_update_btn_dismiss">Bağla</string>
+    <string name="in_app_update_installing">Yeniləmə quraşdırılır…</string>
 </resources>

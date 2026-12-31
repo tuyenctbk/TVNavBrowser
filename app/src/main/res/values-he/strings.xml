@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">נפתח בטלוויזיה</string>
     <string name="companion_srv_sent_text">הטקסט נשלח לדף הטלוויזיה</string>
     <string name="companion_srv_remote_sent">פעולה מרוחקת נשלחה</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">עדכון זמין</string>
+    <string name="in_app_update_available_desc">גרסה חדשה יותר זמינה ב-Google Play.</string>
+    <string name="in_app_update_btn_update">עדכן כעת</string>
+    <string name="in_app_update_downloading">מוריד עדכון…</string>
+    <string name="in_app_update_downloading_progress">מוריד עדכון (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">העדכון מוכן להתקנה</string>
+    <string name="in_app_update_ready_desc">הפעל מחדש את האפליקציה כדי להשלים את העדכון.</string>
+    <string name="in_app_update_btn_restart">הפעל מחדש</string>
+    <string name="in_app_update_btn_dismiss">סגור</string>
+    <string name="in_app_update_installing">מתקין עדכון…</string>
 </resources>

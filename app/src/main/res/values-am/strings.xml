@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">በTV ላይ ተከፍቷል</string>
     <string name="companion_srv_sent_text">ጽሑፍ ወደ TV ገጽ ተልኳል</string>
     <string name="companion_srv_remote_sent">የርቀት ተግባር ተልኳል</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">ዝማኔ ይገኛል</string>
+    <string name="in_app_update_available_desc">አዲስ ስሪት በGoogle Play ላይ ዝግጁ ነው።</string>
+    <string name="in_app_update_btn_update">አሁን አዘምን</string>
+    <string name="in_app_update_downloading">ዝማኔ በማውረድ ላይ…</string>
+    <string name="in_app_update_downloading_progress">ዝማኔ በማውረድ ላይ (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">ዝማኔ ለመጫን ዝግጁ ነው</string>
+    <string name="in_app_update_ready_desc">ዝማኔውን ለማጠናቀቅ መተግበሪያውን እንደገና ያስጀምሩ።</string>
+    <string name="in_app_update_btn_restart">እንደገና አስጀምር</string>
+    <string name="in_app_update_btn_dismiss">ዝጋ</string>
+    <string name="in_app_update_installing">ዝማኔ በመጫን ላይ…</string>
 </resources>

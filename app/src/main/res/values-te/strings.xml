@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV లో తెరవబడింది</string>
     <string name="companion_srv_sent_text">TV పేజీకి టెక్స్ట్ పంపబడింది</string>
     <string name="companion_srv_remote_sent">రిమోట్ చర్య పంపబడింది</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">అప్‌డేట్ అందుబాటులో ఉంది</string>
+    <string name="in_app_update_available_desc">Google Play లో కొత్త వెర్షన్ సిద్ధంగా ఉంది.</string>
+    <string name="in_app_update_btn_update">ఇప్పుడే అప్‌డేట్ చేయండి</string>
+    <string name="in_app_update_downloading">అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది…</string>
+    <string name="in_app_update_downloading_progress">అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">అప్‌డేట్ ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది</string>
+    <string name="in_app_update_ready_desc">అప్‌డేట్‌ను పూర్తి చేయడానికి యాప్‌ను రీస్టార్ట్ చేయండి.</string>
+    <string name="in_app_update_btn_restart">రీస్టార్ట్ చేయండి</string>
+    <string name="in_app_update_btn_dismiss">మూసివేయి</string>
+    <string name="in_app_update_installing">అప్‌డేట్ ఇన్‌స్టాల్ అవుతోంది…</string>
 </resources>

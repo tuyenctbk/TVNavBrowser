@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV પર ખુલ્યું</string>
     <string name="companion_srv_sent_text">TV પૃષ્ઠ પર ટેક્સ્ટ મોકલ્યું</string>
     <string name="companion_srv_remote_sent">રિમોટ ક્રિયા મોકલી</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">અપડેટ ઉપલબ્ધ છે</string>
+    <string name="in_app_update_available_desc">Google Play પર એક નવું વર્ઝન તૈયાર છે.</string>
+    <string name="in_app_update_btn_update">હમણાં અપડેટ કરો</string>
+    <string name="in_app_update_downloading">અપડેટ ડાઉનલોડ થઈ રહ્યું છે…</string>
+    <string name="in_app_update_downloading_progress">અપડેટ ડાઉનલોડ થઈ રહ્યું છે (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">અપડેટ ઇન્સ્ટોલ કરવા માટે તૈયાર છે</string>
+    <string name="in_app_update_ready_desc">અપડેટ પૂર્ણ કરવા માટે એપ્લિકેશનને ફરીથી શરૂ કરો.</string>
+    <string name="in_app_update_btn_restart">ફરીથી શરૂ કરો</string>
+    <string name="in_app_update_btn_dismiss">બંધ કરો</string>
+    <string name="in_app_update_installing">અપડેટ ઇન્સ્ટોલ થઈ રહ્યું છે…</string>
 </resources>

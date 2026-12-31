@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">ТВ дээр нээгдлээ</string>
     <string name="companion_srv_sent_text">ТВ хуудас руу текст илгээгдлээ</string>
     <string name="companion_srv_remote_sent">Алсын үйлдэл илгээгдлээ</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Шинэчлэлт байна</string>
+    <string name="in_app_update_available_desc">Google Play дээр шинэ хувилбар бэлэн боллоо.</string>
+    <string name="in_app_update_btn_update">Одоо шинэчлэх</string>
+    <string name="in_app_update_downloading">Шинэчлэлт татаж байна…</string>
+    <string name="in_app_update_downloading_progress">Шинэчлэлт татаж байна (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Шинэчлэлт суулгахад бэлэн</string>
+    <string name="in_app_update_ready_desc">Шинэчлэлтийг дуусгахын тулд аппыг дахин эхлүүлнэ үү.</string>
+    <string name="in_app_update_btn_restart">Дахин эхлүүлэх</string>
+    <string name="in_app_update_btn_dismiss">Хаах</string>
+    <string name="in_app_update_installing">Шинэчлэлт суулгаж байна…</string>
 </resources>

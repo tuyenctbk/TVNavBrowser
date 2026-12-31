@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Отворено на ТВ</string>
     <string name="companion_srv_sent_text">Текстот е испратен до ТВ страницата</string>
     <string name="companion_srv_remote_sent">Далечинското дејство е испратено</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Достапно е ажурирање</string>
+    <string name="in_app_update_available_desc">Понова верзија е подготвена на Google Play.</string>
+    <string name="in_app_update_btn_update">Ажурирај сега</string>
+    <string name="in_app_update_downloading">Се презема ажурирањето…</string>
+    <string name="in_app_update_downloading_progress">Се презема ажурирањето (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ажурирањето е подготвено за инсталација</string>
+    <string name="in_app_update_ready_desc">Рестартирајте ја апликацијата за да го завршите ажурирањето.</string>
+    <string name="in_app_update_btn_restart">Рестартирај</string>
+    <string name="in_app_update_btn_dismiss">Затвори</string>
+    <string name="in_app_update_installing">Се инсталира ажурирањето…</string>
 </resources>

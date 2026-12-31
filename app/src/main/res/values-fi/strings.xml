@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Avattu TV:ssä</string>
     <string name="companion_srv_sent_text">Teksti lähetetty TV-sivulle</string>
     <string name="companion_srv_remote_sent">Etätoiminto lähetetty</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Päivitys saatavilla</string>
+    <string name="in_app_update_available_desc">Uudempi versio on saatavilla Google Play -kaupassa.</string>
+    <string name="in_app_update_btn_update">Päivitä nyt</string>
+    <string name="in_app_update_downloading">Ladataan päivitystä…</string>
+    <string name="in_app_update_downloading_progress">Ladataan päivitystä (%1$d %%)…</string>
+    <string name="in_app_update_ready_title">Päivitys valmis asennettavaksi</string>
+    <string name="in_app_update_ready_desc">Viimeistele päivitys käynnistämällä sovellus uudelleen.</string>
+    <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
+    <string name="in_app_update_btn_dismiss">Sulje</string>
+    <string name="in_app_update_installing">Asennetaan päivitystä…</string>
 </resources>

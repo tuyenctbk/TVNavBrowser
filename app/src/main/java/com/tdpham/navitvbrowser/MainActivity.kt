@@ -1,5 +1,9 @@
 package com.tdpham.navitvbrowser
 
+import androidx.activity.result.contract.ActivityResultContracts
+import com.tdpham.navitvbrowser.update.InAppUpdateController
+import com.tdpham.navitvbrowser.update.InAppUpdateDialogObserver
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -114,6 +118,15 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+    private var inAppUpdateDialogObserver: InAppUpdateDialogObserver? = null
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     companion object {
         const val EXTRA_URL = "extra_url"
@@ -295,6 +308,13 @@ class MainActivity : ComponentActivity() {
         currentAppliedTheme = AppPreferences.getAppTheme(this)
         super.onCreate(savedInstanceState)
 
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateDialogObserver = InAppUpdateDialogObserver(this, inAppUpdateController).also {
+            it.observe()
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         if (!isWebViewPackageAvailable()) {
             Toast.makeText(this, getString(R.string.error_webview_missing), Toast.LENGTH_LONG).show()
             finishSafely()
@@ -910,6 +930,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
         val latestTheme = AppPreferences.getAppTheme(this)
         if (currentAppliedTheme.isNotEmpty() && latestTheme != currentAppliedTheme) {
             currentAppliedTheme = latestTheme
@@ -990,6 +1011,7 @@ class MainActivity : ComponentActivity() {
                 webView.clearCache(true)
             } catch (_: Exception) {}
         }
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
         super.onStop()
     }
 
@@ -1108,6 +1130,8 @@ class MainActivity : ComponentActivity() {
         if (::tabManager.isInitialized) {
             tabManager.destroyAll()
         }
+        inAppUpdateDialogObserver?.dismissDialog()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
         super.onDestroy()
     }
 
@@ -4114,5 +4138,10 @@ class MainActivity : ComponentActivity() {
     private fun handleCoreOperationCompleted() {
         // Silently track completed actions without interrupting browsing with modal milestone dialogs.
         com.tdpham.navitvbrowser.util.DonationManager.recordCoreOperation(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
     }
 }

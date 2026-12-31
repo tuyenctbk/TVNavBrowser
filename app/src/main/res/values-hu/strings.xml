@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Megnyitva a TV-n</string>
     <string name="companion_srv_sent_text">Szöveg elküldve a TV-oldalra</string>
     <string name="companion_srv_remote_sent">Távoli művelet elküldve</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Frissítés érhető el</string>
+    <string name="in_app_update_available_desc">Egy újabb verzió elérhető a Google Play Áruházban.</string>
+    <string name="in_app_update_btn_update">Frissítés most</string>
+    <string name="in_app_update_downloading">Frissítés letöltése…</string>
+    <string name="in_app_update_downloading_progress">Frissítés letöltése (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">A frissítés telepítésre kész</string>
+    <string name="in_app_update_ready_desc">Indítsa újra az alkalmazást a frissítés befejezéséhez.</string>
+    <string name="in_app_update_btn_restart">Újraindítás</string>
+    <string name="in_app_update_btn_dismiss">Bezárás</string>
+    <string name="in_app_update_installing">Frissítés telepítése…</string>
 </resources>

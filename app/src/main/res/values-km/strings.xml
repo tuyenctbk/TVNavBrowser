@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">បានបើកលើ TV</string>
     <string name="companion_srv_sent_text">បានផ្ញើអត្ថបទទៅទំព័រ TV</string>
     <string name="companion_srv_remote_sent">បានផ្ញើសកម្មភាពពីចម្ងាយ</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">មានកំណែអាប់ដេត</string>
+    <string name="in_app_update_available_desc">កំណែថ្មីជាងនេះរួចរាល់នៅលើ Google Play។</string>
+    <string name="in_app_update_btn_update">អាប់ដេតឥឡូវនេះ</string>
+    <string name="in_app_update_downloading">កំពុងទាញយកកំណែអាប់ដេត…</string>
+    <string name="in_app_update_downloading_progress">កំពុងទាញយកកំណែអាប់ដេត (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">កំណែអាប់ដេតរួចរាល់សម្រាប់ដំឡើង</string>
+    <string name="in_app_update_ready_desc">ចាប់ផ្ដើមកម្មវិធីឡើងវិញដើម្បីបញ្ចប់ការអាប់ដេត។</string>
+    <string name="in_app_update_btn_restart">ចាប់ផ្ដើមឡើងវិញ</string>
+    <string name="in_app_update_btn_dismiss">បិទ</string>
+    <string name="in_app_update_installing">កំពុងដំឡើងកំណែអាប់ដេត…</string>
 </resources>

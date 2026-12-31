@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Otvorené v TV</string>
     <string name="companion_srv_sent_text">Text odoslaný na TV stránku</string>
     <string name="companion_srv_remote_sent">Vzdialená akcia odoslaná</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Dostupná aktualizácia</string>
+    <string name="in_app_update_available_desc">Na Google Play je pripravená novšia verzia.</string>
+    <string name="in_app_update_btn_update">Aktualizovať teraz</string>
+    <string name="in_app_update_downloading">Sťahovanie aktualizácie…</string>
+    <string name="in_app_update_downloading_progress">Sťahovanie aktualizácie (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aktualizácia pripravená na inštaláciu</string>
+    <string name="in_app_update_ready_desc">Reštartujte aplikáciu na dokončenie aktualizácie.</string>
+    <string name="in_app_update_btn_restart">Reštartovať</string>
+    <string name="in_app_update_btn_dismiss">Zavrieť</string>
+    <string name="in_app_update_installing">Inštalácia aktualizácie…</string>
 </resources>

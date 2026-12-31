@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Opnað í sjónvarpi</string>
     <string name="companion_srv_sent_text">Texti sendur á sjónvarpssíðu</string>
     <string name="companion_srv_remote_sent">Fjaraðgerð send</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uppfærsla í boði</string>
+    <string name="in_app_update_available_desc">Nýrri útgáfa er tilbúin á Google Play.</string>
+    <string name="in_app_update_btn_update">Uppfæra núna</string>
+    <string name="in_app_update_downloading">Sæki uppfærslu…</string>
+    <string name="in_app_update_downloading_progress">Sæki uppfærslu (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uppfærsla tilbúin til uppsetningar</string>
+    <string name="in_app_update_ready_desc">Endurræstu forritið til að ljúka uppfærslunni.</string>
+    <string name="in_app_update_btn_restart">Endurræsa</string>
+    <string name="in_app_update_btn_dismiss">Loka</string>
+    <string name="in_app_update_installing">Set upp uppfærslu…</string>
 </resources>

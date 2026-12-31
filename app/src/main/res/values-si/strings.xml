@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV හි විවෘත කරන ලදී</string>
     <string name="companion_srv_sent_text">TV පිටුවට පෙළ යවන ලදී</string>
     <string name="companion_srv_remote_sent">දුරස්ථ ක්‍රියාව යවන ලදී</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">යාවත්කාලීනයක් තිබේ</string>
+    <string name="in_app_update_available_desc">නව අනුවාදයක් Google Play හි සූදානම්ව ඇත.</string>
+    <string name="in_app_update_btn_update">දැන් යාවත්කාලීන කරන්න</string>
+    <string name="in_app_update_downloading">යාවත්කාලීනය බාගත වෙමින් පවතී…</string>
+    <string name="in_app_update_downloading_progress">යාවත්කාලීනය බාගත වෙමින් (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">යාවත්කාලීනය ස්ථාපනය කිරීමට සූදානම්</string>
+    <string name="in_app_update_ready_desc">යාවත්කාලීනය සම්පූර්ණ කිරීමට යෙදුම නැවත අරඹන්න.</string>
+    <string name="in_app_update_btn_restart">නැවත අරඹන්න</string>
+    <string name="in_app_update_btn_dismiss">ඉවතලන්න</string>
+    <string name="in_app_update_installing">යාවත්කාලීනය ස්ථාපනය වෙමින් පවතී…</string>
 </resources>

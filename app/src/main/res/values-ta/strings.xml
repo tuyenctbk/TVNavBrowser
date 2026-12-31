@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV இல் திறக்கப்பட்டது</string>
     <string name="companion_srv_sent_text">TV பக்கத்திற்கு உரை அனுப்பப்பட்டது</string>
     <string name="companion_srv_remote_sent">தொலைநிலைச் செயல் அனுப்பப்பட்டது</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">புதுப்பிப்பு கிடைக்கிறது</string>
+    <string name="in_app_update_available_desc">புதிய பதிப்பு Google Play-இல் தயாராக உள்ளது.</string>
+    <string name="in_app_update_btn_update">இப்போது புதுப்பி</string>
+    <string name="in_app_update_downloading">புதுப்பிப்பு பதிவிறக்கப்படுகிறது…</string>
+    <string name="in_app_update_downloading_progress">புதுப்பிப்பு பதிவிறக்கப்படுகிறது (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">புதுப்பிப்பு நிறுவத் தயாராக உள்ளது</string>
+    <string name="in_app_update_ready_desc">புதுப்பிப்பை முடிக்க செயலியை மறுதொடக்கம் செய்யவும்.</string>
+    <string name="in_app_update_btn_restart">மறுதொடக்கம்</string>
+    <string name="in_app_update_btn_dismiss">நிராகரி</string>
+    <string name="in_app_update_installing">புதுப்பிப்பு நிறுவப்படுகிறது…</string>
 </resources>

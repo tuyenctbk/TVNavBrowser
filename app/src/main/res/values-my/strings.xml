@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">TV တွင် ဖွင့်ပြီး</string>
     <string name="companion_srv_sent_text">TV စာမျက်နှာသို့ စာသားပို့ပြီး</string>
     <string name="companion_srv_remote_sent">အဝေးထိန်းလုပ်ဆောင်ချက် ပို့ပြီး</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">အပ်ဒိတ် ရရှိနိုင်ပါပြီ</string>
+    <string name="in_app_update_available_desc">Google Play တွင် ဗားရှင်းအသစ် အဆင်သင့်ရှိပါပြီ။</string>
+    <string name="in_app_update_btn_update">ယခု အပ်ဒိတ်လုပ်မည်</string>
+    <string name="in_app_update_downloading">အပ်ဒိတ် ဒေါင်းလုဒ်လုပ်နေသည်…</string>
+    <string name="in_app_update_downloading_progress">အပ်ဒိတ် ဒေါင်းလုဒ်လုပ်နေသည် (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">အပ်ဒိတ် ထည့်သွင်းရန် အဆင်သင့်ဖြစ်ပြီ</string>
+    <string name="in_app_update_ready_desc">အပ်ဒိတ်ပြီးမြောက်ရန် အက်ပ်ကို ပြန်လည်စတင်ပါ။</string>
+    <string name="in_app_update_btn_restart">ပြန်လည်စတင်မည်</string>
+    <string name="in_app_update_btn_dismiss">ပိတ်မည်</string>
+    <string name="in_app_update_installing">အပ်ဒိတ် ထည့်သွင်းနေသည်…</string>
 </resources>

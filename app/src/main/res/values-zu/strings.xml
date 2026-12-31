@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Kuvulwe ku-TV</string>
     <string name="companion_srv_sent_text">Umbhalo uthunyelwe ekhasini le-TV</string>
     <string name="companion_srv_remote_sent">Isenzo esikude sithunyelwe</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Isibuyekezo siyatholakala</string>
+    <string name="in_app_update_available_desc">Inguqulo entsha isilungile ku-Google Play.</string>
+    <string name="in_app_update_btn_update">Buyekeza Manje</string>
+    <string name="in_app_update_downloading">Ilanda isibuyekezo…</string>
+    <string name="in_app_update_downloading_progress">Ilanda isibuyekezo (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Isibuyekezo silungele ukufakwa</string>
+    <string name="in_app_update_ready_desc">Qala kabusha uhlelo lokusebenza ukuze uqedele isibuyekezo.</string>
+    <string name="in_app_update_btn_restart">Qala kabusha</string>
+    <string name="in_app_update_btn_dismiss">Vala</string>
+    <string name="in_app_update_installing">Ifaka isibuyekezo…</string>
 </resources>

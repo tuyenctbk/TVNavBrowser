@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">در تلویزیون باز شد</string>
     <string name="companion_srv_sent_text">متن به صفحه تلویزیون ارسال شد</string>
     <string name="companion_srv_remote_sent">دستور از راه دور ارسال شد</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">به‌روزرسانی موجود است</string>
+    <string name="in_app_update_available_desc">نسخه جدیدتری در Google Play آماده است.</string>
+    <string name="in_app_update_btn_update">به‌روزرسانی فوری</string>
+    <string name="in_app_update_downloading">در حال دانلود به‌روزرسانی…</string>
+    <string name="in_app_update_downloading_progress">در حال دانلود به‌روزرسانی (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">به‌روزرسانی آماده نصب است</string>
+    <string name="in_app_update_ready_desc">برای تکمیل به‌روزرسانی، برنامه را راه‌اندازی مجدد کنید.</string>
+    <string name="in_app_update_btn_restart">راه‌اندازی مجدد</string>
+    <string name="in_app_update_btn_dismiss">بستن</string>
+    <string name="in_app_update_installing">در حال نصب به‌روزرسانی…</string>
 </resources>

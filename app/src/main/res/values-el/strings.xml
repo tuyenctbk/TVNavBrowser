@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Άνοιξε στην TV</string>
     <string name="companion_srv_sent_text">Το κείμενο στάλθηκε στη σελίδα TV</string>
     <string name="companion_srv_remote_sent">Η απομακρυσμένη ενέργεια στάλθηκε</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="in_app_update_available_desc">Μια νεότερη έκδοση είναι έτοιμη στο Google Play.</string>
+    <string name="in_app_update_btn_update">Ενημέρωση τώρα</string>
+    <string name="in_app_update_downloading">Λήψη ενημέρωσης…</string>
+    <string name="in_app_update_downloading_progress">Λήψη ενημέρωσης (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ενημέρωση έτοιμη για εγκατάσταση</string>
+    <string name="in_app_update_ready_desc">Επανεκκινήστε την εφαρμογή για να ολοκληρωθεί η ενημέρωση.</string>
+    <string name="in_app_update_btn_restart">Επανεκκίνηση</string>
+    <string name="in_app_update_btn_dismiss">Παράβλεψη</string>
+    <string name="in_app_update_installing">Εγκατάσταση ενημέρωσης…</string>
 </resources>

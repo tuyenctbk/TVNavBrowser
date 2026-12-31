@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">ເປີດເທິງ TV ແລ້ວ</string>
     <string name="companion_srv_sent_text">ສົ່ງຂໍ້ຄວາມໄປໜ້າ TV ແລ້ວ</string>
     <string name="companion_srv_remote_sent">ສົ່ງຄຳສັ່ງທາງໄກແລ້ວ</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">ມີການອັບເດດ</string>
+    <string name="in_app_update_available_desc">ມີເວີຊັນໃໝ່ພ້ອມແລ້ວໃນ Google Play.</string>
+    <string name="in_app_update_btn_update">ອັບເດດດຽວນີ້</string>
+    <string name="in_app_update_downloading">ກຳລັງດາວໂຫຼດການອັບເດດ…</string>
+    <string name="in_app_update_downloading_progress">ກຳລັງດາວໂຫຼດການອັບເດດ (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">ການອັບເດດພ້ອມຕິດຕັ້ງແລ້ວ</string>
+    <string name="in_app_update_ready_desc">ຣີສະຕາດແອັບເພື່ອສຳເລັດການອັບເດດ.</string>
+    <string name="in_app_update_btn_restart">ຣີສະຕາດ</string>
+    <string name="in_app_update_btn_dismiss">ປິດ</string>
+    <string name="in_app_update_installing">ກຳລັງຕິດຕັ້ງການອັບເດດ…</string>
 </resources>

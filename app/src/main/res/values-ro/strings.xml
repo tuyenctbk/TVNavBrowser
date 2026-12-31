@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Deschis pe TV</string>
     <string name="companion_srv_sent_text">Text trimis pe pagina TV</string>
     <string name="companion_srv_remote_sent">Acțiune la distanță trimisă</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualizare disponibilă</string>
+    <string name="in_app_update_available_desc">O versiune mai nouă este disponibilă pe Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizează acum</string>
+    <string name="in_app_update_downloading">Se descarcă actualizarea…</string>
+    <string name="in_app_update_downloading_progress">Se descarcă actualizarea (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualizare gata de instalare</string>
+    <string name="in_app_update_ready_desc">Repornește aplicația pentru a finaliza actualizarea.</string>
+    <string name="in_app_update_btn_restart">Repornește</string>
+    <string name="in_app_update_btn_dismiss">Închide</string>
+    <string name="in_app_update_installing">Se instalează actualizarea…</string>
 </resources>

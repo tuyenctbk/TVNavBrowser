@@ -381,4 +381,16 @@
     <string name="companion_srv_opened_on_tv">Åpnet på TV</string>
     <string name="companion_srv_sent_text">Tekst sendt til TV-side</string>
     <string name="companion_srv_remote_sent">Ekstern handling sendt</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Oppdatering tilgjengelig</string>
+    <string name="in_app_update_available_desc">En nyere versjon er klar på Google Play.</string>
+    <string name="in_app_update_btn_update">Oppdater nå</string>
+    <string name="in_app_update_downloading">Laster ned oppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laster ned oppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Oppdatering klar til installering</string>
+    <string name="in_app_update_ready_desc">Start appen på nytt for å fullføre oppdateringen.</string>
+    <string name="in_app_update_btn_restart">Start på nytt</string>
+    <string name="in_app_update_btn_dismiss">Lukk</string>
+    <string name="in_app_update_installing">Installerer oppdatering…</string>
 </resources>
