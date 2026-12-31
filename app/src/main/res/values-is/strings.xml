@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Endurræsa</string>
     <string name="in_app_update_btn_dismiss">Loka</string>
     <string name="in_app_update_installing">Set upp uppfærslu…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Þjórfékrukka</string>
+    <string name="tip_jar_header">Haltu %1$s ókeypis og án auglýsinga</string>
+    <string name="tip_jar_subtitle">Þetta forrit er algjörlega ókeypis og án auglýsinga. Þjórfé er 100%% valfrjálst, unnið örugglega í gegnum Google Play og opnar enga aukaeiginleika.</string>
+    <string name="tip_jar_tier_small_title">Kaffiþjórfé</string>
+    <string name="tip_jar_tier_small_desc">Stutt þökk</string>
+    <string name="tip_jar_tier_medium_title">Hádegismatarþjórfé</string>
+    <string name="tip_jar_tier_medium_desc">Heldur uppfærslum gangandi</string>
+    <string name="tip_jar_tier_large_title">Stuðningsþjórfé</string>
+    <string name="tip_jar_tier_large_desc">Styður nýja eiginleika án auglýsinga</string>
+    <string name="tip_jar_btn_tip">Gefa þjórfé</string>
+    <string name="tip_jar_btn_not_now">Ekki núna</string>
+    <string name="tip_jar_btn_dont_ask">Ekki spyrja aftur</string>
+    <string name="tip_jar_thank_you_title">Takk fyrir!</string>
+    <string name="tip_jar_thank_you_desc">Stuðningur þinn hjálpar til við að halda %1$s ókeypis og án auglýsinga.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing er ekki tiltækt núna. Reyndu aftur síðar.</string>
 </resources>

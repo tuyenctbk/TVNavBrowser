@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">రీస్టార్ట్ చేయండి</string>
     <string name="in_app_update_btn_dismiss">మూసివేయి</string>
     <string name="in_app_update_installing">అప్‌డేట్ ఇన్‌స్టాల్ అవుతోంది…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">టిప్ జార్</string>
+    <string name="tip_jar_header">%1$s ను ఉచితంగా &amp; ప్రకటనలు లేకుండా ఉంచండి</string>
+    <string name="tip_jar_subtitle">ఈ యాప్ పూర్తిగా ఉచితం మరియు ప్రకటనలు లేవు. టిప్స్ 100%% ఐచ్ఛికం, Google Play ద్వారా సురక్షితంగా ప్రాసెస్ చేయబడతాయి మరియు అదనపు ఫీచర్లను అన్‌లాక్ చేయవు.</string>
+    <string name="tip_jar_tier_small_title">కాఫీ టిప్</string>
+    <string name="tip_jar_tier_small_desc">చిన్న ధన్యవాదం</string>
+    <string name="tip_jar_tier_medium_title">లంచ్ టిప్</string>
+    <string name="tip_jar_tier_medium_desc">అప్‌డేట్‌లను కొనసాగిస్తుంది</string>
+    <string name="tip_jar_tier_large_title">సపోర్టర్ టిప్</string>
+    <string name="tip_jar_tier_large_desc">కొత్త ఫీచర్లు &amp; ప్రకటనలు లేకుండా</string>
+    <string name="tip_jar_btn_tip">టిప్ ఇవ్వండి</string>
+    <string name="tip_jar_btn_not_now">ఇప్పుడు కాదు</string>
+    <string name="tip_jar_btn_dont_ask">మళ్ళీ అడగవద్దు</string>
+    <string name="tip_jar_thank_you_title">ధన్యవాదాలు!</string>
+    <string name="tip_jar_thank_you_desc">మీ మద్దతు %1$s ను ఉచితంగా మరియు ప్రకటనలు లేకుండా ఉంచడానికి సహాయపడుతుంది.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ప్రస్తుతం అందుబాటులో లేదు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
 </resources>

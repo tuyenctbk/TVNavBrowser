@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Reiniciar</string>
     <string name="in_app_update_btn_dismiss">Descartar</string>
     <string name="in_app_update_installing">Instalando actualización…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Bote de propinas</string>
+    <string name="tip_jar_header">Mantén %1$s de balde e sen anuncios</string>
+    <string name="tip_jar_subtitle">Esta aplicación é totalmente gratuíta e sen anuncios. As propinas son 100%% opcionais, procésanse de forma segura vía Google Play e non desbloquean funcións adicionais.</string>
+    <string name="tip_jar_tier_small_title">Un café</string>
+    <string name="tip_jar_tier_small_desc">Un agradecemento rápido</string>
+    <string name="tip_jar_tier_medium_title">Un xantar</string>
+    <string name="tip_jar_tier_medium_desc">Mantén as actualizacións</string>
+    <string name="tip_jar_tier_large_title">Propina de apoio</string>
+    <string name="tip_jar_tier_large_desc">Impulsa novas funcións sen anuncios</string>
+    <string name="tip_jar_btn_tip">Deixar propina</string>
+    <string name="tip_jar_btn_not_now">Agora non</string>
+    <string name="tip_jar_btn_dont_ask">Non volver preguntar</string>
+    <string name="tip_jar_thank_you_title">Grazas!</string>
+    <string name="tip_jar_thank_you_desc">O teu apoio axuda a manter %1$s de balde e sen anuncios.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing non está dispoñible agora. Téntao máis tarde.</string>
 </resources>

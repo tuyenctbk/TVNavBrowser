@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Reinicia</string>
     <string name="in_app_update_btn_dismiss">Descarta</string>
     <string name="in_app_update_installing">Instal·lant l\'actualització…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Pot de propines</string>
+    <string name="tip_jar_header">Mantén %1$s gratuïta i sense anuncis</string>
+    <string name="tip_jar_subtitle">Aquesta aplicació és totalment gratuïta i sense anuncis. Les propines són 100%% opcionals, es processen de manera segura via Google Play i no desbloquegen funcions addicionals.</string>
+    <string name="tip_jar_tier_small_title">Propina per un cafè</string>
+    <string name="tip_jar_tier_small_desc">Un agraïment ràpid</string>
+    <string name="tip_jar_tier_medium_title">Propina per dinar</string>
+    <string name="tip_jar_tier_medium_desc">Ajuda a mantenir les actualitzacions</string>
+    <string name="tip_jar_tier_large_title">Propina de suport</string>
+    <string name="tip_jar_tier_large_desc">Impulsa noves funcions sense anuncis</string>
+    <string name="tip_jar_btn_tip">Deixa una propina</string>
+    <string name="tip_jar_btn_not_now">Ara no</string>
+    <string name="tip_jar_btn_dont_ask">No ho tornis a preguntar</string>
+    <string name="tip_jar_thank_you_title">Gràcies!</string>
+    <string name="tip_jar_thank_you_desc">El teu suport ajuda a mantenir %1$s gratuïta i sense anuncis.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing no està disponible ara mateix. Torna-ho a provar més tard.</string>
 </resources>

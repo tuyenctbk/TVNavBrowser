@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">გადატვირთვა</string>
     <string name="in_app_update_btn_dismiss">დახურვა</string>
     <string name="in_app_update_installing">მიმდინარეობს განახლების დაყენება…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">მხარდაჭერის ქილა</string>
+    <string name="tip_jar_header">შეინარჩუნეთ %1$s უფასოდ და რეკლამების გარეშე</string>
+    <string name="tip_jar_subtitle">ეს აპი სრულიად უფასო და რეკლამების გარეშეა. მხარდაჭერა 100%% ნებაყოფლობითია, უსაფრთხოდ მუშავდება Google Play-ით და არ ხსნის დამატებით ფუნქციებს.</string>
+    <string name="tip_jar_tier_small_title">ყავის მხარდაჭერა</string>
+    <string name="tip_jar_tier_small_desc">მოკლე მადლობა</string>
+    <string name="tip_jar_tier_medium_title">ლანჩის მხარდაჭერა</string>
+    <string name="tip_jar_tier_medium_desc">ეხმარება განახლებებს</string>
+    <string name="tip_jar_tier_large_title">მხარდამჭერის წვლილი</string>
+    <string name="tip_jar_tier_large_desc">ახალი ფუნქციებისთვის რეკლამების გარეშე</string>
+    <string name="tip_jar_btn_tip">მხარდაჭერა</string>
+    <string name="tip_jar_btn_not_now">ახლა არა</string>
+    <string name="tip_jar_btn_dont_ask">აღარ მკითხოთ</string>
+    <string name="tip_jar_thank_you_title">გმადლობთ!</string>
+    <string name="tip_jar_thank_you_desc">თქვენი მხარდაჭერა ეხმარება %1$s-ს დარჩეს უფასოდ და რეკლამების გარეშე.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.</string>
 </resources>

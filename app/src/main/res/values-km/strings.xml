@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ចាប់ផ្ដើមឡើងវិញ</string>
     <string name="in_app_update_btn_dismiss">បិទ</string>
     <string name="in_app_update_installing">កំពុងដំឡើងកំណែអាប់ដេត…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ក្រឡឧបត្ថម្ភ</string>
+    <string name="tip_jar_header">រក្សា %1$s ឱ្យឥតគិតថ្លៃ និងគ្មានពាណិជ្ជកម្ម</string>
+    <string name="tip_jar_subtitle">កម្មវិធីនេះឥតគិតថ្លៃទាំងស្រុង និងគ្មានពាណិជ្ជកម្ម។ ការឧបត្ថម្ភគឺស្ម័គ្រចិត្ត 100%% ដំណើរការដោយសុវត្ថិភាពតាម Google Play និងមិនដោះសោមុខងារបន្ថែមទេ។</string>
+    <string name="tip_jar_tier_small_title">កាហ្វេ</string>
+    <string name="tip_jar_tier_small_desc">អរគុណរហ័ស</string>
+    <string name="tip_jar_tier_medium_title">អាហារថ្ងៃត្រង់</string>
+    <string name="tip_jar_tier_medium_desc">ជួយឱ្យមានការអាប់ដេតបន្ត</string>
+    <string name="tip_jar_tier_large_title">អ្នកគាំទ្រ</string>
+    <string name="tip_jar_tier_large_desc">ជំរុញមុខងារថ្មីៗ និងគ្មានពាណិជ្ជកម្ម</string>
+    <string name="tip_jar_btn_tip">ឧបត្ថម្ភ</string>
+    <string name="tip_jar_btn_not_now">មិនមែនពេលនេះទេ</string>
+    <string name="tip_jar_btn_dont_ask">កុំសួរម្តងទៀត</string>
+    <string name="tip_jar_thank_you_title">សូមអរគុណ!</string>
+    <string name="tip_jar_thank_you_desc">ការគាំទ្ររបស់អ្នកជួយរក្សា %1$s ឱ្យឥតគិតថ្លៃ និងគ្មានពាណិជ្ជកម្ម។</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing មិនអាចប្រើបានឥឡូវនេះទេ។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។</string>
 </resources>

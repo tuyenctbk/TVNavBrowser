@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Genstart</string>
     <string name="in_app_update_btn_dismiss">Afvis</string>
     <string name="in_app_update_installing">Installerer opdatering…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Drikkepengekrukke</string>
+    <string name="tip_jar_header">Hold %1$s gratis og reklamefri</string>
+    <string name="tip_jar_subtitle">Denne app er helt gratis og reklamefri. Drikkepenge er 100%% frivillige, behandles sikkert via Google Play og låser ikke ekstra funktioner op.</string>
+    <string name="tip_jar_tier_small_title">Kaffetip</string>
+    <string name="tip_jar_tier_small_desc">Et hurtigt tak</string>
+    <string name="tip_jar_tier_medium_title">Frokosttip</string>
+    <string name="tip_jar_tier_medium_desc">Holder opdateringer i gang</string>
+    <string name="tip_jar_tier_large_title">Støttetip</string>
+    <string name="tip_jar_tier_large_desc">Støtter nye funktioner og holder den reklamefri</string>
+    <string name="tip_jar_btn_tip">Giv et tip</string>
+    <string name="tip_jar_btn_not_now">Ikke nu</string>
+    <string name="tip_jar_btn_dont_ask">Spørg ikke igen</string>
+    <string name="tip_jar_thank_you_title">Tak!</string>
+    <string name="tip_jar_thank_you_desc">Din støtte hjælper med at holde %1$s gratis og reklamefri.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing er ikke tilgængelig lige nu. Prøv igen senere.</string>
 </resources>

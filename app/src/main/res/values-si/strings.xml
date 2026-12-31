@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">නැවත අරඹන්න</string>
     <string name="in_app_update_btn_dismiss">ඉවතලන්න</string>
     <string name="in_app_update_installing">යාවත්කාලීනය ස්ථාපනය වෙමින් පවතී…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ටිප් භාජනය</string>
+    <string name="tip_jar_header">%1$s නොමිලේ සහ දැන්වීම් රහිතව තබා ගන්න</string>
+    <string name="tip_jar_subtitle">මෙම යෙදුම සම්පූර්ණයෙන්ම නොමිලේ සහ දැන්වීම් රහිතය. ටිප්ස් 100%% විකල්ප වන අතර Google Play හරහා ආරක්ෂිතව සකසනු ලැබේ. අමතර විශේෂාංග අගුළු හරිනු නොලැබේ.</string>
+    <string name="tip_jar_tier_small_title">කෝපි ටිප්</string>
+    <string name="tip_jar_tier_small_desc">කෙටි ස්තුතියක්</string>
+    <string name="tip_jar_tier_medium_title">දිවා ආහාර ටිප්</string>
+    <string name="tip_jar_tier_medium_desc">යාවත්කාලීන දිගටම පවත්වා ගනී</string>
+    <string name="tip_jar_tier_large_title">ආධාරකරු ටිප්</string>
+    <string name="tip_jar_tier_large_desc">නව විශේෂාංග සහ දැන්වීම් රහිතව</string>
+    <string name="tip_jar_btn_tip">ටිප් එකක් දෙන්න</string>
+    <string name="tip_jar_btn_not_now">දැන් නොවේ</string>
+    <string name="tip_jar_btn_dont_ask">නැවත අසන්න එපා</string>
+    <string name="tip_jar_thank_you_title">ස්තුතියි!</string>
+    <string name="tip_jar_thank_you_desc">ඔබේ සහයෝගය %1$s නොමිලේ සහ දැන්වීම් රහිතව තබා ගැනීමට උපකාරී වේ.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing දැනට ලබා ගත නොහැක. කරුණාකර පසුව උත්සාහ කරන්න.</string>
 </resources>

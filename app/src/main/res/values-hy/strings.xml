@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Վերագործարկել</string>
     <string name="in_app_update_btn_dismiss">Փակել</string>
     <string name="in_app_update_installing">Թարմացման տեղադրում…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Աջակցության տուփ</string>
+    <string name="tip_jar_header">Պահեք %1$s-ը անվճար և առանց գովազդի</string>
+    <string name="tip_jar_subtitle">Այս հավելվածը լիովին անվճար է և առանց գովազդի։ Թեյավճարները 100%% կամավոր են, անվտանգ մշակվում են Google Play-ի միջոցով և չեն բացում լրացուցիչ գործառույթներ։</string>
+    <string name="tip_jar_tier_small_title">Սուրճի աջակցություն</string>
+    <string name="tip_jar_tier_small_desc">Արագ շնորհակալություն</string>
+    <string name="tip_jar_tier_medium_title">Ճաշի աջակցություն</string>
+    <string name="tip_jar_tier_medium_desc">Օգնում է թարմացումներին</string>
+    <string name="tip_jar_tier_large_title">Աջակցի ներդրում</string>
+    <string name="tip_jar_tier_large_desc">Խթանում է նոր գործառույթները առանց գովազդի</string>
+    <string name="tip_jar_btn_tip">Աջակցել</string>
+    <string name="tip_jar_btn_not_now">Ոչ հիմա</string>
+    <string name="tip_jar_btn_dont_ask">Այլևս չհարցնել</string>
+    <string name="tip_jar_thank_you_title">Շնորհակալություն</string>
+    <string name="tip_jar_thank_you_desc">Ձեր աջակցությունը օգնում է %1$s-ը պահել անվճար և առանց գովազդի։</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing-ը այս պահին անհասանելի է։ Փորձեք ավելի ուշ։</string>
 </resources>

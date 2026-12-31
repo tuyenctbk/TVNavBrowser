@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Reštartovať</string>
     <string name="in_app_update_btn_dismiss">Zavrieť</string>
     <string name="in_app_update_installing">Inštalácia aktualizácie…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Sprepitné</string>
+    <string name="tip_jar_header">Udržte %1$s zadarmo a bez reklám</string>
+    <string name="tip_jar_subtitle">Táto aplikácia je úplne zadarmo a bez reklám. Príspevky sú 100%% dobrovoľné, bezpečne spracované cez Google Play a neodomknú žiadne funkcie navyše.</string>
+    <string name="tip_jar_tier_small_title">Na kávu</string>
+    <string name="tip_jar_tier_small_desc">Rýchle poďakovanie</string>
+    <string name="tip_jar_tier_medium_title">Na obed</string>
+    <string name="tip_jar_tier_medium_desc">Podporuje ďalšie aktualizácie</string>
+    <string name="tip_jar_tier_large_title">Veľká podpora</string>
+    <string name="tip_jar_tier_large_desc">Pomáha novým funkciám bez reklám</string>
+    <string name="tip_jar_btn_tip">Prispieť</string>
+    <string name="tip_jar_btn_not_now">Teraz nie</string>
+    <string name="tip_jar_btn_dont_ask">Znova sa nepýtať</string>
+    <string name="tip_jar_thank_you_title">Ďakujeme!</string>
+    <string name="tip_jar_thank_you_desc">Vaša podpora pomáha udržať %1$s zadarmo a bez reklám.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing je momentálne nedostupný. Skúste to prosím neskôr.</string>
 </resources>

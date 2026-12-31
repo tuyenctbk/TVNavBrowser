@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ਮੁੜ-ਚਾਲੂ ਕਰੋ</string>
     <string name="in_app_update_btn_dismiss">ਬੰਦ ਕਰੋ</string>
     <string name="in_app_update_installing">ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ਟਿਪ ਜਾਰ</string>
+    <string name="tip_jar_header">%1$s ਨੂੰ ਮੁਫ਼ਤ ਅਤੇ ਵਿਗਿਆਪਨ-ਰਹਿਤ ਰੱਖੋ</string>
+    <string name="tip_jar_subtitle">ਇਹ ਐਪ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਅਤੇ ਵਿਗਿਆਪਨ-ਰਹਿਤ ਹੈ। ਟਿਪ 100%% ਵਿਕਲਪਿਕ ਹੈ, Google Play ਰਾਹੀਂ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਕੋਈ ਵਾਧੂ ਵਿਸ਼ੇਸ਼ਤਾ ਨਹੀਂ ਖੋਲ੍ਹਦੀ।</string>
+    <string name="tip_jar_tier_small_title">ਕੌਫ਼ੀ ਟਿਪ</string>
+    <string name="tip_jar_tier_small_desc">ਇੱਕ ਛੋਟਾ ਧੰਨਵਾਦ</string>
+    <string name="tip_jar_tier_medium_title">ਲੰਚ ਟਿਪ</string>
+    <string name="tip_jar_tier_medium_desc">ਅੱਪਡੇਟ ਜਾਰੀ ਰੱਖਣ ਵਿੱਚ ਮਦਦ</string>
+    <string name="tip_jar_tier_large_title">ਸਮਰਥਕ ਟਿਪ</string>
+    <string name="tip_jar_tier_large_desc">ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੇ ਵਿਗਿਆਪਨ-ਰਹਿਤ ਅਨੁਭਵ</string>
+    <string name="tip_jar_btn_tip">ਟਿਪ ਦਿਓ</string>
+    <string name="tip_jar_btn_not_now">ਹੁਣ ਨਹੀਂ</string>
+    <string name="tip_jar_btn_dont_ask">ਦੁਬਾਰਾ ਨਾ ਪੁੱਛੋ</string>
+    <string name="tip_jar_thank_you_title">ਧੰਨਵਾਦ!</string>
+    <string name="tip_jar_thank_you_desc">ਤੁਹਾਡਾ ਸਹਿਯੋਗ %1$s ਨੂੰ ਮੁਫ਼ਤ ਅਤੇ ਵਿਗਿਆਪਨ-ਰਹਿਤ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

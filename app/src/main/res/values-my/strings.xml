@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ပြန်လည်စတင်မည်</string>
     <string name="in_app_update_btn_dismiss">ပိတ်မည်</string>
     <string name="in_app_update_installing">အပ်ဒိတ် ထည့်သွင်းနေသည်…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">အလှူငွေဘူး</string>
+    <string name="tip_jar_header">%1$s ကို အခမဲ့နှင့် ကြော်ငြာမဲ့ ထားရှိပါ</string>
+    <string name="tip_jar_subtitle">ဤအက်ပ်သည် လုံးဝအခမဲ့ဖြစ်ပြီး ကြော်ငြာမပါပါ။ မုန့်ဖိုးပေးခြင်းသည် 100%% စိတ်ကြိုက်ဖြစ်ပြီး Google Play မှတဆင့် လုံခြုံစွာ ဆောင်ရွက်ပေးကာ အပိုလုပ်ဆောင်ချက်များ ဖွင့်ပေးမည်မဟုတ်ပါ။</string>
+    <string name="tip_jar_tier_small_title">ကော်ဖီဖိုး</string>
+    <string name="tip_jar_tier_small_desc">ကျေးဇူးတင်စကား</string>
+    <string name="tip_jar_tier_medium_title">နေ့လည်စာဖိုး</string>
+    <string name="tip_jar_tier_medium_desc">အပ်ဒိတ်များ ဆက်လက်ပြုလုပ်ရန်</string>
+    <string name="tip_jar_tier_large_title">အားပေးသူဖိုး</string>
+    <string name="tip_jar_tier_large_desc">လုပ်ဆောင်ချက်အသစ်များနှင့် ကြော်ငြာမဲ့ထားရန်</string>
+    <string name="tip_jar_btn_tip">မုန့်ဖိုးပေးမည်</string>
+    <string name="tip_jar_btn_not_now">ယခုမဟုတ်သေးပါ</string>
+    <string name="tip_jar_btn_dont_ask">ထပ်မမေးပါနှင့်</string>
+    <string name="tip_jar_thank_you_title">ကျေးဇူးတင်ပါသည်!</string>
+    <string name="tip_jar_thank_you_desc">သင့်အားပေးမှုက %1$s ကို အခမဲ့နှင့် ကြော်ငြာမဲ့ ထားရှိနိုင်ရန် ကူညီပေးသည်။</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ယခု မရရှိနိုင်သေးပါ။ နောက်မှ ပြန်ကြိုးစားပါ။</string>
 </resources>

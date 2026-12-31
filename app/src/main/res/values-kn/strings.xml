@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ಮರುಪ್ರಾರಂಭಿಸಿ</string>
     <string name="in_app_update_btn_dismiss">ವಜಾಗೊಳಿಸಿ</string>
     <string name="in_app_update_installing">ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ಟಿಪ್ ಜಾರ್</string>
+    <string name="tip_jar_header">%1$s ಅನ್ನು ಉಚಿತ &amp; ಜಾಹೀರಾತು-ರಹಿತವಾಗಿ ಇಡಿ</string>
+    <string name="tip_jar_subtitle">ಈ ಆ್ಯಪ್ ಸಂಪೂರ್ಣವಾಗಿ ಉಚಿತ ಮತ್ತು ಜಾಹೀರಾತು-ರಹಿತವಾಗಿದೆ. ಟಿಪ್‌ಗಳು 100%% ಐಚ್ಛಿಕವಾಗಿವೆ, Google Play ಮೂಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="tip_jar_tier_small_title">ಕಾಫಿ ಟಿಪ್</string>
+    <string name="tip_jar_tier_small_desc">ಒಂದು ಚಿಕ್ಕ ಧನ್ಯವಾದ</string>
+    <string name="tip_jar_tier_medium_title">ಊಟದ ಟಿಪ್</string>
+    <string name="tip_jar_tier_medium_desc">ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮುಂದುವರಿಸಲು ಸಹಾಯ</string>
+    <string name="tip_jar_tier_large_title">ಬೆಂಬಲಿಗರ ಟಿಪ್</string>
+    <string name="tip_jar_tier_large_desc">ಹೊಸ ವೈಶಿಷ್ಟ್ಯಗಳು &amp; ಜಾಹೀರಾತು-ರಹಿತವಾಗಿರಿಸಲು</string>
+    <string name="tip_jar_btn_tip">ಟಿಪ್ ನೀಡಿ</string>
+    <string name="tip_jar_btn_not_now">ಈಗ ಬೇಡ</string>
+    <string name="tip_jar_btn_dont_ask">ಮತ್ತೆ ಕೇಳಬೇಡಿ</string>
+    <string name="tip_jar_thank_you_title">ಧನ್ಯವಾದಗಳು!</string>
+    <string name="tip_jar_thank_you_desc">ನಿಮ್ಮ ಬೆಂಬಲವು %1$s ಅನ್ನು ಉಚಿತ ಮತ್ತು ಜಾಹೀರಾತು-ರಹಿತವಾಗಿ ಇರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ಈಗ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

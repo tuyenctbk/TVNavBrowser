@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ફરીથી શરૂ કરો</string>
     <string name="in_app_update_btn_dismiss">બંધ કરો</string>
     <string name="in_app_update_installing">અપડેટ ઇન્સ્ટોલ થઈ રહ્યું છે…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ટિપ જાર</string>
+    <string name="tip_jar_header">%1$s ને મફત અને જાહેરાત-મુક્ત રાખો</string>
+    <string name="tip_jar_subtitle">આ એપ સંપૂર્ણપણે મફત અને જાહેરાત-મુક્ત છે. ટિપ્સ 100%% વૈકલ્પિક છે, Google Play દ્વારા સુરક્ષિત રીતે પ્રોસેસ થાય છે અને કોઈ વધારાના ફીચર્સ અનલોક કરતી નથી.</string>
+    <string name="tip_jar_tier_small_title">કોફી ટિપ</string>
+    <string name="tip_jar_tier_small_desc">એક ઝડપી આભાર</string>
+    <string name="tip_jar_tier_medium_title">લંચ ટિપ</string>
+    <string name="tip_jar_tier_medium_desc">અપડેટ્સ ચાલુ રાખે છે</string>
+    <string name="tip_jar_tier_large_title">સપોર્ટર ટિપ</string>
+    <string name="tip_jar_tier_large_desc">નવા ફીચર્સ અને જાહેરાત-મુક્ત રાખવામાં મદદ</string>
+    <string name="tip_jar_btn_tip">ટિપ આપો</string>
+    <string name="tip_jar_btn_not_now">અત્યારે નહીં</string>
+    <string name="tip_jar_btn_dont_ask">ફરીથી પૂછશો નહીં</string>
+    <string name="tip_jar_thank_you_title">આભાર!</string>
+    <string name="tip_jar_thank_you_desc">તમારો સહયોગ %1$s ને મફત અને જાહેરાત-મુક્ત રાખવામાં મદદ કરે છે.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing હાલમાં ઉપલબ્ધ નથી. કૃપા કરીને પછી ફરી પ્રયાસ કરો.</string>
 </resources>

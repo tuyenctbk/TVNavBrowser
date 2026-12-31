@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">পুনরায় চালু করুন</string>
     <string name="in_app_update_btn_dismiss">বাতিল করুন</string>
     <string name="in_app_update_installing">আপডেট ইনস্টল হচ্ছে…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">টিপ জার</string>
+    <string name="tip_jar_header">%1$s-কে বিনামূল্যে ও বিজ্ঞাপন-মুক্ত রাখুন</string>
+    <string name="tip_jar_subtitle">এই অ্যাপটি সম্পূর্ণ বিনামূল্যে এবং বিজ্ঞাপন-মুক্ত। টিপস 100%% ঐচ্ছিক, Google Play-এর মাধ্যমে নিরাপদে প্রক্রিয়া করা হয় এবং কোনো অতিরিক্ত ফিচার আনলক করে না।</string>
+    <string name="tip_jar_tier_small_title">কফি টিপ</string>
+    <string name="tip_jar_tier_small_desc">একটি ছোট ধন্যবাদ</string>
+    <string name="tip_jar_tier_medium_title">লাঞ্চ টিপ</string>
+    <string name="tip_jar_tier_medium_desc">আপডেট আসতে সাহায্য করে</string>
+    <string name="tip_jar_tier_large_title">সাপোর্টার টিপ</string>
+    <string name="tip_jar_tier_large_desc">নতুন ফিচার তৈরি ও বিজ্ঞাপন-মুক্ত রাখে</string>
+    <string name="tip_jar_btn_tip">টিপ দিন</string>
+    <string name="tip_jar_btn_not_now">এখন নয়</string>
+    <string name="tip_jar_btn_dont_ask">আর জিজ্ঞাসা করবেন না</string>
+    <string name="tip_jar_thank_you_title">ধন্যবাদ!</string>
+    <string name="tip_jar_thank_you_desc">আপনার সহায়তা %1$s-কে বিনামূল্যে ও বিজ্ঞাপন-মুক্ত রাখতে সাহায্য করে।</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing এখন অনুপলব্ধ। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
 </resources>

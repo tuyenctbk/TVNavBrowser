@@ -26,8 +26,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 36
-        versionCode = 53
-        versionName = "3.10.1"
+        versionCode = 54
+        versionName = "3.10.2"
 
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -84,6 +84,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 dependencies {
+    implementation(libs.android.billing.ktx)
     implementation(libs.play.app.update)
     implementation(libs.play.app.update.ktx)
     // Core Android

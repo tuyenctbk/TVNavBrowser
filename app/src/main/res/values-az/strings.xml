@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Yenidən başlat</string>
     <string name="in_app_update_btn_dismiss">Bağla</string>
     <string name="in_app_update_installing">Yeniləmə quraşdırılır…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Dəstək Qutusu</string>
+    <string name="tip_jar_header">%1$s-i pulsuz və reklamsız saxlayın</string>
+    <string name="tip_jar_subtitle">Bu tətbiq tamamilə pulsuz və reklamsızdır. Bəxşişlər 100%% könüllüdür, Google Play vasitəsilə təhlükəsiz işlənir və əlavə funksiyalar açmır.</string>
+    <string name="tip_jar_tier_small_title">Qəhvə dəstəyi</string>
+    <string name="tip_jar_tier_small_desc">Qısa təşəkkür</string>
+    <string name="tip_jar_tier_medium_title">Nahar dəstəyi</string>
+    <string name="tip_jar_tier_medium_desc">Yeniləmələrin davamını təmin edir</string>
+    <string name="tip_jar_tier_large_title">Dəstəkçi töhfəsi</string>
+    <string name="tip_jar_tier_large_desc">Yeni funksiyaları dəstəkləyir və reklamsız saxlayır</string>
+    <string name="tip_jar_btn_tip">Dəstək ol</string>
+    <string name="tip_jar_btn_not_now">İndi yox</string>
+    <string name="tip_jar_btn_dont_ask">Bir daha soruşma</string>
+    <string name="tip_jar_thank_you_title">Təşəkkürlər!</string>
+    <string name="tip_jar_thank_you_desc">Dəstəyiniz %1$s-i pulsuz və reklamsız saxlamağa kömək edir.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing hazırda əlçatan deyil. Zəhmət olmasa sonra yenidən cəhd edin.</string>
 </resources>

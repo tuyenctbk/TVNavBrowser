@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Ponovo pokreni</string>
     <string name="in_app_update_btn_dismiss">Odbaci</string>
     <string name="in_app_update_installing">Instaliranje ažuriranja…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Kutija za napojnice</string>
+    <string name="tip_jar_header">Zadržite %1$s besplatnim i bez oglasa</string>
+    <string name="tip_jar_subtitle">Ova aplikacija je potpuno besplatna i bez oglasa. Napojnice su 100%% dobrovoljne, sigurno se obrađuju putem Google Playa i ne otključavaju dodatne funkcije.</string>
+    <string name="tip_jar_tier_small_title">Kafa</string>
+    <string name="tip_jar_tier_small_desc">Brzo hvala</string>
+    <string name="tip_jar_tier_medium_title">Ručak</string>
+    <string name="tip_jar_tier_medium_desc">Održava ažuriranja</string>
+    <string name="tip_jar_tier_large_title">Podrška</string>
+    <string name="tip_jar_tier_large_desc">Pomaže novim funkcijama bez oglasa</string>
+    <string name="tip_jar_btn_tip">Ostavi napojnicu</string>
+    <string name="tip_jar_btn_not_now">Ne sada</string>
+    <string name="tip_jar_btn_dont_ask">Ne pitaj ponovo</string>
+    <string name="tip_jar_thank_you_title">Hvala!</string>
+    <string name="tip_jar_thank_you_desc">Vaša podrška pomaže da %1$s ostane besplatan i bez oglasa.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing trenutno nije dostupan. Pokušajte ponovo kasnije.</string>
 </resources>

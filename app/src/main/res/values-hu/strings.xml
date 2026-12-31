@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Újraindítás</string>
     <string name="in_app_update_btn_dismiss">Bezárás</string>
     <string name="in_app_update_installing">Frissítés telepítése…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Borravalós üveg</string>
+    <string name="tip_jar_header">Tartsd a(z) %1$s-t ingyenesen és reklámmentesen</string>
+    <string name="tip_jar_subtitle">Ez az alkalmazás teljesen ingyenes és reklámmentes. A borravaló 100%% önkéntes, biztonságosan a Google Playen keresztül történik, és nem old fel extra funkciókat.</string>
+    <string name="tip_jar_tier_small_title">Kávé borravaló</string>
+    <string name="tip_jar_tier_small_desc">Egy gyors köszönet</string>
+    <string name="tip_jar_tier_medium_title">Ebéd borravaló</string>
+    <string name="tip_jar_tier_medium_desc">Segít a frissítésekben</string>
+    <string name="tip_jar_tier_large_title">Támogatói borravaló</string>
+    <string name="tip_jar_tier_large_desc">Új funkciókat támogat reklámok nélkül</string>
+    <string name="tip_jar_btn_tip">Borravaló adása</string>
+    <string name="tip_jar_btn_not_now">Most nem</string>
+    <string name="tip_jar_btn_dont_ask">Ne kérdezze újra</string>
+    <string name="tip_jar_thank_you_title">Köszönjük!</string>
+    <string name="tip_jar_thank_you_desc">Támogatásod segít a(z) %1$s-t ingyenesen és reklámmentesen tartani.</string>
+    <string name="tip_jar_error_unavailable">A Google Play Billing jelenleg nem érhető el. Próbáld meg később.</string>
 </resources>

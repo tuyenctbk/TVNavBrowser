@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Berrabiarazi</string>
     <string name="in_app_update_btn_dismiss">Baztertu</string>
     <string name="in_app_update_installing">Eguneraketa instalatzen…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Eskupeko potea</string>
+    <string name="tip_jar_header">Mantendu %1$s doan eta iragarkirik gabe</string>
+    <string name="tip_jar_subtitle">Aplikazio hau guztiz doakoa eta iragarkirik gabekoa da. Eskupekoak 100%% aukerakoak dira, Google Play bidez modu seguruan prozesatzen dira eta ez dute funtzio gehigarririk desblokeatzen.</string>
+    <string name="tip_jar_tier_small_title">Kafe eskupekoa</string>
+    <string name="tip_jar_tier_small_desc">Eskerrik asko azkar bat</string>
+    <string name="tip_jar_tier_medium_title">Bazkari eskupekoa</string>
+    <string name="tip_jar_tier_medium_desc">Eguneraketak mantentzen ditu</string>
+    <string name="tip_jar_tier_large_title">Babesle eskupekoa</string>
+    <string name="tip_jar_tier_large_desc">Funtzio berriak eta iragarkirik gabe</string>
+    <string name="tip_jar_btn_tip">Utzi eskupekoa</string>
+    <string name="tip_jar_btn_not_now">Orain ez</string>
+    <string name="tip_jar_btn_dont_ask">Ez galdetu berriro</string>
+    <string name="tip_jar_thank_you_title">Eskerrik asko!</string>
+    <string name="tip_jar_thank_you_desc">Zure laguntzak %1$s doan eta iragarkirik gabe mantentzen laguntzen du.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ez dago erabilgarri orain. Saiatu berriro geroago.</string>
 </resources>

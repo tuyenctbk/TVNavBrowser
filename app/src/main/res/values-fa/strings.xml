@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">راه‌اندازی مجدد</string>
     <string name="in_app_update_btn_dismiss">بستن</string>
     <string name="in_app_update_installing">در حال نصب به‌روزرسانی…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">صندوق انعام</string>
+    <string name="tip_jar_header">%1$s را رایگان و بدون تبلیغات نگه دارید</string>
+    <string name="tip_jar_subtitle">این برنامه کاملاً رایگان و بدون تبلیغات است. انعام‌ها 100%% اختیاری هستند، با امنیت از طریق Google Play پردازش می‌شوند و هیچ قابلیت اضافی باز نمی‌کنند.</string>
+    <string name="tip_jar_tier_small_title">انعام قهوه</string>
+    <string name="tip_jar_tier_small_desc">یک تشکر سریع</string>
+    <string name="tip_jar_tier_medium_title">انعام ناهار</string>
+    <string name="tip_jar_tier_medium_desc">به ادامه به‌روزرسانی‌ها کمک می‌کند</string>
+    <string name="tip_jar_tier_large_title">انعام حامی</string>
+    <string name="tip_jar_tier_large_desc">پشتیبان قابلیت‌های جدید و بدون تبلیغات</string>
+    <string name="tip_jar_btn_tip">پرداخت انعام</string>
+    <string name="tip_jar_btn_not_now">فعلاً نه</string>
+    <string name="tip_jar_btn_dont_ask">دوباره نپرس</string>
+    <string name="tip_jar_thank_you_title">ممنون!</string>
+    <string name="tip_jar_thank_you_desc">حمایت شما به رایگان و بدون تبلیغات ماندن %1$s کمک می‌کند.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing در حال حاضر در دسترس نیست. لطفاً بعداً دوباره امتحان کنید.</string>
 </resources>

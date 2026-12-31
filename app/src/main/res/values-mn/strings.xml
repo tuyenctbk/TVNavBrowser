@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Дахин эхлүүлэх</string>
     <string name="in_app_update_btn_dismiss">Хаах</string>
     <string name="in_app_update_installing">Шинэчлэлт суулгаж байна…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Дэмжлэгийн хайрцаг</string>
+    <string name="tip_jar_header">%1$s-г үнэгүй, зар сурталчилгаагүй байлгаарай</string>
+    <string name="tip_jar_subtitle">Энэ апп нь бүрэн үнэгүй бөгөөд зар сурталчилгаагүй. Дэмжлэг 100%% сайн дурынх, Google Play-ээр аюулгүй боловсруулагддаг, нэмэлт функц нээхгүй.</string>
+    <string name="tip_jar_tier_small_title">Кофе</string>
+    <string name="tip_jar_tier_small_desc">Товчхон талархал</string>
+    <string name="tip_jar_tier_medium_title">Өдрийн хоол</string>
+    <string name="tip_jar_tier_medium_desc">Шинэчлэлтэд тусална</string>
+    <string name="tip_jar_tier_large_title">Дэмжигч</string>
+    <string name="tip_jar_tier_large_desc">Шинэ функц хөгжүүлэхэд тусална</string>
+    <string name="tip_jar_btn_tip">Дэмжих</string>
+    <string name="tip_jar_btn_not_now">Одоо биш</string>
+    <string name="tip_jar_btn_dont_ask">Дахин бүү асуу</string>
+    <string name="tip_jar_thank_you_title">Баярлалаа!</string>
+    <string name="tip_jar_thank_you_desc">Таны дэмжлэг %1$s-г үнэгүй, зар сурталчилгаагүй байлгахад тусална.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing одоогоор боломжгүй байна. Дараа дахин оролдоно уу.</string>
 </resources>

@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Перазапусціць</string>
     <string name="in_app_update_btn_dismiss">Закрыць</string>
     <string name="in_app_update_installing">Усталёўка абнаўлення…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Скарбонка падтрымкі</string>
+    <string name="tip_jar_header">Захавайце %1$s бясплатным і без рэкламы</string>
+    <string name="tip_jar_subtitle">Гэта праграма цалкам бясплатная і без рэкламы. Чайовыя на 100%% добраахвотныя, бяспечна апрацоўваюцца праз Google Play і не адкрываюць дадатковых функцый.</string>
+    <string name="tip_jar_tier_small_title">Кава</string>
+    <string name="tip_jar_tier_small_desc">Хуткая падзяка</string>
+    <string name="tip_jar_tier_medium_title">Абед</string>
+    <string name="tip_jar_tier_medium_desc">Дапамагае выпускаць абнаўленні</string>
+    <string name="tip_jar_tier_large_title">Падтрымка праекта</string>
+    <string name="tip_jar_tier_large_desc">Стымулюе новыя функцыі без рэкламы</string>
+    <string name="tip_jar_btn_tip">Падтрымаць</string>
+    <string name="tip_jar_btn_not_now">Не зараз</string>
+    <string name="tip_jar_btn_dont_ask">Больш не пытацца</string>
+    <string name="tip_jar_thank_you_title">Дзякуй!</string>
+    <string name="tip_jar_thank_you_desc">Ваша падтрымка дапамагае захоўваць %1$s бясплатным і без рэкламы.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing зараз недаступны. Паспрабуйце пазней.</string>
 </resources>

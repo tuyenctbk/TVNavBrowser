@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">ຣີສະຕາດ</string>
     <string name="in_app_update_btn_dismiss">ປິດ</string>
     <string name="in_app_update_installing">ກຳລັງຕິດຕັ້ງການອັບເດດ…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ກ່ອງທິບ</string>
+    <string name="tip_jar_header">ຮັກສາ %1$s ໃຫ້ຟຣີ ແລະ ບໍ່ມີໂຄສະນາ</string>
+    <string name="tip_jar_subtitle">ແອັບນີ້ຟຣີທັງໝົດ ແລະ ບໍ່ມີໂຄສະນາ. ທິບແມ່ນຕາມຄວາມສະໝັກໃຈ 100%%, ດຳເນີນການຢ່າງປອດໄພຜ່ານ Google Play, ແລະ ບໍ່ໄດ້ປົດລັອກຄຸນສົມບັດເພີ່ມເຕີມ.</string>
+    <string name="tip_jar_tier_small_title">ທິບກາເຟ</string>
+    <string name="tip_jar_tier_small_desc">ຄຳຂອບໃຈສັ້ນໆ</string>
+    <string name="tip_jar_tier_medium_title">ທິບອາຫານທ່ຽງ</string>
+    <string name="tip_jar_tier_medium_desc">ຊ່ວຍໃຫ້ມີການອັບເດດຕໍ່ເນື່ອງ</string>
+    <string name="tip_jar_tier_large_title">ທິບຜູ້ສະໜັບສະໜູນ</string>
+    <string name="tip_jar_tier_large_desc">ສະໜັບສະໜູນຄຸນສົມບັດໃໝ່ ແລະ ບໍ່ມີໂຄສະນາ</string>
+    <string name="tip_jar_btn_tip">ໃຫ້ທິບ</string>
+    <string name="tip_jar_btn_not_now">ບໍ່ແມ່ນຕອນນີ້</string>
+    <string name="tip_jar_btn_dont_ask">ບໍ່ຕ້ອງຖາມອີກ</string>
+    <string name="tip_jar_thank_you_title">ຂອບໃຈ!</string>
+    <string name="tip_jar_thank_you_desc">ການສະໜັບສະໜູນຂອງທ່ານຊ່ວຍໃຫ້ %1$s ຟຣີ ແລະ ບໍ່ມີໂຄສະນາ.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ບໍ່ສາມາດໃຊ້ໄດ້ໃນຂະນະນີ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
 </resources>

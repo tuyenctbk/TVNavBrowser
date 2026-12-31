@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Anzisha Upya</string>
     <string name="in_app_update_btn_dismiss">Funga</string>
     <string name="in_app_update_installing">Inasakinisha sasisho…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Chupa ya Bakshishi</string>
+    <string name="tip_jar_header">Weka %1$s Bure na Bila Matangazo</string>
+    <string name="tip_jar_subtitle">Programu hii ni bure kabisa na haina matangazo. Bakshishi ni ya hiari 100%%, inachakatwa kwa usalama kupitia Google Play, na haifungui vipengele vya ziada.</string>
+    <string name="tip_jar_tier_small_title">Bakshishi ya Kahawa</string>
+    <string name="tip_jar_tier_small_desc">Asante ya haraka</string>
+    <string name="tip_jar_tier_medium_title">Bakshishi ya Chakula</string>
+    <string name="tip_jar_tier_medium_desc">Huwezesha masasisho kuendelea</string>
+    <string name="tip_jar_tier_large_title">Bakshishi ya Msaada</string>
+    <string name="tip_jar_tier_large_desc">Huunga mkono vipengele vipya bila matangazo</string>
+    <string name="tip_jar_btn_tip">Toa Bakshishi</string>
+    <string name="tip_jar_btn_not_now">Si sasa</string>
+    <string name="tip_jar_btn_dont_ask">Usiulize tena</string>
+    <string name="tip_jar_thank_you_title">Asante!</string>
+    <string name="tip_jar_thank_you_desc">Msaada wako husaidia kuweka %1$s bure na bila matangazo.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing haipatikani sasa. Tafadhali jaribu tena baadaye.</string>
 </resources>

@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Επανεκκίνηση</string>
     <string name="in_app_update_btn_dismiss">Παράβλεψη</string>
     <string name="in_app_update_installing">Εγκατάσταση ενημέρωσης…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Βάζο φιλοδωρημάτων</string>
+    <string name="tip_jar_header">Κρατήστε το %1$s δωρεάν &amp; χωρίς διαφημίσεις</string>
+    <string name="tip_jar_subtitle">Αυτή η εφαρμογή είναι εντελώς δωρεάν και χωρίς διαφημίσεις. Τα φιλοδωρήματα είναι 100%% προαιρετικά, επεξεργάζονται με ασφάλεια μέσω Google Play και δεν ξεκλειδώνουν επιπλέον λειτουργίες.</string>
+    <string name="tip_jar_tier_small_title">Φιλοδώρημα καφέ</string>
+    <string name="tip_jar_tier_small_desc">Ένα γρήγορο ευχαριστώ</string>
+    <string name="tip_jar_tier_medium_title">Φιλοδώρημα γεύματος</string>
+    <string name="tip_jar_tier_medium_desc">Στηρίζει τις ενημερώσεις</string>
+    <string name="tip_jar_tier_large_title">Φιλοδώρημα υποστηρικτή</string>
+    <string name="tip_jar_tier_large_desc">Στηρίζει νέες λειτουργίες χωρίς διαφημίσεις</string>
+    <string name="tip_jar_btn_tip">Αφήστε φιλοδώρημα</string>
+    <string name="tip_jar_btn_not_now">Όχι τώρα</string>
+    <string name="tip_jar_btn_dont_ask">Να μην ερωτηθώ ξανά</string>
+    <string name="tip_jar_thank_you_title">Ευχαριστούμε!</string>
+    <string name="tip_jar_thank_you_desc">Η υποστήριξή σας βοηθά να παραμείνει το %1$s δωρεάν και χωρίς διαφημίσεις.</string>
+    <string name="tip_jar_error_unavailable">Το Google Play Billing δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
 </resources>

@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Qayta ishga tushirish</string>
     <string name="in_app_update_btn_dismiss">Yopish</string>
     <string name="in_app_update_installing">Yangilanish o\'rnatilmoqda…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Qo\'llab-quvvatlash qutisi</string>
+    <string name="tip_jar_header">%1$s ilovasini bepul va reklamasiz saqlang</string>
+    <string name="tip_jar_subtitle">Ushbu ilova mutlaqo bepul va reklamasiz. Choychaqalar 100%% ixtiyoriy, Google Play orqali xavfsiz amalga oshiriladi va qo\'shimcha funksiyalarni ochmaydi.</string>
+    <string name="tip_jar_tier_small_title">Qahva</string>
+    <string name="tip_jar_tier_small_desc">Qisqa rahmat</string>
+    <string name="tip_jar_tier_medium_title">Tushlik</string>
+    <string name="tip_jar_tier_medium_desc">Yangilanishlarni davom ettiradi</string>
+    <string name="tip_jar_tier_large_title">Qo\'llab-quvvatlovchi</string>
+    <string name="tip_jar_tier_large_desc">Yangi funksiyalar va reklamasiz</string>
+    <string name="tip_jar_btn_tip">Qo\'llab-quvvatlash</string>
+    <string name="tip_jar_btn_not_now">Hozir emas</string>
+    <string name="tip_jar_btn_dont_ask">Boshqa so\'ralmasin</string>
+    <string name="tip_jar_thank_you_title">Rahmat!</string>
+    <string name="tip_jar_thank_you_desc">Sizning qo\'llab-quvvatlashingiz %1$s ilovasini bepul va reklamasiz saqlashga yordam beradi.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing hozircha mavjud emas. Keyinroq qayta urinib ko\'ring.</string>
 </resources>

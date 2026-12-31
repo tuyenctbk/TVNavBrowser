@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">மறுதொடக்கம்</string>
     <string name="in_app_update_btn_dismiss">நிராகரி</string>
     <string name="in_app_update_installing">புதுப்பிப்பு நிறுவப்படுகிறது…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">டிப் ஜார்</string>
+    <string name="tip_jar_header">%1$s-ஐ இலவசமாகவும் விளம்பரமில்லாமலும் வைத்திருங்கள்</string>
+    <string name="tip_jar_subtitle">இந்த செயலி முற்றிலும் இலவசம் மற்றும் விளம்பரமில்லாதது. டிப்ஸ் 100%% விருப்பமானவை, Google Play மூலம் பாதுகாப்பாக செயலாக்கப்படும், கூடுதல் அம்சங்களைத் திறக்காது.</string>
+    <string name="tip_jar_tier_small_title">காபி டிப்</string>
+    <string name="tip_jar_tier_small_desc">ஒரு சிறிய நன்றி</string>
+    <string name="tip_jar_tier_medium_title">மதிய உணவு டிப்</string>
+    <string name="tip_jar_tier_medium_desc">புதுப்பிப்புகள் தொடர உதவும்</string>
+    <string name="tip_jar_tier_large_title">ஆதரவாளர் டிப்</string>
+    <string name="tip_jar_tier_large_desc">புதிய அம்சங்கள் &amp; விளம்பரமில்லா சேவை</string>
+    <string name="tip_jar_btn_tip">டிப் வழங்கவும்</string>
+    <string name="tip_jar_btn_not_now">இப்போது இல்லை</string>
+    <string name="tip_jar_btn_dont_ask">மீண்டும் கேட்க வேண்டாம்</string>
+    <string name="tip_jar_thank_you_title">நன்றி!</string>
+    <string name="tip_jar_thank_you_desc">உங்கள் ஆதரவு %1$s-ஐ இலவசமாகவும் விளம்பரமில்லாமலும் வைத்திருக்க உதவுகிறது.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing இப்போது கிடைக்கவில்லை. பிறகு முயற்சிக்கவும்.</string>
 </resources>

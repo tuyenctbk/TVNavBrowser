@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">റീസ്റ്റാർട്ട്</string>
     <string name="in_app_update_btn_dismiss">നിരസിക്കുക</string>
     <string name="in_app_update_installing">അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുന്നു…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ടിപ്പ് ജാർ</string>
+    <string name="tip_jar_header">%1$s സൗജന്യവും പരസ്യരഹിതവുമായി നിലനിർത്തുക</string>
+    <string name="tip_jar_subtitle">ഈ ആപ്പ് പൂർണ്ണമായും സൗജന്യവും പരസ്യരഹിതവുമാണ്. ടിപ്പുകൾ 100%% സ്വമേധയായുള്ളതാണ്, Google Play വഴി സുരക്ഷിതമായി പ്രോസസ്സ് ചെയ്യുന്നു, അധിക ഫീച്ചറുകൾ അൺലോക്ക് ചെയ്യില്ല.</string>
+    <string name="tip_jar_tier_small_title">കോഫി ടിപ്പ്</string>
+    <string name="tip_jar_tier_small_desc">ഒരു ചെറിയ നന്ദി</string>
+    <string name="tip_jar_tier_medium_title">ലഞ്ച് ടിപ്പ്</string>
+    <string name="tip_jar_tier_medium_desc">അപ്‌ഡേറ്റുകൾ തുടരാൻ സഹായിക്കുന്നു</string>
+    <string name="tip_jar_tier_large_title">സപ്പോർട്ടർ ടിപ്പ്</string>
+    <string name="tip_jar_tier_large_desc">പുതിയ ഫീച്ചറുകൾക്കും പരസ്യരഹിത അനുഭവത്തിനും</string>
+    <string name="tip_jar_btn_tip">ടിപ്പ് നൽകുക</string>
+    <string name="tip_jar_btn_not_now">ഇപ്പോൾ വേണ്ട</string>
+    <string name="tip_jar_btn_dont_ask">വീണ്ടും ചോദിക്കരുത്</string>
+    <string name="tip_jar_thank_you_title">നന്ദി!</string>
+    <string name="tip_jar_thank_you_desc">നിങ്ങളുടെ പിന്തുണ %1$s സൗജന്യവും പരസ്യരഹിതവുമായി നിലനിർത്താൻ സഹായിക്കുന്നു.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ഇപ്പോൾ ലഭ്യമല്ല. ദയവായി പിന്നീട് ശ്രമിക്കുക.</string>
 </resources>

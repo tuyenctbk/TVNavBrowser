@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Qala kabusha</string>
     <string name="in_app_update_btn_dismiss">Vala</string>
     <string name="in_app_update_installing">Ifaka isibuyekezo…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Ibhokisi Lamathiphu</string>
+    <string name="tip_jar_header">Gcina i-%1$s Imahhala Futhi Ingenazo Izikhangiso</string>
+    <string name="tip_jar_subtitle">Lolu hlelo lokusebenza lumahhala ngokuphelele futhi alunazo izikhangiso. Amathiphu angama-100%% okuzithandela, acutshungulwa ngokuphepha nge-Google Play, futhi awavuli izici ezengeziwe.</string>
+    <string name="tip_jar_tier_small_title">Ithiphu Yekhofi</string>
+    <string name="tip_jar_tier_small_desc">Ukubonga okusheshayo</string>
+    <string name="tip_jar_tier_medium_title">Ithiphu Yesidlo Sasemini</string>
+    <string name="tip_jar_tier_medium_desc">Igcina izibuyekezo ziza</string>
+    <string name="tip_jar_tier_large_title">Ithiphu Yomeseki</string>
+    <string name="tip_jar_tier_large_desc">Ixhasa izici ezintsha ngaphandle kwezikhangiso</string>
+    <string name="tip_jar_btn_tip">Shiya Ithiphu</string>
+    <string name="tip_jar_btn_not_now">Hhayi manje</string>
+    <string name="tip_jar_btn_dont_ask">Ungaphinde ubuze</string>
+    <string name="tip_jar_thank_you_title">Ngiyabonga!</string>
+    <string name="tip_jar_thank_you_desc">Ukwesekwa kwakho kusiza ukugcina i-%1$s imahhala futhi ingenazo izikhangiso.</string>
+    <string name="tip_jar_error_unavailable">I-Google Play Billing ayitholakali njengamanje. Sicela uzame futhi kamuva.</string>
 </resources>

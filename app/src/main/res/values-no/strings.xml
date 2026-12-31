@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Start på nytt</string>
     <string name="in_app_update_btn_dismiss">Lukk</string>
     <string name="in_app_update_installing">Installerer oppdatering…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Tipsglass</string>
+    <string name="tip_jar_header">Hold %1$s gratis og annonsefri</string>
+    <string name="tip_jar_subtitle">Denne appen er helt gratis og annonsefri. Tips er 100%% frivillig, behandles trygt via Google Play, og låser ikke opp ekstra funksjoner.</string>
+    <string name="tip_jar_tier_small_title">Kaffetips</string>
+    <string name="tip_jar_tier_small_desc">En rask takk</string>
+    <string name="tip_jar_tier_medium_title">Lunsjtips</string>
+    <string name="tip_jar_tier_medium_desc">Holder oppdateringer i gang</string>
+    <string name="tip_jar_tier_large_title">Støttetips</string>
+    <string name="tip_jar_tier_large_desc">Støtter nye funksjoner uten annonser</string>
+    <string name="tip_jar_btn_tip">Gi tips</string>
+    <string name="tip_jar_btn_not_now">Ikke nå</string>
+    <string name="tip_jar_btn_dont_ask">Ikke spør igjen</string>
+    <string name="tip_jar_thank_you_title">Takk!</string>
+    <string name="tip_jar_thank_you_desc">Støtten din hjelper med å holde %1$s gratis og annonsefri.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing er ikke tilgjengelig nå. Prøv igjen senere.</string>
 </resources>

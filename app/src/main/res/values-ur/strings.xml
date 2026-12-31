@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">دوبارہ شروع کریں</string>
     <string name="in_app_update_btn_dismiss">بند کریں</string>
     <string name="in_app_update_installing">اپ ڈیٹ انسٹال ہو رہی ہے…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">ٹپ جار</string>
+    <string name="tip_jar_header">%1$s کو مفت اور اشتہار سے پاک رکھیں</string>
+    <string name="tip_jar_subtitle">یہ ایپ مکمل طور پر مفت اور اشتہار سے پاک ہے۔ ٹپس 100%% اختیاری ہیں، Google Play کے ذریعے محفوظ طریقے سے پروسیس ہوتی ہیں، اور کوئی اضافی فیچر نہیں کھولتی ہیں۔</string>
+    <string name="tip_jar_tier_small_title">کافی ٹپ</string>
+    <string name="tip_jar_tier_small_desc">ایک مختصر شکریہ</string>
+    <string name="tip_jar_tier_medium_title">لنچ ٹپ</string>
+    <string name="tip_jar_tier_medium_desc">اپ ڈیٹس جاری رکھنے میں مدد</string>
+    <string name="tip_jar_tier_large_title">سپورٹر ٹپ</string>
+    <string name="tip_jar_tier_large_desc">نئے فیچرز اور اشتہار سے پاک تجربہ</string>
+    <string name="tip_jar_btn_tip">ٹپ دیں</string>
+    <string name="tip_jar_btn_not_now">ابھی نہیں</string>
+    <string name="tip_jar_btn_dont_ask">دوبارہ نہ پوچھیں</string>
+    <string name="tip_jar_thank_you_title">شکریہ!</string>
+    <string name="tip_jar_thank_you_desc">آپ کی حمایت %1$s کو مفت اور اشتہار سے پاک رکھنے میں مدد کرتی ہے۔</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing فی الحال دستیاب نہیں ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
 </resources>

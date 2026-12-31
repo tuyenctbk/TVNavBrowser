@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">እንደገና አስጀምር</string>
     <string name="in_app_update_btn_dismiss">ዝጋ</string>
     <string name="in_app_update_installing">ዝማኔ በመጫን ላይ…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">የድጋፍ ሳጥን</string>
+    <string name="tip_jar_header">%1$sን ነፃ እና ያለ ማስታወቂያ ያቆዩ</string>
+    <string name="tip_jar_subtitle">ይህ መተግበሪያ ሙሉ በሙሉ ነፃ እና ያለ ማስታወቂያ ነው። ድጋፎች 100%% አማራጭ ናቸው፣ በGoogle Play በደህንነት ይፈጸማሉ፣ እና ተጨማሪ ባህሪያትን አይከፍቱም።</string>
+    <string name="tip_jar_tier_small_title">የቡና ድጋፍ</string>
+    <string name="tip_jar_tier_small_desc">ፈጣን ምስጋና</string>
+    <string name="tip_jar_tier_medium_title">የምሳ ድጋፍ</string>
+    <string name="tip_jar_tier_medium_desc">ዝማኔዎች እንዲቀጥሉ ያደርጋል</string>
+    <string name="tip_jar_tier_large_title">የደጋፊ ድጋፍ</string>
+    <string name="tip_jar_tier_large_desc">አዳዲስ ባህሪያትን ያበረታታል እና ያለ ማስታወቂያ ያቆያል</string>
+    <string name="tip_jar_btn_tip">ድጋፍ ይስጡ</string>
+    <string name="tip_jar_btn_not_now">አሁን አይደለም</string>
+    <string name="tip_jar_btn_dont_ask">እንደገና አትጠይቅ</string>
+    <string name="tip_jar_thank_you_title">አመሰግናለሁ!</string>
+    <string name="tip_jar_thank_you_desc">ድጋፍዎ %1$sን ነፃ እና ያለ ማስታወቂያ ለማቆየት ይረዳል።</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing አሁን አይገኝም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
 </resources>

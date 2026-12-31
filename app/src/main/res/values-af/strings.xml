@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Herbegin</string>
     <string name="in_app_update_btn_dismiss">Maak toe</string>
     <string name="in_app_update_installing">Installeer opdatering…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Fooitjiepot</string>
+    <string name="tip_jar_header">Hou %1$s gratis en sonder advertensies</string>
+    <string name="tip_jar_subtitle">Hierdie app is heeltemal gratis en sonder advertensies. Fooitjies is 100%% opsioneel, veilig via Google Play verwerk, en ontsluit geen ekstra funksies nie.</string>
+    <string name="tip_jar_tier_small_title">Koffie-fooitjie</string>
+    <string name="tip_jar_tier_small_desc">\'n Vinnige dankie</string>
+    <string name="tip_jar_tier_medium_title">Middagete-fooitjie</string>
+    <string name="tip_jar_tier_medium_desc">Help opdaterings aanhou kom</string>
+    <string name="tip_jar_tier_large_title">Ondersteuner-fooitjie</string>
+    <string name="tip_jar_tier_large_desc">Befonds nuwe funksies en hou dit advertensievry</string>
+    <string name="tip_jar_btn_tip">Gee \'n fooitjie</string>
+    <string name="tip_jar_btn_not_now">Nie nou nie</string>
+    <string name="tip_jar_btn_dont_ask">Moenie weer vra nie</string>
+    <string name="tip_jar_thank_you_title">Dankie!</string>
+    <string name="tip_jar_thank_you_desc">Jou ondersteuning help om %1$s gratis en sonder advertensies te hou.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing is tans nie beskikbaar nie. Probeer later weer.</string>
 </resources>

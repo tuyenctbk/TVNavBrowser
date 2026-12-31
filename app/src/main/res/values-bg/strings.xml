@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Рестартиране</string>
     <string name="in_app_update_btn_dismiss">Затвори</string>
     <string name="in_app_update_installing">Инсталиране на актуализацията…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Кутия за бакшиши</string>
+    <string name="tip_jar_header">Запазете %1$s безплатно и без реклами</string>
+    <string name="tip_jar_subtitle">Това приложение е напълно безплатно и без реклами. Бакшишите са 100%% доброволни, обработват се сигурно чрез Google Play и не отключват допълнителни функции.</string>
+    <string name="tip_jar_tier_small_title">Бакшиш за кафе</string>
+    <string name="tip_jar_tier_small_desc">Бързо благодаря</string>
+    <string name="tip_jar_tier_medium_title">Бакшиш за обяд</string>
+    <string name="tip_jar_tier_medium_desc">Помага за редовни актуализации</string>
+    <string name="tip_jar_tier_large_title">Бакшиш на поддръжник</string>
+    <string name="tip_jar_tier_large_desc">Подкрепя нови функции без реклами</string>
+    <string name="tip_jar_btn_tip">Оставете бакшиш</string>
+    <string name="tip_jar_btn_not_now">Не сега</string>
+    <string name="tip_jar_btn_dont_ask">Не питай отново</string>
+    <string name="tip_jar_thank_you_title">Благодарим ви!</string>
+    <string name="tip_jar_thank_you_desc">Вашата подкрепа помага %1$s да остане безплатно и без реклами.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing не е наличен в момента. Моля, опитайте по-късно.</string>
 </resources>

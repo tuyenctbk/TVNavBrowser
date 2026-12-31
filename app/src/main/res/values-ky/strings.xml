@@ -393,4 +393,21 @@
     <string name="in_app_update_btn_restart">Кайра иштетүү</string>
     <string name="in_app_update_btn_dismiss">Жабуу</string>
     <string name="in_app_update_installing">Жаңыртуу орнотулууда…</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Колдоо кутусу</string>
+    <string name="tip_jar_header">%1$s колдонмосун бекер жана жарнамасыз сактаңыз</string>
+    <string name="tip_jar_subtitle">Бул колдонмо толугу менен бекер жана жарнамасыз. Колдоо 100%% ыктыярдуу, Google Play аркылуу коопсуз иштетилет жана кошумча функцияларды ачпайт.</string>
+    <string name="tip_jar_tier_small_title">Кофе</string>
+    <string name="tip_jar_tier_small_desc">Кыскача рахмат</string>
+    <string name="tip_jar_tier_medium_title">Түшкү тамак</string>
+    <string name="tip_jar_tier_medium_desc">Жаңыртууларга жардам берет</string>
+    <string name="tip_jar_tier_large_title">Колдоочунун салымы</string>
+    <string name="tip_jar_tier_large_desc">Жаңы функциялар жана жарнамасыз иштөө</string>
+    <string name="tip_jar_btn_tip">Колдоо</string>
+    <string name="tip_jar_btn_not_now">Азыр эмес</string>
+    <string name="tip_jar_btn_dont_ask">Мындан ары сураба</string>
+    <string name="tip_jar_thank_you_title">Рахмат!</string>
+    <string name="tip_jar_thank_you_desc">Колдооңуз %1$s колдонмосун бекер жана жарнамасыз сактоого жардам берет.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing азыр жеткиликсиз. Кийинчерээк кайра аракет кылыңыз.</string>
 </resources>
